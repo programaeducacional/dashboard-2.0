@@ -1413,6 +1413,102 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
 }
 @media (max-width: 760px) { .in-duo { grid-template-columns: minmax(0, 1fr); } .ev-passos { grid-template-columns: minmax(0, 1fr); } .ev-passos li + li { border-left: 0; border-top: 1px solid var(--line); } .ev-stats, .ev-ger { grid-template-columns: minmax(0, 1fr); } .so-enviar { flex-wrap: wrap; } }
 
+
+/* =================================================================
+   Auditoria dos dados (botão em Indicadores + painel sobreposto)
+   ================================================================= */
+.btn-aud { font-family: var(--f-display); font-weight: 600; letter-spacing: .06em; color: var(--fg); }
+.btn-aud .cont[hidden] { display: none; }
+.btn-aud .cont.ok { background: var(--up-bg); color: var(--up); }
+.aud-tag { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font: 600 10.5px/1.6 var(--f-text);
+  letter-spacing: .02em; vertical-align: middle; cursor: pointer; border: 0; white-space: nowrap; }
+.aud-tag i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.aud-t-ok { color: var(--up); background: var(--up-bg); }
+.aud-t-aviso { color: var(--down); background: var(--down-bg); }
+.aud-t-falha, .aud-t-erro { color: var(--g-ruim); background: color-mix(in srgb, var(--g-ruim) 14%, transparent); }
+
+.aud-fundo { position: fixed; inset: 0; z-index: 85; background: rgba(0, 15, 50, .45); backdrop-filter: blur(3px); display: flex; padding: 22px; }
+.aud-fundo[hidden] { display: none; }
+.aud-caixa { margin: auto; width: min(1180px, 100%); height: 100%; display: flex; flex-direction: column; background: var(--panel-solid);
+  border: 1px solid var(--line-strong); border-radius: var(--r-lg, 14px); box-shadow: var(--menu-shadow); overflow: hidden; }
+.aud-cab { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.aud-cab h2 { margin: 0; font: 600 19px var(--f-display); }
+.aud-cab .sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.aud-cab .acoes { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.aud-fechar { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; color: var(--fg); cursor: pointer; font-size: 18px; line-height: 1; }
+.aud-fechar:hover { border-color: var(--accent); }
+.aud-link { font-size: 12.5px; color: var(--accent); }
+.aud-corpo { flex: 1; overflow: auto; padding: 18px 20px 26px; }
+.aud-selo { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; font: 600 12.5px var(--f-display); white-space: nowrap; }
+.aud-selo i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.aud-s-ok { color: var(--up); background: var(--up-bg); }
+.aud-s-aviso { color: var(--down); background: var(--down-bg); }
+.aud-s-falha { color: var(--g-ruim); background: color-mix(in srgb, var(--g-ruim) 14%, transparent); }
+.aud-s-erro { color: var(--roxo1); background: color-mix(in srgb, var(--roxo1) 18%, transparent); }
+.aud-s-neutro { color: var(--muted); background: var(--panel-sub); }
+
+.aud-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.6fr); gap: 10px; margin-bottom: 18px; }
+.aud-kpi { background: var(--panel-sub); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 14px; }
+.aud-kpi .r { color: var(--muted); font-size: 12px; }
+.aud-kpi .v { font: 600 26px/1.15 var(--f-display); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.aud-k-falha .v { color: var(--g-ruim); } .aud-k-aviso .v { color: var(--down); } .aud-k-erro .v { color: var(--roxo1); } .aud-k-ok .v { color: var(--up); }
+.aud-hist { display: flex; align-items: flex-end; gap: 3px; height: 34px; margin-top: 6px; }
+.aud-hist span { flex: 1; min-width: 4px; max-width: 14px; border-radius: 3px; background: var(--up); opacity: .85; }
+.aud-hist span.f { background: var(--g-ruim); } .aud-hist span.a { background: var(--down); }
+
+.aud-tit { font: 600 15px var(--f-display); margin: 0 0 3px; }
+.aud-desc { color: var(--muted); font-size: 12.5px; margin: 0 0 10px; }
+.aud-gibs { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; margin-bottom: 20px; }
+.aud-g { text-align: left; border: 1px solid var(--line); background: var(--panel); border-radius: var(--r-md); padding: 11px 13px; cursor: pointer; color: var(--fg); font: inherit; border-top: 3px solid var(--line-strong); }
+.aud-g:hover, .aud-g[aria-pressed="true"] { border-color: var(--accent); }
+.aud-g.st-ok { border-top-color: var(--up); } .aud-g.st-aviso { border-top-color: var(--down); }
+.aud-g.st-falha, .aud-g.st-erro { border-top-color: var(--g-ruim); }
+.aud-g .n { font-size: 12.5px; color: var(--fg-2); min-height: 34px; }
+.aud-g .vl { font: 600 20px var(--f-display); margin: 2px 0 6px; }
+.aud-g .vl small { font: 500 11.5px var(--f-text); color: var(--muted); margin-left: 4px; }
+
+.aud-ia { border-left: 4px solid var(--accent); background: var(--panel-sub); border-radius: var(--r-md); padding: 12px 16px; margin-bottom: 18px; }
+.aud-ia p { margin: 4px 0 0; white-space: pre-line; color: var(--fg-2); }
+.aud-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+.aud-chip { border: 1px solid var(--line-strong); background: transparent; color: var(--fg-2); border-radius: 999px; padding: 5px 12px; cursor: pointer; font: 500 12.5px var(--f-text); }
+.aud-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.aud-grupo { margin-bottom: 20px; }
+.aud-lista { display: grid; gap: 10px; }
+.aud-item { border: 1px solid var(--line); border-left: 4px solid var(--line-strong); border-radius: var(--r-md); padding: 13px 15px; background: var(--panel); }
+.aud-item.st-ok { border-left-color: var(--up); } .aud-item.st-aviso { border-left-color: var(--down); }
+.aud-item.st-falha { border-left-color: var(--g-ruim); } .aud-item.st-erro { border-left-color: var(--roxo1); }
+.aud-item-cab { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.aud-item-cab h4 { margin: 0 auto 0 0; font: 600 14.5px var(--f-display); }
+.aud-badge { font: 600 10.5px var(--f-display); padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.aud-rel { font: 500 11px var(--f-text); padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--fg-2); white-space: nowrap; }
+.aud-rel.alta { border-color: var(--accent); color: var(--accent); }
+.aud-duelo { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 12px; align-items: center; margin-top: 10px; }
+.aud-lado { background: var(--panel-sub); border-radius: var(--r-sm); padding: 9px 11px; min-width: 0; }
+.aud-lado .pg { font-size: 11.5px; color: var(--muted); }
+.aud-lado .val { font: 600 20px/1.2 var(--f-display); font-variant-numeric: tabular-nums; }
+.aud-lado .rl { font-size: 12px; color: var(--fg-2); overflow-wrap: anywhere; }
+.aud-vs { color: var(--muted); font-size: 12px; }
+.aud-dif { text-align: right; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.aud-dif b { display: block; font: 600 15px var(--f-display); color: var(--fg); }
+.st-falha .aud-dif b { color: var(--g-ruim); } .st-aviso .aud-dif b { color: var(--down); }
+.aud-pq { margin: 9px 0 0; font-size: 12.5px; color: var(--muted); }
+.aud-pq b { color: var(--fg-2); font-weight: 600; }
+.aud-det { margin: 9px 0 0; color: var(--fg-2); font-size: 13px; }
+.aud-causa { margin-top: 9px; padding: 9px 11px; border-radius: var(--r-sm); background: var(--panel-sub); color: var(--fg-2); font-size: 13px; }
+.aud-causa b { color: var(--fg); }
+.aud-ex { margin: 7px 0 0; padding-left: 18px; color: var(--muted); font-size: 12.5px; }
+.aud-tab { width: 100%; border-collapse: collapse; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
+.aud-tab th, .aud-tab td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 13px; }
+.aud-tab th { font-size: 11.5px; color: var(--muted); font-weight: 500; background: var(--panel-sub); }
+.aud-vazio { padding: 16px; color: var(--muted); text-align: center; border: 1px dashed var(--line-strong); border-radius: var(--r-md); }
+.aud-rodape { color: var(--muted); font-size: 12px; margin-top: 18px; }
+@media (max-width: 860px) {
+  .aud-fundo { padding: 0; } .aud-caixa { border-radius: 0; }
+  .aud-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .aud-kpis .h { grid-column: 1 / -1; }
+  .aud-duelo { grid-template-columns: 1fr; } .aud-vs { display: none; } .aud-dif { text-align: left; }
+}
+.aud-g .aud-selo { white-space: normal; text-align: left; }
 </style>
 </head>
 <body class="pes">
@@ -1850,6 +1946,12 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
       <div class="filtros">
         <div class="dd" id="dd-g-ano"></div>
         <span class="nota" id="g-nota"></span>
+        <div class="direita">
+          <button class="btn-leitura btn-aud" id="btn-auditoria" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="aud">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+            AUDITORIA<span class="cont" id="aud-cont" hidden></span>
+          </button>
+        </div>
       </div>
       <div class="painel g-matriz">
         <div class="corpo rolagem"><table class="tabela matriz" id="t-gibs"></table></div>
@@ -4123,7 +4225,7 @@ window.iniciarPainel = function () {
       GIBS_NIVEIS.map(function (n, k) { return '<th class="n g-niv" style="--c:' + faixaCor(k) + '">' + n + '%</th>'; }).join('') + '<th class="n">Pontos</th></tr></thead>';
     var corpo = '<tbody>' + linhas.map(function (l) {
       var i = l.i, x = l.x, fonte = x.fonte === 'auto' ? '<span class="g-fonte auto">automático</span>' : x.fonte === 'informado' ? '<span class="g-fonte inf">informado</span>' : '<span class="g-fonte pend">aguardando valor</span>';
-      return '<tr title="' + esc(l.dica) + '"><td class="g-ind"><b>' + esc(i.nome) + (i.id === 'receita' ? ' <span class="g-un">' + esc(METAS.unidadeReceita || 'R$ mil') + '</span>' : '') + '</b></td>' +
+      return '<tr data-gid="' + esc(i.id) + '" title="' + esc(l.dica) + '"><td class="g-ind"><b>' + esc(i.nome) + (i.id === 'receita' ? ' <span class="g-un">' + esc(METAS.unidadeReceita || 'R$ mil') + '</span>' : '') + '</b></td>' +
         '<td class="n g-peso">' + C.fmtDec(i.peso, 0) + '%</td><td class="n g-res"><span class="g-val">' + fmtG(i.tipo, l.vr, 0) + '</span>' + fonte + '</td>' +
         i.faixas.map(function (f, k) {
           var cl = l.idx == null ? '' : k < l.idx ? ' alc' : k === l.idx ? ' atual' : '';
@@ -4135,6 +4237,7 @@ window.iniciarPainel = function () {
       '<td colspan="' + GIBS_NIVEIS.length + '"><div class="g-trilha"><i style="width:' + (Math.min(total / 130, 1) * 100) + '%;background:linear-gradient(90deg, var(--data-2), ' + status.c + ')"></i><span class="g-meta" style="left:' + (100 / 130 * 100) + '%"><em>meta 100</em></span></div></td>' +
       '<td class="n g-pts g-tot" style="--c:' + status.c + '">' + C.fmtDec(total, 1) + '</td></tr></tfoot>';
     $('#t-gibs').innerHTML = cab + corpo + rodape;
+    if (window.PES_AUD) window.PES_AUD.marcar();   // marcas da auditoria em cada indicador
     requestAnimationFrame(marcaRolagem);
   }
 
@@ -5250,6 +5353,207 @@ $$('#chips-grupo .chip-filtro').forEach(function (b) { b.onclick = function () {
   }
   setTimeout(function () { checar(); setInterval(checar, 120000); }, 8000);   // confere a cada 2 minutos
   document.addEventListener('visibilitychange', function () { if (!document.hidden) checar(); });
+})();
+</script>
+<!-- ===================== Auditoria dos dados (abre pelo botão em Indicadores) ===================== -->
+<div class="aud-fundo" id="aud" hidden>
+  <div class="aud-caixa" role="dialog" aria-modal="true" aria-labelledby="aud-titulo">
+    <header class="aud-cab">
+      <div>
+        <h2 id="aud-titulo">Auditoria dos dados</h2>
+        <div class="sub" id="aud-sub">Carregando…</div>
+      </div>
+      <div class="acoes">
+        <span class="aud-selo" id="aud-selo"></span>
+        <a class="aud-link" id="aud-exec" href="#" target="_blank" rel="noopener" hidden>Execução no GitHub</a>
+        <button class="aud-fechar" id="aud-fechar" type="button" aria-label="Fechar a auditoria">×</button>
+      </div>
+    </header>
+    <div class="aud-corpo" id="aud-corpo"></div>
+  </div>
+</div>
+<script>
+/* Auditoria dos dados · lê auditoria.js (gerado todo dia pelo GitHub Actions, pasta auditoria/)
+   e mostra a verificação, a veracidade e a relevância de cada número do painel. */
+(function () {
+  'use strict';
+  var GIBS_CURTO = { participacao_pagos: 'Participação nos pagos', participacao_gratuitos: 'Participação nos gratuitos', receita: 'Receita (R$ mil)',
+    margem: 'Margem', satisfacao_areas: 'Satisfação das áreas técnicas', satisfacao_cursos: 'Satisfação dos cursos', satisfacao_associados: 'Satisfação dos associados' };
+  var ST_G = { ok: ['ok', 'Conferido'], aviso: ['aviso', 'Atenção'], falha: ['falha', 'Divergência'], erro: ['erro', 'Não conferido'],
+    digitado: ['neutro', 'Valor digitado'], sem_conferencia: ['neutro', 'Sem conferência'] };
+  var ST_V = { ok: 'ok', aviso: 'aviso', falha: 'falha', erro: 'erro de leitura' };
+  var REL = { alta: 'Relevância alta', media: 'Relevância média', baixa: 'Relevância baixa' };
+  var GRUPOS = {
+    'Atualização': 'Cada arquivo do painel foi gerado no prazo pelo seu workflow do n8n?',
+    'Entre páginas': 'O mesmo indicador mostra o mesmo número em páginas diferentes?',
+    'Recálculo': 'O que a tela mostra bate com a conta refeita do zero a partir dos arquivos?',
+    'Integridade': 'Os dados fazem sentido sozinhos?'
+  };
+  var A = null, carregado = false, filtro = null, gFiltro = null, ultimoFoco = null;
+  var el = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fmt(v, c) { return v == null || !isFinite(v) ? '—' : Number(v).toLocaleString('pt-BR', { minimumFractionDigits: c || 0, maximumFractionDigits: c || 0 }); }
+  function fmtV(v, u) { return u === '%' ? fmt(v, 1) + '%' : u === 'pts' ? fmt(v, 1) : u === 'R$' ? 'R$ ' + fmt(v, 0) : fmt(v, 0); }
+  function dataHora(iso) { if (!iso) return '—'; var d = new Date(iso); return d.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }) + ' ' + d.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }); }
+  function difTxt(v) {
+    if (v.dif == null) return null;
+    if (v.tipo === 'pp') return [fmt(v.dif, 1) + ' p.p.', 'tolerância ' + fmt(v.tol, 1)];
+    if (v.tipo === 'pts') return [fmt(v.dif, 1) + ' pts', 'tolerância ' + fmt(v.tol, 0)];
+    return [fmt(v.dif * 100, 1) + '%', 'tolerância ' + fmt(v.tol * 100, 1) + '%'];
+  }
+
+  /* ---------- carga: direto do repositório (mais fresco) e, se não der, a cópia publicada ---------- */
+  function urlRaw() {
+    var h = location.hostname, m = h.match(/^([^.]+)\.github\.io$/);
+    if (!m) return null;
+    var repo = location.pathname.split('/').filter(Boolean)[0] || h;
+    return 'https://raw.githubusercontent.com/' + m[1] + '/' + repo + '/main/auditoria.js';
+  }
+  function pronto() { carregado = true; botao(); if (window.PES_AUD) window.PES_AUD.marcar(); if (!el('aud').hidden) render(); }
+  function local() {
+    var s = document.createElement('script');
+    s.src = 'auditoria.js?v=' + Date.now();
+    s.onload = function () { A = window.PES_AUDITORIA || null; pronto(); };
+    s.onerror = pronto;
+    document.head.appendChild(s);
+  }
+  function carregar() {
+    var raw = urlRaw();
+    if (!raw || !window.fetch) return local();
+    fetch(raw + '?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (t) { A = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); window.PES_AUDITORIA = A; pronto(); })
+      .catch(local);
+  }
+
+  /* ---------- botão em Indicadores e marcas na matriz ---------- */
+  function botao() {
+    var c = el('aud-cont'), b = el('btn-auditoria'); if (!c || !b) return;
+    if (!A) { c.hidden = true; b.title = 'A auditoria ainda não rodou'; return; }
+    var p = A.resumo.falha + A.resumo.erro;
+    c.hidden = false;
+    c.textContent = p || A.resumo.aviso || '✓';
+    c.className = 'cont' + (p ? ' alerta' : A.resumo.aviso ? '' : ' ok');
+    b.title = 'Última auditoria: ' + A.carimbo + ' · ' + A.resumo.falha + ' falhas, ' + A.resumo.aviso + ' avisos';
+  }
+  function marcar() {
+    if (!A || !A.gibs) return;
+    var por = {}; A.gibs.forEach(function (g) { por[g.id] = g; });
+    document.querySelectorAll('#t-gibs tr[data-gid]').forEach(function (tr) {
+      var g = por[tr.getAttribute('data-gid')], td = tr.querySelector('.g-ind');
+      if (!g || !td || td.querySelector('.aud-tag') || !/^(ok|aviso|falha|erro)$/.test(g.status)) return;
+      var t = document.createElement('button');
+      t.type = 'button'; t.className = 'aud-tag aud-t-' + g.status; t.setAttribute('data-gid', g.id);
+      t.title = 'Auditoria: ' + g.verificacoes.length + ' verificações ligadas a este indicador. Clique para ver.';
+      t.innerHTML = '<i></i>' + (g.status === 'ok' ? 'conferido' : g.status === 'aviso' ? 'atenção' : 'divergência');
+      td.appendChild(t);
+    });
+  }
+
+  /* ---------- painel ---------- */
+  function abrir(gid) {
+    ultimoFoco = document.activeElement;
+    gFiltro = gid || null; filtro = gid ? 'todos' : null;
+    el('aud').hidden = false; document.documentElement.style.overflow = 'hidden';
+    var b = el('btn-auditoria'); if (b) b.setAttribute('aria-expanded', 'true');
+    render(); el('aud-corpo').scrollTop = 0; el('aud-fechar').focus();
+  }
+  function fechar() {
+    el('aud').hidden = true; document.documentElement.style.overflow = '';
+    var b = el('btn-auditoria'); if (b) b.setAttribute('aria-expanded', 'false');
+    if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
+  }
+  function render() {
+    var C = el('aud-corpo');
+    if (!A) {
+      el('aud-sub').textContent = carregado ? 'Nenhuma auditoria encontrada' : 'Carregando…';
+      el('aud-selo').className = 'aud-selo aud-s-neutro'; el('aud-selo').innerHTML = '<i></i>' + (carregado ? 'Sem dados' : '…');
+      C.innerHTML = carregado ? '<div class="aud-vazio">O arquivo auditoria.js ainda não foi gerado. No GitHub, abra a aba Actions › “Auditoria do painel” › Run workflow. Leva uns 3 minutos.</div>' : '';
+      return;
+    }
+    var R = A.resumo, V = A.verificacoes || [], p = R.falha + R.erro;
+    el('aud-sub').textContent = 'Última execução: ' + A.carimbo + ' · dados de ' + String(A.hoje_painel || '').split('-').reverse().join('/') + ' · ' + R.total + ' verificações';
+    el('aud-selo').className = 'aud-selo ' + (p ? 'aud-s-falha' : R.aviso ? 'aud-s-aviso' : 'aud-s-ok');
+    el('aud-selo').innerHTML = '<i></i>' + (p ? p + (p > 1 ? ' problemas' : ' problema') : R.aviso ? 'Sem falhas, com avisos' : 'Tudo batendo');
+    if (A.execucao) { el('aud-exec').href = A.execucao; el('aud-exec').hidden = false; }
+    if (filtro == null) filtro = p || R.aviso ? 'problemas' : 'todos';
+
+    var hist = (A.historico || []).slice(-30);
+    var h = '<section class="aud-kpis">' + ['falha', 'aviso', 'erro', 'ok'].map(function (s) {
+      return '<div class="aud-kpi aud-k-' + s + '"><div class="r">' + { falha: 'Falhas', aviso: 'Avisos', erro: 'Erros de leitura', ok: 'Verificações ok' }[s] + '</div><div class="v">' + fmt(R[s]) + '</div></div>';
+    }).join('') + '<div class="aud-kpi h"><div class="r">Histórico · ' + (hist.length > 1 ? 'últimas ' + hist.length + ' execuções' : '1 execução') + '</div><div class="aud-hist">' +
+      hist.map(function (x) { var c = x.falha + (x.erro || 0) ? 'f' : x.aviso ? 'a' : ''; return '<span class="' + c + '" style="height:' + (40 + Math.min(60, (x.falha + x.aviso) * 12)) + '%" title="' + esc(dataHora(x.em) + ': ' + x.falha + ' falhas, ' + x.aviso + ' avisos') + '"></span>'; }).join('') +
+      '</div></div></section>';
+
+    // veracidade de cada indicador da matriz
+    if (A.gibs && A.gibs.length) {
+      var conf = A.gibs.filter(function (g) { return g.status === 'ok'; }).length, aut = A.gibs.filter(function (g) { return ST_G[g.status] && /^(ok|aviso|falha|erro)$/.test(g.status); }).length;
+      h += '<h3 class="aud-tit">Indicadores da matriz</h3><p class="aud-desc">' + conf + ' de ' + aut + ' indicadores com conferência automática estão batendo. Clique num indicador para ver só as verificações dele.</p><div class="aud-gibs">' +
+        A.gibs.map(function (g) {
+          var st = ST_G[g.status] || ST_G.sem_conferencia, cls = /^(ok|aviso|falha|erro)$/.test(g.status) ? g.status : 'neutro';
+          return '<button type="button" class="aud-g st-' + cls + '" data-gid="' + esc(g.id) + '" aria-pressed="' + (gFiltro === g.id) + '"><div class="n">' + esc(GIBS_CURTO[g.id] || g.nome) +
+            (g.peso != null ? ' · peso ' + fmt(g.peso) + '%' : '') + '</div><div class="vl">' + esc(g.valor || '—') + '<small>' + (g.verificacoes.length ? g.verificacoes.length + ' verificações' : '') + '</small></div>' +
+            '<span class="aud-selo aud-s-' + st[0] + '"><i></i>' + st[1] + '</span></button>';
+        }).join('') + '</div>';
+    }
+    if (A.leitura_ia) h += '<div class="aud-ia"><b>Leitura da IA</b><p>' + esc(A.leitura_ia) + '</p></div>';
+
+    var ops = [['problemas', 'Só o que pede atenção'], ['todos', 'Todas']].concat(Object.keys(GRUPOS).map(function (g) { return [g, g]; }));
+    h += '<nav class="aud-chips" aria-label="Filtrar verificações">' + ops.map(function (o) {
+      return '<button type="button" class="aud-chip" data-f="' + esc(o[0]) + '" aria-pressed="' + (filtro === o[0]) + '">' + esc(o[1]) + '</button>';
+    }).join('') + (gFiltro ? '<button type="button" class="aud-chip" data-limpa-g="1" aria-pressed="true">' + esc(GIBS_CURTO[gFiltro] || gFiltro) + ' ×</button>' : '') + '</nav>';
+
+    var ordem = { falha: 0, erro: 1, aviso: 2, ok: 3 }, rel = { alta: 0, media: 1, baixa: 2 };
+    var corpo = Object.keys(GRUPOS).map(function (g) {
+      if (GRUPOS[filtro] && filtro !== g) return '';
+      var itens = V.filter(function (v) {
+        return v.grupo === g && (filtro !== 'problemas' || v.status !== 'ok') && (!gFiltro || (v.gibs || []).indexOf(gFiltro) >= 0);
+      }).sort(function (a, b) { return ordem[a.status] - ordem[b.status] || (rel[a.relevancia] || 3) - (rel[b.relevancia] || 3); });
+      if (!itens.length) return '';
+      var x;
+      if (g === 'Atualização') {
+        x = '<table class="aud-tab"><thead><tr><th>Arquivo</th><th>Gerado em</th><th>Situação</th><th>Relevância</th><th></th></tr></thead><tbody>' + itens.map(function (v) {
+          return '<tr><td><b>' + esc(v.titulo) + '</b><br><span style="color:var(--muted);font-size:12px">' + esc(v.workflow || '') + '</span></td><td>' + (v.gerado_em ? dataHora(v.gerado_em) : '—') + '</td><td>' + esc(v.detalhe || '') +
+            (v.status !== 'ok' && v.por_que ? '<div class="aud-pq"><b>Por que importa:</b> ' + esc(v.por_que) + '</div>' : '') + '</td><td><span class="aud-rel ' + esc(v.relevancia || '') + '">' + esc((REL[v.relevancia] || '').replace('Relevância ', '')) + '</span></td><td><span class="aud-badge aud-s-' + v.status + '">' + ST_V[v.status] + '</span></td></tr>';
+        }).join('') + '</tbody></table>';
+      } else {
+        x = '<div class="aud-lista">' + itens.map(function (v) {
+          var d = difTxt(v);
+          var duelo = v.a && v.b ? '<div class="aud-duelo">' +
+            '<div class="aud-lado"><div class="pg">' + esc(v.a.pagina) + '</div><div class="val">' + fmtV(v.a.valor, v.unidade) + '</div><div class="rl">' + esc(v.a.rotulo) + (v.a.texto ? ' · ' + esc(v.a.texto) : '') + '</div></div><div class="aud-vs">×</div>' +
+            '<div class="aud-lado"><div class="pg">' + esc(v.b.pagina) + '</div><div class="val">' + fmtV(v.b.valor, v.unidade) + '</div><div class="rl">' + esc(v.b.rotulo) + (v.b.texto ? ' · ' + esc(v.b.texto) : '') + '</div></div>' +
+            '<div class="aud-dif">' + (d ? 'diferença<b>' + d[0] + '</b>' + d[1] : '') + '</div></div>' : '';
+          return '<article class="aud-item st-' + v.status + '"><div class="aud-item-cab"><h4>' + esc(v.titulo) + '</h4>' +
+            (v.relevancia ? '<span class="aud-rel ' + v.relevancia + '">' + REL[v.relevancia] + '</span>' : '') + '<span class="aud-badge aud-s-' + v.status + '">' + ST_V[v.status] + '</span></div>' + duelo +
+            (!duelo || v.status === 'erro' ? '<p class="aud-det">' + esc(v.detalhe || '') + '</p>' : '') +
+            (v.por_que ? '<p class="aud-pq"><b>Por que importa:</b> ' + esc(v.por_que) + '</p>' : '') +
+            (v.causa ? '<div class="aud-causa"><b>Provável causa.</b> ' + esc(v.causa) + (v.correcao ? '<br><b>Como corrigir.</b> ' + esc(v.correcao) : '') + '</div>' : '') +
+            (v.exemplos && v.exemplos.length ? '<ul class="aud-ex">' + v.exemplos.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>' : '') + '</article>';
+        }).join('') + '</div>';
+      }
+      return '<section class="aud-grupo"><h3 class="aud-tit">' + esc(g) + '</h3><p class="aud-desc">' + esc(GRUPOS[g]) + '</p>' + x + '</section>';
+    }).join('');
+    h += corpo || '<div class="aud-vazio">Nenhuma verificação neste filtro pede atenção.</div>';
+    h += '<p class="aud-rodape">A auditoria abre o painel num navegador, lê o que cada página mostra e compara com as outras páginas e com um recálculo feito direto dos arquivos publicados pelo n8n. Roda todo dia às 9h10 pelo GitHub Actions.</p>';
+    C.innerHTML = h;
+  }
+
+  /* ---------- eventos ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.closest('#btn-auditoria')) return abrir();
+    var tag = t.closest('.aud-tag'); if (tag) { e.stopPropagation(); return abrir(tag.getAttribute('data-gid')); }
+    if (el('aud').hidden) return;
+    if (t === el('aud') || t.closest('#aud-fechar')) return fechar();
+    var ch = t.closest('.aud-chip');
+    if (ch) { if (ch.hasAttribute('data-limpa-g')) gFiltro = null; else filtro = ch.getAttribute('data-f'); return render(); }
+    var g = t.closest('.aud-g');
+    if (g) { var id = g.getAttribute('data-gid'); gFiltro = gFiltro === id ? null : id; filtro = 'todos'; return render(); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !el('aud').hidden) { e.stopPropagation(); fechar(); } }, true);
+
+  window.PES_AUD = { marcar: marcar, abrir: abrir, render: render };
+  carregar();
 })();
 </script>
 </body>
