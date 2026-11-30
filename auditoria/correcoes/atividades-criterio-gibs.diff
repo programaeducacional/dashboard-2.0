@@ -1,0 +1,33 @@
+--- a/index.html
++++ b/index.html
+@@ -3127,11 +3127,17 @@
+     /* Com o filtro Modelo em Pago ou Gratuito, a taxa segue o critério do painel de
+        Indicadores: conta as inscrições com pagamento registrado. */
+     var chaveG = estado.f.modelo === 'pago' ? 'pagas' : estado.f.modelo === 'gratuito' ? 'gratuitas' : null;
+-    var usaGibs = !!chaveG && lista.some(function (c) { return c.gibs && c.gibs[chaveG] && c.gibs[chaveG][1]; });
++    /* Mesmo universo do Indicadores: inscrições com esse status de pagamento em TODOS os cursos
++       (respeita Ano, Status, Formato e Área; ignora o Modelo do curso, que é o que o GIBS faz). */
++    var baseG = !chaveG ? [] : IDX.cursos.filter(function (c) {
++      return (f.ano === 'todos' || String(c.inicio).slice(0, 4) === f.ano) && (f.status === 'todos' || c.status === f.status) &&
++        (f.formato === 'todos' || c.formato === f.formato) && (f.area === 'todos' || c.area === f.area);
++    });
++    var usaGibs = !!chaveG && baseG.some(function (c) { return c.gibs && c.gibs[chaveG] && c.gibs[chaveG][1]; });
++    if (usaGibs) baseG.forEach(function (c) { var g = c.gibs && c.gibs[chaveG]; if (g && g[1]) { a.part += g[0]; a.partB += g[1]; } });
+     lista.forEach(function (c) {
+       a.insc += c.inscricoes || 0;
+-      if (usaGibs) { var g = c.gibs && c.gibs[chaveG]; if (g && g[1]) { a.part += g[0]; a.partB += g[1]; } }
+-      else if (c.participantes != null) { a.part += c.participantes; a.partB += C.basePart(c); }
++      if (!usaGibs && c.participantes != null) { a.part += c.participantes; a.partB += C.basePart(c); }
+       C.somaNps(a.nc, c.nps_curso); C.somaNps(a.np, c.nps_palestrantes);
+       var fo = c.ref && c.ref[rk];
+       if (!fo) { r.novos++; return; }
+@@ -3158,8 +3164,7 @@
+       kpi('Inscrições', C.fmtInt(a.insc), ctxInsc, dI ? '<span class="delta ' + (dI > 0 ? 'up' : 'down') + '" title="' + ref.rot + '">' + C.sinal(dI) + (r.insc ? ' (' + C.fmtDec(Math.abs(dI) * 100 / r.insc, 1) + '%)' : '') + '</span>' : chip(0), a.insc) +
+       kpi('Taxa de participação', anel(taxa) + '<span>' + C.fmtPct(taxa, 0) + '</span>',
+         taxa == null ? (lista.some(function (c) { return c.fim < HOJE; }) ? 'Sem dados de presença conectados' : 'Disponível após a realização') : C.fmtInt(a.part) + ' participantes de ' + C.fmtInt(a.partB) +
+-          (usaGibs ? (chaveG === 'pagas' ? ' inscrições com pagamento registrado' : ' inscrições gratuitas registradas') +
+-            (a.insc > a.partB ? ' (de ' + C.fmtInt(a.insc) + ' no total)' : '') : ' inscritos'), taxa != null && taxaR != null ? chip((taxa - taxaR) * 100, 'pp') : '') +
++          (usaGibs ? (chaveG === 'pagas' ? ' inscrições pagas' : ' inscrições gratuitas') + ', em todos os cursos (critério dos Indicadores)' : ' inscritos'), taxa != null && taxaR != null ? chip((taxa - taxaR) * 100, 'pp') : '') +
+       kpi('NPS das atividades', npsC == null ? '—' : C.fmtDec(npsC, 0) + '<small>de 100</small>', npsC == null ? SEM_NPS : npsBarra(a.nc) + C.fmtInt(C.respostas(a.nc)) + ' respostas',
+         npsC != null && npsCR != null ? chip(npsC - npsCR, 'pts') : '') +
+       kpi('NPS dos palestrantes', npsP == null ? '—' : C.fmtDec(npsP, 0) + '<small>de 100</small>', npsP == null ? SEM_NPS : npsBarra(a.np) + C.fmtInt(C.respostas(a.np)) + ' avaliações',

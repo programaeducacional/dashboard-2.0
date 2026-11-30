@@ -1,0 +1,7 @@
+{
+  "name": "auditoria-painel-pes",
+  "private": true,
+  "description": "Agente de auditoria do Painel PES 2.0: confere se os números batem entre as páginas",
+  "scripts": { "auditar": "node auditar.js" },
+  "dependencies": { "playwright": "^1.48.0" }
+}

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoria · Painel PES 2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --f-display: "Cabin", "Trebuchet MS", system-ui, sans-serif;
+  --f-text: "Work Sans", Arial, system-ui, sans-serif;
+  color-scheme: light;
+  --bg: #EEF3FA; --panel: #FFFFFF; --panel-sub: #F3F7FC;
+  --line: rgba(0, 45, 120, .11); --line-strong: rgba(0, 45, 120, .22);
+  --fg: #000F32; --fg-2: #23396A; --muted: #586C90; --accent: #0072BC;
+  --ok: #00A383; --ok-bg: rgba(0, 163, 131, .12);
+  --aviso: #B87F00; --aviso-bg: rgba(217, 154, 0, .14);
+  --falha: #E5484D; --falha-bg: rgba(229, 72, 77, .12);
+  --erro: #6E56CF; --erro-bg: rgba(110, 86, 207, .12);
+  --shadow: 0 8px 24px -16px rgba(0, 45, 120, .35);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #000F32; --panel: #031A4D; --panel-sub: rgba(0, 114, 188, .12);
+    --line: rgba(0, 185, 242, .14); --line-strong: rgba(0, 185, 242, .30);
+    --fg: #EAF4FF; --fg-2: #BFD4F2; --muted: #8199C2; --accent: #00B9F2;
+    --ok: #00F0B4; --ok-bg: rgba(0, 240, 180, .12);
+    --aviso: #FFC56E; --aviso-bg: rgba(255, 197, 110, .14);
+    --falha: #FF7A85; --falha-bg: rgba(255, 122, 133, .14);
+    --erro: #AD96DC; --erro-bg: rgba(173, 150, 220, .16);
+    --shadow: 0 18px 40px -28px rgba(0, 0, 0, .9);
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 var(--f-text); }
+main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; }
+a { color: var(--accent); }
+.topo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.topo h1 { font-size: 26px; letter-spacing: -.01em; }
+.topo .sub { color: var(--muted); margin-top: 4px; }
+.topo .acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--panel); color: var(--fg); text-decoration: none; font-weight: 500; }
+.btn:hover { border-color: var(--accent); }
+.selo { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-weight: 600; font-family: var(--f-display); }
+.selo i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.s-ok { color: var(--ok); background: var(--ok-bg); } .s-aviso { color: var(--aviso); background: var(--aviso-bg); }
+.s-falha { color: var(--falha); background: var(--falha-bg); } .s-erro { color: var(--erro); background: var(--erro-bg); }
+.cartao { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 2fr); gap: 12px; margin-bottom: 16px; }
+.kpi { padding: 14px 16px; }
+.kpi .rot { color: var(--muted); font-size: 12.5px; }
+.kpi .v { font: 600 30px/1.1 var(--f-display); margin-top: 6px; font-variant-numeric: tabular-nums; }
+.kpi.k-falha .v { color: var(--falha); } .kpi.k-aviso .v { color: var(--aviso); } .kpi.k-erro .v { color: var(--erro); } .kpi.k-ok .v { color: var(--ok); }
+.hist { display: flex; align-items: flex-end; gap: 3px; height: 38px; margin-top: 8px; }
+.hist span { flex: 1; min-width: 4px; max-width: 14px; border-radius: 3px; background: var(--ok); opacity: .85; }
+.hist span.h-aviso { background: var(--aviso); } .hist span.h-falha { background: var(--falha); }
+.ia { padding: 14px 18px; margin-bottom: 16px; border-left: 4px solid var(--accent); }
+.ia h3 { font-size: 15px; margin-bottom: 6px; } .ia p { margin: 0; white-space: pre-line; color: var(--fg-2); }
+.filtros { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 14px; }
+.chip { border: 1px solid var(--line-strong); background: var(--panel); color: var(--fg-2); border-radius: 999px; padding: 6px 12px; cursor: pointer; font: 500 13px var(--f-text); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.grupo { margin-bottom: 22px; }
+.grupo > h2 { font-size: 17px; margin: 0 0 4px; }
+.grupo > p { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; color: var(--muted); font-weight: 500; }
+tr:last-child td { border-bottom: 0; }
+td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lista { display: grid; gap: 10px; }
+.v-item { padding: 14px 16px; border-left: 4px solid transparent; }
+.v-item.st-ok { border-left-color: var(--ok); } .v-item.st-aviso { border-left-color: var(--aviso); }
+.v-item.st-falha { border-left-color: var(--falha); } .v-item.st-erro { border-left-color: var(--erro); }
+.v-cab { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.v-cab h3 { font-size: 15px; }
+.badge { font: 600 11.5px var(--f-display); padding: 3px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+.duelo { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 14px; align-items: center; margin-top: 10px; }
+.lado { background: var(--panel-sub); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+.lado .pg { font-size: 12px; color: var(--muted); }
+.lado .val { font: 600 22px/1.2 var(--f-display); font-variant-numeric: tabular-nums; }
+.lado .rl { font-size: 12.5px; color: var(--fg-2); overflow-wrap: anywhere; }
+.vs { color: var(--muted); font-size: 12px; }
+.dif { text-align: right; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.dif b { display: block; font: 600 16px var(--f-display); color: var(--fg); }
+.st-falha .dif b { color: var(--falha); } .st-aviso .dif b { color: var(--aviso); }
+.det { margin: 10px 0 0; color: var(--fg-2); }
+.causa { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--panel-sub); color: var(--fg-2); font-size: 13.5px; }
+.causa b { color: var(--fg); }
+.exemplos { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+.vazio { padding: 18px; color: var(--muted); text-align: center; }
+.rodape { margin-top: 28px; color: var(--muted); font-size: 12.5px; }
+@media (max-width: 860px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kpis .k-hist { grid-column: 1 / -1; }
+  .duelo { grid-template-columns: 1fr; } .vs { display: none; } .dif { text-align: left; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="topo">
+    <div>
+      <h1>Auditoria do Painel PES 2.0</h1>
+      <div class="sub" id="sub">Carregando…</div>
+    </div>
+    <div class="acoes">
+      <span class="selo" id="selo"></span>
+      <a class="btn" href="./">Abrir o painel</a>
+      <a class="btn" id="lnk-exec" href="#" hidden>Execução no GitHub</a>
+    </div>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+  <section class="cartao ia" id="ia" hidden><h3>Leitura da IA</h3><p id="ia-txt"></p></section>
+
+  <nav class="filtros" id="filtros" aria-label="Filtrar verificações"></nav>
+  <div id="grupos"></div>
+
+  <p class="rodape">A auditoria abre o painel num navegador, lê o que cada página mostra e compara com as outras páginas e com um recálculo feito direto dos arquivos publicados pelo n8n. Roda todo dia às 9h10 (GitHub Actions) e pode ser disparada à mão na aba Actions do repositório.</p>
+</main>
+
+<script>
+(function () {
+  var GRUPOS = {
+    'Atualização': 'Cada arquivo do painel foi gerado no prazo pelo seu workflow do n8n?',
+    'Entre páginas': 'O mesmo indicador mostra o mesmo número em páginas diferentes?',
+    'Recálculo': 'O que a tela mostra bate com a conta refeita do zero a partir dos arquivos?',
+    'Integridade': 'Os dados fazem sentido sozinhos?'
+  };
+  var NOME = { ok: 'ok', aviso: 'aviso', falha: 'falha', erro: 'erro de leitura' };
+  var filtro = null;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fmt(v, c) { return v == null || !isFinite(v) ? '—' : Number(v).toLocaleString('pt-BR', { minimumFractionDigits: c || 0, maximumFractionDigits: c || 0 }); }
+  function fmtV(v, u) {
+    if (u === '%') return fmt(v, 1) + '%';
+    if (u === 'pts') return fmt(v, 1);
+    if (u === 'R$') return 'R$ ' + fmt(v, 0);
+    return fmt(v, 0);
+  }
+  function fmtDif(x) {
+    if (x.dif == null) return '';
+    if (x.tipo === 'pp') return fmt(x.dif, 1) + ' p.p.<span> tolerância ' + fmt(x.tol, 1) + '</span>';
+    if (x.tipo === 'pts') return fmt(x.dif, 1) + ' pts<span> tolerância ' + fmt(x.tol, 0) + '</span>';
+    return fmt(x.dif * 100, 1) + '%<span> tolerância ' + fmt(x.tol * 100, 1) + '%</span>';
+  }
+  function badge(s) { return '<span class="badge s-' + s + '">' + NOME[s] + '</span>'; }
+  function dataHora(iso) { if (!iso) return '—'; var d = new Date(iso); return d.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }) + ' ' + d.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }); }
+
+  function render() {
+    var A = window.PES_AUDITORIA;
+    if (!A) { document.getElementById('sub').textContent = 'O arquivo auditoria.js ainda não foi gerado. Rode o workflow "Auditoria do painel" na aba Actions do GitHub.'; return; }
+    var R = A.resumo, V = A.verificacoes || [];
+    document.getElementById('sub').textContent = 'Última execução: ' + A.carimbo + ' · dados do painel de ' + (A.hoje_painel || '—').split('-').reverse().join('/') + ' · ' + R.total + ' verificações';
+    var selo = document.getElementById('selo'), probl = R.falha + R.erro;
+    selo.className = 'selo ' + (probl ? 's-falha' : R.aviso ? 's-aviso' : 's-ok');
+    selo.innerHTML = '<i></i>' + (probl ? probl + (probl > 1 ? ' problemas' : ' problema') : R.aviso ? 'Sem falhas, com avisos' : 'Tudo batendo');
+    if (A.execucao) { var l = document.getElementById('lnk-exec'); l.href = A.execucao; l.hidden = false; }
+
+    var hist = (A.historico || []).slice(-30);
+    document.getElementById('kpis').innerHTML =
+      ['falha', 'aviso', 'erro', 'ok'].map(function (s) {
+        return '<div class="cartao kpi k-' + s + '"><div class="rot">' + { falha: 'Falhas', aviso: 'Avisos', erro: 'Erros de leitura', ok: 'Verificações ok' }[s] + '</div><div class="v">' + fmt(R[s]) + '</div></div>';
+      }).join('') +
+      '<div class="cartao kpi k-hist"><div class="rot">Histórico · ' + (hist.length > 1 ? 'últimas ' + hist.length + ' execuções' : '1 execução') + '</div><div class="hist">' + hist.map(function (h) {
+        var c = h.falha + (h.erro || 0) ? 'h-falha' : h.aviso ? 'h-aviso' : '';
+        var alt = 40 + Math.min(60, (h.falha + h.aviso) * 12);
+        return '<span class="' + c + '" style="height:' + alt + '%" title="' + esc(dataHora(h.em) + ': ' + h.falha + ' falhas, ' + h.aviso + ' avisos') + '"></span>';
+      }).join('') + '</div></div>';
+
+    if (A.leitura_ia) { document.getElementById('ia').hidden = false; document.getElementById('ia-txt').textContent = A.leitura_ia; }
+
+    if (filtro == null) filtro = probl || R.aviso ? 'problemas' : 'todos';
+    var ops = [['problemas', 'Só o que pede atenção'], ['todos', 'Todas']].concat(Object.keys(GRUPOS).map(function (g) { return [g, g]; }));
+    var nav = document.getElementById('filtros');
+    nav.innerHTML = ops.map(function (o) { return '<button class="chip" type="button" data-f="' + esc(o[0]) + '" aria-pressed="' + (filtro === o[0]) + '">' + esc(o[1]) + '</button>'; }).join('');
+    nav.onclick = function (e) { var b = e.target.closest('.chip'); if (!b) return; filtro = b.getAttribute('data-f'); render(); };
+
+    var ordem = { falha: 0, erro: 1, aviso: 2, ok: 3 };
+    var html = Object.keys(GRUPOS).map(function (g) {
+      if (GRUPOS[filtro] && filtro !== g) return '';
+      var itens = V.filter(function (v) { return v.grupo === g && (filtro !== 'problemas' || v.status !== 'ok'); })
+        .sort(function (a, b) { return ordem[a.status] - ordem[b.status]; });
+      if (!itens.length && filtro === 'problemas') return '';
+      var corpo;
+      if (g === 'Atualização') {
+        corpo = '<div class="cartao"><table><thead><tr><th>Arquivo</th><th>Workflow</th><th>Gerado em</th><th>Situação</th><th></th></tr></thead><tbody>' +
+          itens.map(function (v) {
+            return '<tr><td><b>' + esc(v.titulo) + '</b></td><td>' + esc(v.workflow || '') + '</td><td class="n">' + (v.gerado_em ? dataHora(v.gerado_em) : '—') + '</td><td>' + esc(v.detalhe || '') + '</td><td>' + badge(v.status) + '</td></tr>';
+          }).join('') + '</tbody></table></div>';
+      } else {
+        corpo = '<div class="lista">' + itens.map(function (v) {
+          var duelo = v.a && v.b ? '<div class="duelo">' +
+            '<div class="lado"><div class="pg">' + esc(v.a.pagina) + '</div><div class="val">' + fmtV(v.a.valor, v.unidade) + '</div><div class="rl">' + esc(v.a.rotulo) + (v.a.texto ? ' · ' + esc(v.a.texto) : '') + '</div></div>' +
+            '<div class="vs">×</div>' +
+            '<div class="lado"><div class="pg">' + esc(v.b.pagina) + '</div><div class="val">' + fmtV(v.b.valor, v.unidade) + '</div><div class="rl">' + esc(v.b.rotulo) + (v.b.texto ? ' · ' + esc(v.b.texto) : '') + '</div></div>' +
+            '<div class="dif">diferença<b>' + fmtDif(v).split('<span>')[0] + '</b>' + (fmtDif(v).split('<span>')[1] || '').replace('</span>', '') + '</div></div>' : '';
+          var det = !duelo || v.status === 'erro' ? '<p class="det">' + esc(v.detalhe || '') + '</p>' : '';
+          var causa = v.causa ? '<div class="causa"><b>Provável causa.</b> ' + esc(v.causa) + (v.correcao ? '<br><b>Como corrigir.</b> ' + esc(v.correcao) : '') + '</div>' : '';
+          var ex = v.exemplos && v.exemplos.length ? '<ul class="exemplos">' + v.exemplos.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '';
+          return '<article class="cartao v-item st-' + v.status + '"><div class="v-cab"><h3>' + esc(v.titulo) + '</h3>' + badge(v.status) + '</div>' + duelo + det + causa + ex + '</article>';
+        }).join('') + '</div>';
+      }
+      return '<section class="grupo"><h2>' + esc(g) + '</h2><p>' + esc(GRUPOS[g]) + '</p>' + (itens.length ? corpo : '<div class="cartao vazio">Nada aqui.</div>') + '</section>';
+    }).join('');
+    document.getElementById('grupos').innerHTML = html || '<div class="cartao vazio">Nenhuma verificação pede atenção. Tudo batendo.</div>';
+  }
+
+  /* Lê o auditoria.js direto do repositório (sem esperar a publicação do GitHub Pages);
+     se não conseguir, usa a cópia publicada junto com esta página. */
+  var RAW = 'https://raw.githubusercontent.com/programaeducacional/dashboard-2.0/main/auditoria.js';
+  function local() {
+    var s = document.createElement('script');
+    s.src = 'auditoria.js?v=' + Date.now();
+    s.onload = s.onerror = render;
+    document.head.appendChild(s);
+  }
+  fetch(RAW + '?v=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (t) { var i = t.indexOf('{'), f = t.lastIndexOf('}'); window.PES_AUDITORIA = JSON.parse(t.slice(i, f + 1)); render(); })
+    .catch(local);
+})();
+</script>
+</body>
+</html>
