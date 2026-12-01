@@ -17,7 +17,7 @@
                           a atividades que existem etc.)
 
    Saídas (na raiz do repositório):
-     · auditoria.js ............ lido pela página auditoria.html
+     · auditoria.js ............ lido pelo botão AUDITORIA, na página Indicadores
      · auditoria/resumo.md ..... texto da issue aberta quando algo falha
 
    Uso local:   cd auditoria && npm install && npx playwright install chromium && node auditar.js
@@ -154,7 +154,8 @@ async function lerPainel() {
   await tentar('Indicadores', async () => {
     await ir('indicadores');
     L.indicadores = await pagina.$$eval('#t-gibs tbody tr', rs => rs.map(r => ({
-      nome: (r.querySelector('.g-ind') || {}).innerText || '', valor: (r.querySelector('.g-val') || {}).innerText || '',
+      gid: r.getAttribute('data-gid') || null, nome: ((r.querySelector('.g-ind b') || r.querySelector('.g-ind') || {}).innerText || '').trim(),
+      peso: (r.querySelector('.g-peso') || {}).innerText || '', valor: (r.querySelector('.g-val') || {}).innerText || '',
       fonte: r.querySelector('.g-fonte.inf') ? 'informado' : r.querySelector('.g-fonte.auto') ? 'automatico' : 'pendente', dica: r.title || '' })));
   });
 
@@ -215,6 +216,8 @@ function recalcular(W, hoje) {
   // Comparação, "Ano até ontem": atividades pela data de início
   let p2 = 0, b2 = 0; ate.forEach(c => { if (c.participantes != null) { p2 += c.participantes; b2 += base(c); } });
   R.comparacao_ano = { n: ate.length, insc: ate.reduce((s, c) => s + (c.inscricoes || 0), 0), taxa: pct(p2, b2), nps: npsDe(ate.map(c => c.nps_curso)).nps };
+  // cursos do ano que já têm avaliação mas ainda não têm presença (em andamento): a Qualidade soma os inscritos deles, a Atividades não
+  R.qual_sem_presenca = doAno.filter(c => c.pesquisa && c.pesquisa.aval && c.participantes == null);
   // Público: inscrições do ano no cubo
   const cubo = ((W.PES_PUBLICO || {}).publico || {}).cubo || [];
   R.publico_insc_ano = cubo.length ? cubo.filter(r => r[0] === +ano).reduce((s, r) => s + (r[5] || 0), 0) : null;
@@ -300,6 +303,15 @@ function regras(W, info, L, R, agora) {
   comparar({ id: 'paginas:inscritos-qualidade', grupo: 'Entre páginas', titulo: 'Inscritos dos cursos realizados', tipo: 'rel', sev: 'aviso', unidade: 'inscrições',
     a: { pagina: 'Atividades', rotulo: 'base da Taxa de participação', valor: tAll && tAll.c.b }, b: { pagina: 'Qualidade', rotulo: 'Inscritos', valor: num((q['Inscritos'] || {}).valor) },
     causa: 'A base da taxa em Atividades são os inscritos ativos da API nos cursos com presença; Qualidade usa os inscritos registrados na base de pesquisas. Cursos com cancelamentos depois do evento costumam explicar a diferença.' });
+  (function () {
+    const v = V[V.length - 1], sp = R.qual_sem_presenca || [], soma = sp.reduce((s, c) => s + (c.inscritos_base != null ? c.inscritos_base : (c.inscricoes || 0)), 0);
+    if (!sp.length || v.a.valor == null || v.b.valor == null) return;
+    const nota = sp.length + (sp.length > 1 ? ' atividades em andamento já têm avaliação e ainda não têm presença' : ' atividade em andamento já tem avaliação e ainda não tem presença') +
+      ': ' + sp.map(c => '“' + c.titulo + '” (' + fmt(c.inscricoes) + ' inscritos, termina em ' + c.fim.split('-').reverse().join('/') + ')').join('; ') +
+      '. A Qualidade soma os inscritos dela; a Atividades só entra com ela quando a presença chegar.';
+    if (Math.abs(v.a.valor + soma - v.b.valor) < 1) { v.status = 'ok'; v.causa = null; v.nota = 'Diferença explicada. ' + nota; }
+    else if (v.status !== 'ok') v.causa = nota + ' Mesmo descontando isso, sobra diferença: ' + v.causa;
+  })();
 
   // 2.5 inscrições do ano: Atividades × Público
   const pubCtx = ((L.publico || {})['Usuários únicos'] || {}).ctx;
@@ -310,7 +322,7 @@ function regras(W, info, L, R, agora) {
   // 2.6 receita: Indicadores × Receita
   const rRec = linhaInd('receita'), recPg = num(((L.receita || {})['Receita recebida'] || {}).valor);
   const metasAno = (((W.PES_METAS || {}).anos || {})[ano] || {}).informados || {};
-  comparar({ id: 'paginas:receita', grupo: 'Entre páginas', titulo: 'Receita do ano', tipo: 'rel', unidade: 'R$',
+  comparar({ id: 'paginas:receita', grupo: 'Entre páginas', titulo: 'Receita do ano', tipo: 'rel', unidade: 'R$', sev: metasAno.receita_manual ? 'aviso' : 'falha',
     a: { pagina: 'Indicadores', rotulo: 'Receita (R$ mil × 1.000)' + (rRec && rRec.fonte === 'informado' ? ' · valor digitado' : ''), valor: metasAno.receita != null ? +metasAno.receita * 1000 : rRec ? num(rRec.valor) * 1000 : null },
     b: { pagina: 'Receita', rotulo: 'Receita recebida (' + ano + ')', valor: recPg },
     causa: () => {
@@ -391,6 +403,59 @@ function regras(W, info, L, R, agora) {
     detalhe: L.falhas_leitura.length ? 'O auditor não conseguiu ler algumas páginas.' : 'Todas as páginas foram lidas.', exemplos: L.falhas_leitura });
 }
 
+/* ---------- 4b. relevância: o que cada verificação afeta ----------
+   alta  .. mexe num indicador da matriz GIBS, num arquivo que alimenta páginas ou quebra o painel
+   média .. o mesmo número aparece diferente em duas telas, ou a tela não reflete os dados
+   baixa .. diferença entre fontes que não muda nenhum indicador */
+const GIBS_IDS = ['participacao_pagos', 'participacao_gratuitos', 'receita', 'margem', 'satisfacao_areas', 'satisfacao_cursos', 'satisfacao_associados'];
+const GIBS_POR_NOME = [['cursos pagos', 'participacao_pagos'], ['cursos gratuitos', 'participacao_gratuitos'], ['receita', 'receita'], ['margem', 'margem'],
+  ['áreas técnicas', 'satisfacao_areas'], ['satisfação dos cursos', 'satisfacao_cursos'], ['associados', 'satisfacao_associados']];
+const PART = ['participacao_pagos', 'participacao_gratuitos'];
+const GIBS_DE = {
+  'paginas:participacao-gratuitos': ['participacao_gratuitos'], 'recalculo:gibs-gratuitos': ['participacao_gratuitos'],
+  'paginas:participacao-pagos': ['participacao_pagos'], 'recalculo:gibs-pagos': ['participacao_pagos'],
+  'paginas:nps-atividades-indicadores': ['satisfacao_cursos'],
+  'paginas:receita': ['receita'], 'atualizacao:receita.js': ['receita'],
+  'paginas:satisfacao-areas': ['satisfacao_areas'], 'atualizacao:pesquisas_internas.js': ['satisfacao_areas'],
+  'atualizacao:atividades.js': PART.concat('satisfacao_cursos'), 'atualizacao:fonte-sistema': PART,
+  'integridade:gibs': PART, 'integridade:gibs-soma': PART, 'integridade:sem-gibs': PART
+};
+const PAGINAS_DO_ARQUIVO = { 'atividades.js': 'Atividades, Comparação, Qualidade e Indicadores', 'divulgacoes.js': 'Divulgações', 'publico.js': 'Público',
+  'comparacao.js': 'a leitura da IA na Comparação', 'receita.js': 'Receita e o indicador de receita', 'pesquisas_internas.js': 'Qualidade · Interno e o indicador das áreas técnicas',
+  'indicadores.js': 'os valores digitados da matriz GIBS' };
+function classificar(L) {
+  const linhas = (L.indicadores || []).map(r => {
+    const id = r.gid || (GIBS_POR_NOME.find(([k]) => r.nome.toLowerCase().includes(k)) || [])[1] || null;
+    return Object.assign({}, r, { id, pesoN: num(r.peso) });
+  });
+  const porId = new Map(linhas.filter(r => r.id).map(r => [r.id, r]));
+  const CURTO = { participacao_pagos: 'Participação nos pagos', participacao_gratuitos: 'Participação nos gratuitos', receita: 'Receita', margem: 'Margem',
+    satisfacao_areas: 'Satisfação das áreas técnicas', satisfacao_cursos: 'Satisfação dos cursos', satisfacao_associados: 'Satisfação dos associados' };
+  const nomeG = id => { const r = porId.get(id); return (CURTO[id] || id) + (r && r.pesoN != null ? ' (peso ' + fmt(r.pesoN) + '%)' : ''); };
+  V.forEach(v => {
+    const g = GIBS_DE[v.id] || [];
+    v.gibs = g;
+    if (g.length) { v.relevancia = 'alta'; v.por_que = 'Afeta ' + (g.length > 1 ? 'os indicadores' : 'o indicador') + ' da matriz GIBS: ' + g.map(nomeG).join('; ') + '. Um valor errado muda a pontuação do ano.'; }
+    else if (v.id.startsWith('atualizacao:')) {
+      const arq = v.id.split(':')[1], cfg = CFG.arquivos[arq];
+      v.relevancia = cfg && cfg.horas ? 'alta' : 'media';
+      v.por_que = PAGINAS_DO_ARQUIVO[arq] ? 'Alimenta ' + PAGINAS_DO_ARQUIVO[arq] + '. Se para de atualizar, essas telas mostram dados velhos sem avisar.' : 'Arquivo do painel.';
+    }
+    else if (v.id === 'integridade:erros-js' || v.id === 'integridade:leitura') { v.relevancia = 'alta'; v.por_que = 'Uma página com erro ou que não abre esconde todos os números dela.'; }
+    else if (v.grupo === 'Entre páginas') { v.relevancia = v.sev === 'aviso' ? 'baixa' : 'media'; v.por_que = 'O mesmo dado aparece com valores diferentes em duas telas: quem compara as páginas passa a desconfiar do painel.'; }
+    else if (v.grupo === 'Recálculo') { v.relevancia = 'media'; v.por_que = 'A tela não mostra o que os dados dizem: alguma regra de cálculo da página mudou ou tem erro.'; }
+    else if (v.status === 'aviso' || ['integridade:receita-curso', 'integridade:status'].includes(v.id)) { v.relevancia = 'baixa'; v.por_que = 'Diferença entre fontes que não muda nenhum indicador, mas pode virar divergência se crescer.'; }
+    else { v.relevancia = 'media'; v.por_que = 'Dado inconsistente na origem: distorce os totais e as taxas das páginas que o usam.'; }
+  });
+  // situação de cada indicador da matriz: a pior entre as verificações ligadas a ele
+  const peso = { falha: 3, erro: 2, aviso: 1, ok: 0 };
+  return GIBS_IDS.map(id => {
+    const r = porId.get(id) || {}, vs = V.filter(v => (v.gibs || []).includes(id));
+    let status = vs.length ? vs.reduce((a, v) => peso[v.status] > peso[a] ? v.status : a, 'ok') : (r.fonte === 'informado' ? 'digitado' : 'sem_conferencia');
+    return { id, nome: r.nome || id, peso: r.pesoN != null ? r.pesoN : null, valor: r.valor || null, fonte: r.fonte || null, status, verificacoes: vs.map(v => v.id) };
+  });
+}
+
 /* ---------- 5. leitura da IA (opcional) ---------- */
 async function leituraIA(problemas) {
   if (!process.env.ANTHROPIC_API_KEY || !problemas.length) return null;
@@ -417,6 +482,7 @@ async function leituraIA(problemas) {
   const R = recalcular(W, hoje);
   regras(W, info, L, R, agora);
 
+  const gibs_resumo = classificar(L);
   const conta = s => V.filter(v => v.status === s).length;
   const resumo = { ok: conta('ok'), aviso: conta('aviso'), falha: conta('falha'), erro: conta('erro'), total: V.length };
   const problemas = V.filter(v => v.status !== 'ok');
@@ -429,7 +495,7 @@ async function leituraIA(problemas) {
 
   const saida = { gerado_em: new Date().toISOString(), carimbo: agora.carimbo, hoje_painel: hoje, commit: process.env.GITHUB_SHA || null,
     execucao: process.env.GITHUB_RUN_ID ? 'https://github.com/' + process.env.GITHUB_REPOSITORY + '/actions/runs/' + process.env.GITHUB_RUN_ID : null,
-    resumo, leitura_ia: ia, verificacoes: V, historico };
+    resumo, gibs: gibs_resumo, leitura_ia: ia, verificacoes: V, historico };
   fs.writeFileSync(SAIDA, '/* Painel PES 2.0 · auditoria.js · gerado pela auditoria em ' + agora.carimbo + ' */\nwindow.PES_AUDITORIA = ' + JSON.stringify(saida) + ';\n');
 
   // texto da issue
