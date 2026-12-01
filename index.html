@@ -1509,7 +1509,120 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
   .aud-duelo { grid-template-columns: 1fr; } .aud-vs { display: none; } .aud-dif { text-align: left; }
 }
 .aud-g .aud-selo { white-space: normal; text-align: left; }
+
+/* ===================== Aba individual da atividade ===================== */
+#t-atv tbody tr[data-id] { cursor: pointer; }
+#t-atv .lk-curso { color: inherit; text-decoration: none; }
+#t-atv .lk-curso:hover b, #t-atv .lk-curso:focus-visible b { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+#t-atv .lk-curso:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.voltar { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px 0 10px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--fg); text-decoration: none; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.voltar svg { width: 16px; height: 16px; stroke: var(--accent); fill: none; stroke-width: 2; }
+.voltar:hover { border-color: var(--accent); }
+.cur-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12.5px; color: var(--fg-2); }
+.cur-chips .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); white-space: nowrap; }
+.cur-chips .pill.ab { border-color: var(--up); color: var(--up); }
+.btn-acao { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid transparent; cursor: pointer;
+  background: linear-gradient(120deg, #00B9F2, #00F0B4); color: #00194A; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.btn-acao svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+.btn-acao:hover { filter: brightness(1.06); }
+.btn-acao:disabled { opacity: .55; cursor: wait; }
+.btn-sec { height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--fg); cursor: pointer; font-size: 13px; }
+.cur-grade { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); min-height: 0; min-width: 0; }
+.cur-grade > .painel { min-height: 0; }
+.cur-grade .busca { min-width: 0; width: 100%; max-width: 220px; margin-left: auto; height: 32px; }
+.cur-barras { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+.cur-barras li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; font-size: 13px; }
+.cur-barras .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg); }
+.cur-barras .nm.ni { color: var(--muted); font-style: italic; }
+.cur-barras .vl { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cur-barras .vl small { color: var(--muted); margin-left: 6px; }
+.cur-barras .br { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.cur-barras .br i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--data-2, #0072BC), var(--data)); }
+.cur-vazio { padding: 18px 4px; color: var(--muted); font-size: 13px; line-height: 1.5; white-space: normal; }
+#t-cur-emp .pct { color: var(--muted); font-size: 12px; }
+#t-cur-emp .mini-b { display: inline-block; width: 60px; height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; vertical-align: middle; margin-right: 8px; }
+#t-cur-emp .mini-b i { display: block; height: 100%; background: var(--data); }
+.tabela .titulo .tag-assoc { display: inline-flex; margin: 0; padding: 0 8px; border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 1.6;
+  color: var(--up); border: 1px solid currentColor; }
+#t-cur-emp td.titulo b { white-space: normal; overflow-wrap: anywhere; }
+#t-cur-emp td.titulo .linha-sub { margin-top: 4px; }
+.kpi .kpi-btn { all: unset; cursor: pointer; color: var(--accent); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.kpi .pres-barra { display: flex; width: 100%; height: 6px; border-radius: 3px; overflow: hidden; background: var(--line); }
+.kpi .pres-barra i:nth-child(1) { background: var(--up); }
+.kpi .pres-barra i:nth-child(2) { background: var(--down); }
+.kpi .leg-pres { display: inline-flex; align-items: center; gap: 5px; }
+.kpi .leg-pres::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+@media (max-width: 1180px) { .cur-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .cur-grade > .painel:first-child { grid-column: 1 / -1; max-height: 520px; } }
+@media (max-width: 760px) { .cur-grade { grid-template-columns: minmax(0, 1fr); } }
+
+/* diálogo de envio da confirmação de presença */
+.dlg-pres { width: min(520px, calc(100vw - 32px)); padding: 0; border-radius: 16px; border: 1px solid var(--line-strong); background: var(--panel-solid); color: var(--fg); box-shadow: var(--menu-shadow); }
+.dlg-pres::backdrop { background: rgba(0, 10, 40, .62); backdrop-filter: blur(2px); }
+.dlg-pres form { display: grid; gap: 14px; padding: 20px 22px 18px; }
+.dlg-pres header { display: flex; align-items: center; gap: 10px; }
+.dlg-pres h2 { margin: 0; font: 600 17px/1.25 var(--f-display); }
+.dlg-curso { margin: 0; font-size: 13.5px; color: var(--fg-2); line-height: 1.45; }
+.dlg-resumo { padding: 11px 13px; border-radius: var(--r-md); background: var(--panel-sub); border: 1px solid var(--line); font-size: 13px; line-height: 1.5; }
+.dlg-campo { display: grid; gap: 5px; font-size: 13px; }
+.dlg-campo > span { font-weight: 600; }
+.dlg-campo em { font-style: normal; color: var(--muted); font-weight: 400; }
+.dlg-campo small { color: var(--muted); font-size: 12px; }
+.dlg-pres input[type=date], .dlg-pres input[type=email], .dlg-pres input[type=password], .dlg-pres textarea {
+  width: 100%; border: 1px solid var(--line-strong); border-radius: var(--r-sm); padding: 8px 10px; background: var(--panel-sub); color: var(--fg); font: inherit; font-size: 13.5px; color-scheme: dark; }
+.dlg-pres textarea { resize: vertical; min-height: 64px; }
+.dlg-check { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
+.dlg-erro { margin: 0; padding: 9px 12px; border-radius: var(--r-sm); background: var(--down-bg, rgba(255,143,28,.16)); color: var(--down); font-size: 13px; }
+.dlg-ok { margin: 0; padding: 9px 12px; border-radius: var(--r-sm); background: var(--up-bg, rgba(0,240,180,.14)); color: var(--up); font-size: 13px; }
+.dlg-pres footer { display: flex; justify-content: flex-end; gap: 10px; padding-top: 4px; }
+
+/* ===================== Comparação: gráfico mais limpo e caixa "Inscrições por" na altura do gráfico ===================== */
+#pg-comparacao .area-comp { grid-template-columns: minmax(0, 1.55fr) minmax(400px, 1fr); align-items: stretch; }
+#pg-comparacao .coluna { grid-template-rows: minmax(0, 1fr); }
+#pg-comparacao .coluna > .painel { height: 100%; }
+#pg-comparacao .painel.grande > header { flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 6px; }
+#pg-comparacao .painel.grande > header .dir { margin-left: 0; }
+#pg-comparacao #tit-anual .nota { font: 400 12px var(--f-text); color: var(--muted); margin-left: 8px; }
+#pg-comparacao #leg-anual:empty { display: none; }
+#nota-anual { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; font-size: 12.5px; color: var(--fg-2); }
+#nota-anual .ra-item { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+#nota-anual .ra-item b { font: 600 16px var(--f-display); color: var(--fg); }
+#nota-anual .ra-fim { margin-left: auto; color: var(--muted); }
+#nota-anual .ra-fim b { color: var(--fg-2); font-size: 14px; }
+.ra-cheia, .ra-trac, .hb-ant { display: inline-block; width: 18px; height: 0; border-top: 2.5px solid var(--data); }
+.ra-trac { border-top: 2px dashed var(--muted); }
+.hb-ant { border-top: 4px solid var(--organico); border-radius: 2px; }
+#pg-comparacao .painel.grande .corpo { min-height: 260px; }
+#pg-comparacao .eixo text { font-size: 11.5px; }
+#pg-comparacao .meses { margin-top: 6px; padding-top: 12px; }
+#pg-comparacao .mes { gap: 1px; padding: 2px 0; }
+#pg-comparacao .mes + .mes { border-left: 0; }
+#pg-comparacao .mes .q { font-size: 14.5px; }
+#pg-comparacao .mes .d { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+#pg-comparacao .mes .d.up { color: var(--up); }
+#pg-comparacao .mes .d.down { color: var(--down); }
+#pg-comparacao .mes.parcial { background: transparent; }
+#pg-comparacao .mes.parcial .m { color: var(--accent); }
+#pg-comparacao .hbars { gap: 18px; }
+#pg-comparacao .hbar .nome { font-size: 13.5px; color: var(--fg); }
+#pg-comparacao .hbar .trilha { height: 8px; }
+#pg-comparacao .hbar .trilha.ant { height: 4px; margin-top: -1px; }
+#pg-comparacao .hbar .trilha.ant i { background: var(--organico); }
+.hb-leg { display: flex; gap: 16px; font-size: 12px; color: var(--muted); }
+.hb-leg span { display: inline-flex; align-items: center; gap: 7px; }
+.hb-total { display: flex; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--fg-2); }
+.hb-total b { font: 600 18px var(--f-display); color: var(--fg); }
+.hb-total .nota { margin-left: auto; }
+@media (max-width: 1180px) { #pg-comparacao .area-comp { grid-template-columns: minmax(0, 1fr); } #pg-comparacao .coluna > .painel { min-height: 320px; } }
+
+/* ===================== Atividades: período personalizado ===================== */
+.datas-atv { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 8px 0 12px; border-radius: 999px; border: 1px solid var(--accent);
+  background: var(--accent-soft); font-size: 12.5px; color: var(--fg-2); }
+.datas-atv input { width: 132px; border: 0; background: transparent; color: var(--fg); font: 500 13px var(--f-text); color-scheme: dark; padding: 4px 2px; }
+.datas-atv input:focus-visible { outline: 2px solid var(--accent); border-radius: 4px; }
 </style>
+<!-- Confirmação de presença: endereço público dos webhooks do n8n (sem senhas ou chaves aqui) -->
+<script type="application/json" id="pes-presenca-config">{"webhookBase":"https://gibs-sindusfarma.app.n8n.cloud/webhook/pes-presenca"}</script>
 </head>
 <body class="pes">
 <div class="backdrop" aria-hidden="true">
@@ -1592,6 +1705,7 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
         <div class="dd" id="dd-formato"></div>
         <div class="dd" id="dd-area"></div>
         <div class="dd" id="dd-ano"></div>
+        <div class="datas-atv" id="datas-atv" hidden><input type="date" id="atv-de" aria-label="Período: de"><span>até</span><input type="date" id="atv-ate" aria-label="Período: até"></div>
         <button class="switch" type="button" role="switch" aria-checked="false" id="sw-evo"><span class="trilho" aria-hidden="true"></span>Evolução</button>
         <div class="dd so-evo" id="dd-ref"></div>
         <button class="limpar" type="button" id="limpar-atv" hidden>Limpar filtros</button>
@@ -1616,6 +1730,41 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
             <div class="corpo rolagem"><div class="insights" id="ins-atv"></div></div>
           </div>
         </aside>
+    </section>
+
+    <!-- ===================== Aba individual da atividade (#curso/ID) ===================== -->
+    <section class="pagina pg-curso" id="pg-curso" data-pg="curso" aria-labelledby="titulo-pg" hidden>
+      <div class="filtros">
+        <a class="voltar" href="#atividades" id="cur-voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Atividades</a>
+        <div class="cur-chips" id="cur-chips"></div>
+        <div class="direita">
+          <button class="btn-leitura" type="button" id="cur-copiar" title="Copia o consolidado de empresas, por exemplo: EMS (10), Brainfarma (5)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copiar empresas</span>
+          </button>
+          <button class="btn-acao" type="button" id="cur-enviar" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2-6-8-2z"/></svg>Enviar confirmação de presença
+          </button>
+        </div>
+      </div>
+
+      <div class="painel cluster" id="kpis-cur" aria-live="polite"></div>
+
+      <div class="cur-grade">
+        <div class="painel tabela-p compacta">
+          <header><h2>Empresas</h2><span class="nota" id="cur-n-emp"></span>
+            <label class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="cur-busca" type="search" placeholder="Buscar empresa" aria-label="Buscar empresa nesta atividade"></label>
+          </header>
+          <div class="corpo rolagem"><table class="tabela" id="t-cur-emp"></table></div>
+        </div>
+        <div class="painel">
+          <header><h2>Departamentos</h2><span class="nota" id="cur-n-dep"></span></header>
+          <div class="corpo rolagem" id="cur-dep"></div>
+        </div>
+        <div class="painel">
+          <header><h2>Cargos</h2><span class="nota" id="cur-n-car"></span></header>
+          <div class="corpo rolagem" id="cur-car"></div>
+        </div>
+      </div>
     </section>
 
     <!-- ===================== Página 2 · Divulgações ===================== -->
@@ -2008,6 +2157,27 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
         </aside>
     </section>
   </main>
+  <!-- ===================== Envio da confirmação de presença ===================== -->
+  <dialog class="dlg-pres" id="dlg-presenca" aria-labelledby="dlg-pres-tit">
+    <form id="form-presenca" novalidate>
+      <header><h2 id="dlg-pres-tit">Enviar confirmação de presença</h2>
+        <button class="fechar" type="button" id="dlg-pres-x" aria-label="Fechar"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1 1 11"/></svg></button></header>
+      <p class="dlg-curso" id="dlg-pres-curso"></p>
+      <div class="dlg-resumo" id="dlg-pres-resumo"></div>
+      <label class="dlg-campo"><span>Responder até</span><input type="date" id="dlg-pres-prazo" required>
+        <small>Depois desta data o link do e-mail deixa de aceitar respostas.</small></label>
+      <label class="dlg-campo"><span>Recado no e-mail <em>(opcional)</em></span>
+        <textarea id="dlg-pres-msg" maxlength="600" rows="3" placeholder="Ex.: Leve um documento com foto para a portaria."></textarea></label>
+      <label class="dlg-check"><input type="checkbox" id="dlg-pres-teste">Enviar só um e-mail de teste, sem registrar nada</label>
+      <input type="email" id="dlg-pres-teste-email" placeholder="seu.email@sindusfarma.org.br" aria-label="E-mail para o teste" hidden>
+      <label class="dlg-campo"><span>Código da equipe PES</span><input type="password" id="dlg-pres-codigo" autocomplete="off" required>
+        <small>O mesmo código configurado no workflow do n8n. Fica salvo só neste navegador.</small></label>
+      <p class="dlg-erro" id="dlg-pres-erro" role="alert" hidden></p>
+      <p class="dlg-ok" id="dlg-pres-ok-msg" role="status" hidden></p>
+      <footer><button type="button" class="btn-sec" id="dlg-pres-cancelar">Cancelar</button><button type="submit" class="btn-acao" id="dlg-pres-ok">Enviar</button></footer>
+    </form>
+  </dialog>
+
 </div>
 <div class="tip" id="tip" role="tooltip"></div>
 
@@ -2866,7 +3036,26 @@ function gerarPublicoDemo(P) {
   });
   var resp = {}; resp[String(anos[1])] = { pessoas_que_inscreveram_outras: 64, inscricoes_feitas_por_outra_pessoa: 412, inscricoes_consultadas: 3900, atividades_com_inscricao_por_terceiros: 21,
     por_departamento: [[4, 31, 58], [2, 12, 19], [1, 9, 11], [7, 6, 8]], por_cargo: [[2, 27, 49], [3, 18, 26], [1, 11, 14], [5, 8, 9]], por_empresa: [[1, 9, 17], [2, 7, 12], [3, 6, 9]] };
-  return { cubo: cubo, potencial: potencial, responsaveis: resp, dim: dim, empresas_cadastradas: { todas: E.length + 4, associadas: 9, nao_associadas: E.length - 5 } };
+  // perfil por atividade (aba individual): empresas, departamentos e cargos de quem se inscreveu
+  var por_curso = {};
+  function reparte(total, n) {
+    var p = []; for (var i = 0; i < n; i++) p.push(Math.pow(rnd(), 2.2) + 0.02);
+    var s = p.reduce(function (a, b) { return a + b; }, 0), r = p.map(function (x) { return Math.floor(total * x / s); });
+    var falta = total - r.reduce(function (a, b) { return a + b; }, 0); for (i = 0; falta > 0; i = (i + 1) % n, falta--) r[i]++;
+    return r;
+  }
+  P.cursos.forEach(function (c) {
+    var t = c.inscricoes || 0; if (!t) return;
+    var real = c.inicio < new Date().toISOString().slice(0, 10), taxa = 0.62 + rnd() * 0.3;
+    var grupo = function (n, comNulo) {
+      var q = reparte(t, n), out = q.map(function (v, i) { return [i + 1, v, real ? Math.round(v * taxa) : 0]; }).filter(function (x) { return x[1]; });
+      if (comNulo && out.length > 2) { var u = out.pop(); out.push([null, u[1], u[2]]); }
+      return out.sort(function (a, b) { return b[1] - a[1]; });
+    };
+    var e = grupo(E.length, true), pr = e.reduce(function (a, x) { return a + x[2]; }, 0), pagas = c.modelo === 'pago' ? Math.round(t * 0.82) : 0;
+    por_curso[c.id] = { t: t, pr: real ? pr : null, e: e, d: grupo(Dp.length, true), c: grupo(Cg.length, false), pag: [pagas, c.modelo === 'pago' ? 0 : t, t - pagas - (c.modelo === 'pago' ? 0 : t)], terc: Math.round(t * 0.18) };
+  });
+  return { cubo: cubo, potencial: potencial, responsaveis: resp, dim: dim, por_curso: por_curso, empresas_cadastradas: { todas: E.length + 4, associadas: 9, nao_associadas: E.length - 5 } };
 }
 
 </script>
@@ -2954,7 +3143,7 @@ window.iniciarPainel = function () {
 
   /* ---------------- estado ---------------- */
   var estado = {
-    pg: 'atividades',
+    pg: 'atividades', cursoId: null,
     f: { status: 'todos', modelo: 'todos', formato: 'todos', area: 'todos', ano: ANO_ATUAL },
     evo: false, ref: 'ultima',
     sortA: { col: 'agenda', dir: 1 },
@@ -3171,6 +3360,7 @@ window.iniciarPainel = function () {
      ================================================================= */
   var PAGINAS = {
     atividades: ['Acompanhamento das atividades', 'Inscrições, participação e satisfação por atividade'],
+    curso: ['Atividade', 'Quem se inscreveu: empresas, departamentos, cargos e público da atividade'],
     divulgacoes: ['Divulgações', 'Ações do Trello e e-mails do sistema, atividade por atividade'],
     receita: ['Receita', 'Pagamentos das inscrições: total, evolução mensal e composição'],
     comparacao: ['Comparação entre períodos', 'O que mudou de um período para o outro, e por quê'],
@@ -3206,10 +3396,17 @@ window.iniciarPainel = function () {
   /* =================================================================
      Página 1 · Atividades
      ================================================================= */
+  // filtro de data da página Atividades: um ano, todos os anos ou um período personalizado (de/até, pela data de início)
+  function noPeriodoAtv(c) {
+    var f = estado.f, ini = String(c.inicio).slice(0, 10);
+    if (f.ano === 'todos') return true;
+    if (f.ano === 'periodo') return (!f.de || ini >= f.de) && (!f.ate || ini <= f.ate);
+    return ini.slice(0, 4) === f.ano;
+  }
   function atividadesFiltradas() {
     var f = estado.f;
     return IDX.cursos.filter(function (c) {
-      return (f.ano === 'todos' || String(c.inicio).slice(0, 4) === f.ano) && (f.status === 'todos' || c.status === f.status) &&
+      return noPeriodoAtv(c) && (f.status === 'todos' || c.status === f.status) &&
         (f.modelo === 'todos' || c.modelo === f.modelo) && (f.formato === 'todos' || c.formato === f.formato) &&
         (f.area === 'todos' || c.area === f.area);
     });
@@ -3232,7 +3429,7 @@ window.iniciarPainel = function () {
     /* Mesmo universo do Indicadores: inscrições com esse status de pagamento em TODOS os cursos
        (respeita Ano, Status, Formato e Área; ignora o Modelo do curso, que é o que o GIBS faz). */
     var baseG = !chaveG ? [] : IDX.cursos.filter(function (c) {
-      return (f.ano === 'todos' || String(c.inicio).slice(0, 4) === f.ano) && (f.status === 'todos' || c.status === f.status) &&
+      return noPeriodoAtv(c) && (f.status === 'todos' || c.status === f.status) &&
         (f.formato === 'todos' || c.formato === f.formato) && (f.area === 'todos' || c.area === f.area);
     });
     var usaGibs = !!chaveG && baseG.some(function (c) { return c.gibs && c.gibs[chaveG] && c.gibs[chaveG][1]; });
@@ -3314,7 +3511,7 @@ window.iniciarPainel = function () {
       var c = l.c, ocup = c.limite ? Math.min(1, l.inscricoes / c.limite) : null;
       var pal = (c.palestrantes || []).map(function (p) { return p.nome; }).filter(Boolean);
       var cel = {
-        titulo: '<td class="titulo"><b>' + esc(c.titulo) + '</b><span class="linha-sub">' + chipArea(c.area) + '</span></td>',
+        titulo: '<td class="titulo"><a class="lk-curso" href="#curso/' + c.id + '" title="Abrir a ficha da atividade (Ctrl+clique abre em nova aba)"><b>' + esc(c.titulo) + '</b></a><span class="linha-sub">' + chipArea(c.area) + '</span></td>',
         inicio: '<td class="data2"><b>' + dataCurtaAno(c.inicio) + '</b><span class="' + (c.status === 'abertas' ? 'st-ab' : 'st-enc') + '">' + STATUS_TXT[c.status] + '</span></td>',
         formato: '<td class="data2"><b>' + esc(C.FORMATOS[c.formato] || '—') + '</b><span class="st-enc">' + esc(C.MODELOS[c.modelo] || 'sem preço definido') + '</span></td>',
         inscricoes: '<td class="n"><span class="num-g">' + C.fmtInt(l.inscricoes) + '</span></td>',
@@ -3655,52 +3852,51 @@ window.iniciarPainel = function () {
     var iniB = Yb + '-01-01', fimB = Yb + '-12-31';
     var cur = fimA >= ini ? acumulado(ini, fimA) : [], prev = acumulado(iniB, fimB);
     var nDias = Math.max(C.difDias(ini, fimAno), C.difDias(iniB, fimB)) + 1;
-    $('#tit-anual').innerHTML = 'Inscrições acumuladas: ' + Y + ' × ' + Yb + ' <span class="nota">pela data das atividades</span>';
-    $('#leg-anual').innerHTML = '<span><i></i>' + Y + '</span><span><i class="tracejada"></i>' + Yb + '</span>';
-    var notaSerie = '';
+    $('#tit-anual').innerHTML = 'Inscrições acumuladas no ano <span class="nota">pela data de início das atividades</span>';
+    $('#leg-anual').innerHTML = '';
     var el = $('#g-anual');
+    meses(Y);   // a faixa dos meses entra antes de medir: senão o gráfico é desenhado mais alto e depois encolhe (ficava espremido)
     var ultimoA = cur.length ? cur[cur.length - 1] : 0, totalB = prev.length ? prev[prev.length - 1] : 0;
-    if (!ultimoA && !totalB) { el.innerHTML = '<div class="vazio">Sem inscrições registradas em ' + Yb + ' e ' + Y + '.</div>'; meses(Y); return; }
-    var T = tamanho(el), w = T.w, h = T.h, m = { l: 48, r: 108, t: 14, b: 26 };
+    if (!ultimoA && !totalB) { el.innerHTML = '<div class="vazio">Sem inscrições registradas em ' + Yb + ' e ' + Y + '.</div>'; $('#nota-anual').innerHTML = ''; return; }
+    var iH = cur.length - 1, vbHoje = iH >= 0 ? prev[Math.min(iH, prev.length - 1)] || 0 : null;
+    var ateQuando = cur.length ? C.addDias(ini, iH) : null;
+    // resumo acima do gráfico: faz o papel da legenda e evita rótulos soltos dentro do desenho
+    $('#nota-anual').innerHTML =
+      '<span class="ra-item"><i class="ra-cheia"></i>' + Y + (ateQuando ? ' até ' + C.dataCurta(ateQuando) : '') + '<b>' + C.fmtInt(ultimoA) + '</b></span>' +
+      (ateQuando ? '<span class="ra-item"><i class="ra-trac"></i>' + Yb + ' na mesma data<b>' + C.fmtInt(vbHoje) + '</b>' + (vbHoje ? chip((ultimoA - vbHoje) / vbHoje, 'pct', 1) : '') + '</span>' : '') +
+      '<span class="ra-item ra-fim">' + Yb + ' fechado<b>' + C.fmtInt(totalB) + '</b></span>';
+
+    var T = tamanho(el, 240), w = T.w, h = T.h, m = { l: 50, r: 18, t: 12, b: 28 };
     var iw = w - m.l - m.r, ih = h - m.t - m.b;
-    var tk = ticks(Math.max(ultimoA, totalB, 1), 5), top = tk[tk.length - 1];
+    var tk = ticks(Math.max(ultimoA, totalB, 1), 4), top = tk[tk.length - 1];
     var x = function (i) { return m.l + i / (nDias - 1) * iw; }, y = function (v) { return m.t + ih - v / top * ih; };
     function caminho(s) { return s.map(function (v, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); }).join(''); }
     var out = '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Inscrições acumuladas de ' + Y + ' comparadas a ' + Yb + '">';
-    out += '<defs><linearGradient id="gan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--data)" stop-opacity=".34"/><stop offset="1" stop-color="var(--data)" stop-opacity="0"/></linearGradient></defs>';
-    out += '<g class="grade eixo">' + tk.map(function (v) { return '<line x1="' + m.l + '" x2="' + (m.l + iw) + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text x="' + (m.l - 10) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + C.fmtInt(v) + '</text>'; }).join('') + '</g>';
-    // faixa do período atual selecionado
-    if (P.a[1] >= ini && P.a[0] <= fimAno) {
+    out += '<defs><linearGradient id="gan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--data)" stop-opacity=".22"/><stop offset="1" stop-color="var(--data)" stop-opacity="0"/></linearGradient></defs>';
+    // só linhas horizontais, discretas
+    out += '<g class="grade eixo">' + tk.map(function (v) {
+      return '<line x1="' + m.l + '" x2="' + (m.l + iw) + '" y1="' + y(v) + '" y2="' + y(v) + '"' + (v ? ' stroke-dasharray="2 4"' : '') + '/>' +
+        '<text x="' + (m.l - 10) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + (v >= 1000 ? C.fmtDec(v / 1000, v % 1000 ? 1 : 0) + ' mil' : C.fmtInt(v)) + '</text>';
+    }).join('') + '</g>';
+    // faixa do período selecionado (só quando é parte do ano)
+    if (P.a[1] >= ini && P.a[0] <= fimAno && !(P.a[0] <= ini && P.a[1] >= fimA)) {
       var i0 = C.difDias(ini, P.a[0] < ini ? ini : P.a[0]), i1 = C.difDias(ini, P.a[1] > fimAno ? fimAno : P.a[1]);
-      out += '<rect x="' + x(i0) + '" y="' + m.t + '" width="' + Math.max(2, x(i1) - x(i0)) + '" height="' + ih + '" fill="var(--accent-soft)"/>';
+      out += '<rect x="' + x(i0) + '" y="' + m.t + '" width="' + Math.max(2, x(i1) - x(i0)) + '" height="' + ih + '" fill="var(--accent-soft)" opacity=".7" rx="3"/>';
     }
-    // grade de meses
+    // meses no eixo, no centro de cada mês
     var lab = '';
     for (var mm = 0; mm < 12; mm++) {
       var i = C.difDias(ini, C.iso(new Date(Y, mm, 1))), iN = C.difDias(ini, C.iso(new Date(Y, mm + 1, 1)));
-      if (mm) out += '<line x1="' + x(i) + '" x2="' + x(i) + '" y1="' + m.t + '" y2="' + (m.t + ih) + '" stroke="var(--line)"/>';
-      lab += '<text x="' + ((x(i) + x(Math.min(iN, nDias - 1))) / 2) + '" y="' + (h - 7) + '" text-anchor="middle">' + C.MESES[mm] + '</text>';
+      lab += '<text x="' + ((x(i) + x(Math.min(iN, nDias - 1))) / 2) + '" y="' + (h - 8) + '" text-anchor="middle">' + C.MESES[mm] + '</text>';
     }
     out += '<g class="eixo">' + lab + '</g>';
-    if (prev.length) out += '<path d="' + caminho(prev) + '" fill="none" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="6 5"/>';
+    if (prev.length) out += '<path d="' + caminho(prev) + '" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="5 5" opacity=".85"/>';
     if (cur.length) {
-      out += '<path d="' + caminho(cur) + 'L' + x(cur.length - 1) + ' ' + y(0) + 'L' + x(0) + ' ' + y(0) + 'Z" fill="url(#gan)"/>';
-      out += '<path d="' + caminho(cur) + '" fill="none" stroke="var(--data)" stroke-width="2.6" stroke-linejoin="round"/>';
-    }
-    // rótulos: valor atual, valor do ano anterior na mesma data e total do ano anterior
-    var iH = cur.length - 1, vbHoje = iH >= 0 ? prev[Math.min(iH, prev.length - 1)] || 0 : null;
-    if (cur.length) {
+      out += '<path d="' + caminho(cur) + 'L' + x(iH) + ' ' + y(0) + 'L' + x(0) + ' ' + y(0) + 'Z" fill="url(#gan)"/>';
+      out += '<path d="' + caminho(cur) + '" fill="none" stroke="var(--data)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
+      if (vbHoje != null) out += '<circle cx="' + x(iH) + '" cy="' + y(vbHoje) + '" r="3.5" fill="var(--muted)" stroke="var(--panel-solid)" stroke-width="1.5"/>';
       out += '<circle cx="' + x(iH) + '" cy="' + y(ultimoA) + '" r="4.5" fill="var(--data)" stroke="var(--panel-solid)" stroke-width="1.5"/>';
-      if (vbHoje != null) out += '<circle cx="' + x(iH) + '" cy="' + y(vbHoje) + '" r="4" fill="var(--muted)" stroke="var(--panel-solid)" stroke-width="1.5"/>';
     }
-    var ateQuando = cur.length ? C.addDias(ini, iH) : null;
-    // nota curta: só a comparação na data de hoje
-    $('#nota-anual').innerHTML = ateQuando ? '<b style="color:var(--data)">' + C.fmtInt(ultimoA) + '</b> em ' + Y + ' · <b>' + C.fmtInt(vbHoje) + '</b> em ' + Yb + ' até ' + C.dataCurta(ateQuando) +
-      (vbHoje ? ' ' + chip((ultimoA - vbHoje) / vbHoje, 'pct', 1) : '') : '';
-    // rótulo do valor atual de 2026, junto ao ponto
-    if (cur.length) out += '<text x="' + (m.l + iw + 8) + '" y="' + (y(ultimoA) + 4) + '" style="fill:var(--data);font:600 12px var(--f-display)">' + C.fmtInt(ultimoA) + '</text>';
-    // rótulo do total final de 2025 (só se não colar no de 2026)
-    if (prev.length && Math.abs(y(totalB) - y(ultimoA)) > 16) out += '<text x="' + (m.l + iw + 8) + '" y="' + (y(totalB) + 4) + '" style="fill:var(--muted);font:500 12px var(--f-text)">' + C.fmtInt(totalB) + '<tspan style="font:400 10.5px var(--f-text)"> (' + Yb + ')</tspan></text>';
     out += '<line id="cur-an" x1="0" x2="0" y1="' + m.t + '" y2="' + (m.t + ih) + '" stroke="var(--line-strong)" visibility="hidden"/>';
     out += '<rect x="' + m.l + '" y="' + m.t + '" width="' + iw + '" height="' + ih + '" fill="transparent" id="hit-an"/></svg>';
     el.innerHTML = out;
@@ -3716,24 +3912,24 @@ window.iniciarPainel = function () {
         (va != null && vb ? '<div class="l"><span>Diferença</span><b>' + C.sinal(va - vb) + ' (' + (va >= vb ? '+' : '−') + C.fmtDec(Math.abs(va - vb) * 100 / vb, 1) + '%)</b></div>' : ''), e.clientX, e.clientY);
     };
     hit.onmouseleave = function () { cl.setAttribute('visibility', 'hidden'); escondeTip(); };
-    meses(Y);
   }
+  // faixa dos meses: valor do mês e variação em texto simples; o ano anterior fica na dica (passe o mouse)
   function meses(Y) {
     var h = '';
     for (var mm = 0; mm < 12; mm++) {
       var ini = C.iso(new Date(Y, mm, 1)), fim = C.iso(new Date(Y, mm + 1, 0));
       var iniB = C.iso(new Date(Y - 1, mm, 1)), fimBm = C.iso(new Date(Y - 1, mm + 1, 0));
       if (ini > ONTEM) {
-        h += '<div class="mes futuro"><span class="m">' + C.MESES[mm] + '</span><span class="q">—</span><span class="p">' + (Y - 1) + ': ' + C.fmtInt(somaPeriodo(iniB, fimBm)) + '</span></div>';
+        h += '<div class="mes futuro" title="' + (Y - 1) + ': ' + C.fmtInt(somaPeriodo(iniB, fimBm)) + ' inscrições"><span class="m">' + C.MESES[mm] + '</span><span class="q">—</span><span class="d">&nbsp;</span></div>';
         continue;
       }
       var parcial = fim > ONTEM, fimA = parcial ? ONTEM : fim;
       var fimB = parcial ? C.iso(new Date(Y - 1, mm, C.parse(ONTEM).getDate())) : fimBm;
       if (fimB > fimBm) fimB = fimBm;
-      var va = somaPeriodo(ini, fimA), vb = somaPeriodo(iniB, fimB);
-      h += '<div class="mes' + (parcial ? ' parcial' : '') + '"' + (parcial ? ' title="Mês em andamento: compara os dias 1 a ' + C.parse(ONTEM).getDate() + ' com o mesmo intervalo de ' + (Y - 1) + '"' : '') + '><span class="m">' + C.MESES[mm] + (parcial ? ' <small>até ' + C.parse(ONTEM).getDate() + '</small>' : '') + '</span>' +
-        '<span class="q">' + C.fmtInt(va) + '</span>' + (vb ? chip((va - vb) / vb, 'pct', 0) : '<span class="p">sem base</span>') +
-        '<span class="p">' + (Y - 1) + ': ' + C.fmtInt(vb) + '</span></div>';
+      var va = somaPeriodo(ini, fimA), vb = somaPeriodo(iniB, fimB), d = vb ? (va - vb) / vb : null;
+      var dica = C.MESES[mm] + '/' + Y + ': ' + C.fmtInt(va) + ' · ' + C.MESES[mm] + '/' + (Y - 1) + ': ' + C.fmtInt(vb) + (parcial ? ' (dias 1 a ' + C.parse(ONTEM).getDate() + ')' : '');
+      h += '<div class="mes' + (parcial ? ' parcial' : '') + '" title="' + dica + '"><span class="m">' + C.MESES[mm] + (parcial ? '*' : '') + '</span><span class="q">' + C.fmtInt(va) + '</span>' +
+        '<span class="d ' + (d == null ? '' : d >= 0.005 ? 'up' : d <= -0.005 ? 'down' : '') + '">' + (d == null ? 'sem base' : (d >= 0 ? '+' : '−') + C.fmtDec(Math.abs(d) * 100, 0) + '%') + '</span></div>';
     }
     $('#meses').innerHTML = h;
   }
@@ -3743,13 +3939,17 @@ window.iniciarPainel = function () {
     var ks = Object.keys(Object.assign({}, A[campo], B[campo])).filter(function (k) { return k !== 'sem'; })
       .sort(function (a, b) { return ((A[campo][b] || {}).insc || 0) - ((A[campo][a] || {}).insc || 0); });
     var max = Math.max.apply(null, ks.map(function (k) { return Math.max((A[campo][k] || {}).insc || 0, (B[campo][k] || {}).insc || 0); }).concat([1]));
-    $('#g-comp').innerHTML = ks.map(function (k) {
-      var a = (A[campo][k] || {}).insc || 0, b = (B[campo][k] || {}).insc || 0;
-      return '<div class="hbar"><span class="nome">' + esc(nomes[k] || k) + '</span><span class="num">' + C.fmtInt(a) + ' ' + chip(b ? (a - b) / b : null, 'pct', 0) + '</span>' +
-        '<span class="trilha"><i style="width:' + (a * 100 / max) + '%;background:var(--data)"></i></span>' +
-        '<span class="trilha" style="height:4px;margin-top:-1px"><i style="width:' + (b * 100 / max) + '%;background:var(--organico)"></i></span>' +
-        '<span class="det">antes: ' + C.fmtInt(b) + ' inscrições</span></div>';
-    }).join('') || '<p class="aviso-ia">Sem inscrições nos períodos.</p>';
+    var totA = ks.reduce(function (s, k) { return s + ((A[campo][k] || {}).insc || 0); }, 0), totB = ks.reduce(function (s, k) { return s + ((B[campo][k] || {}).insc || 0); }, 0);
+    $('#g-comp').innerHTML = (ks.length ? '<div class="hb-leg"><span><i class="ra-cheia"></i>período atual</span><span><i class="hb-ant"></i>período anterior</span></div>' : '') +
+      ks.map(function (k) {
+        var a = (A[campo][k] || {}).insc || 0, b = (B[campo][k] || {}).insc || 0;
+        return '<div class="hbar"><span class="nome">' + esc(nomes[k] || k) + '</span><span class="num">' + C.fmtInt(a) + ' ' + chip(b ? (a - b) / b : null, 'pct', 0) + '</span>' +
+          '<span class="trilha"><i style="width:' + (a * 100 / max) + '%;background:var(--data)"></i></span>' +
+          '<span class="trilha ant"><i style="width:' + (b * 100 / max) + '%"></i></span>' +
+          '<span class="det">' + (totA ? C.fmtPct(a / totA, 0) + ' do período' : '') + ' · antes: ' + C.fmtInt(b) + '</span></div>';
+      }).join('') +
+      (ks.length ? '<div class="hb-total"><span>Total</span><b>' + C.fmtInt(totA) + '</b>' + chip(totB ? (totA - totB) / totB : null, 'pct', 1) + '<span class="nota">antes: ' + C.fmtInt(totB) + '</span></div>' : '') ||
+      '<p class="aviso-ia">Sem inscrições nos períodos.</p>';
   }
 
   /* =================================================================
@@ -4639,18 +4839,256 @@ window.iniciarPainel = function () {
       }).join('') : '<tr><td colspan="4" class="nota">Sem cursos com receita em ' + estadoR.ano + '.</td></tr>') + '</tbody>';
   }
 
-  var renders = { receita: renderReceita, atividades: renderAtividades, divulgacoes: renderDivulgacoes, qualidade: renderQualidade, interna: renderInterna, publico: renderPublico, indicadores: renderIndicadores, comparacao: renderComparacao };
+  /* =================================================================
+     Aba individual da atividade (#curso/ID)
+     Perfil de quem se inscreveu (empresas, departamentos, cargos), público
+     e confirmação de presença (n8n). Só totais: nenhum dado de pessoa.
+     ================================================================= */
+  var PRES_CFG = (function () {
+    try { var el = document.getElementById('pes-presenca-config'); return el ? JSON.parse(el.textContent) || {} : {}; } catch (e) { return {}; }
+  })();
+  var PRES_BASE = /^https:\/\/[^\s]+$/.test(PRES_CFG.webhookBase || '') ? String(PRES_CFG.webhookBase).replace(/\/+$/, '') : '';
+  var PRES_CACHE = {};   // curso_id -> { estado: 'carregando'|'ok'|'erro', dados }
+  var cursoBusca = '', anelSeq = 0;
+  // o degradê do anel usa um id; nesta aba cada anel ganha o seu, para não depender de outra página visível
+  function anelCur(v) { var u = 'ga-cur' + (++anelSeq); return anel(v).replace('id="ga"', 'id="' + u + '"').replace('url(#ga)', 'url(#' + u + ')'); }
+  // não informado e "demais" sempre no fim da lista
+  function ordena(arr) { var peso = function (x) { return x[0] === -1 ? 2 : x[0] == null ? 1 : 0; }; return (arr || []).slice().sort(function (a, b) { return peso(a) - peso(b) || b[1] - a[1]; }); }
+  function perfilCurso(id) { var pc = PUB && PUB.por_curso; return pc ? pc[id] || pc[String(id)] || null : null; }
+  function presencial(c) { return c && (c.formato === 'presencial' || c.formato === 'hibrido'); }
+  function nomeGrupo(t, x) {
+    if (x[0] === -1) return 'Demais' + (x[3] ? ' (' + x[3] + (t === 'e' ? ' empresas' : t === 'd' ? ' departamentos' : ' cargos') + ')' : '');
+    return nomeP(t, x[0]);
+  }
+  function listaBarras(arr, t, total) {
+    if (!arr || !arr.length) return '<p class="cur-vazio">Sem inscrições com essa informação.</p>';
+    var max = arr.reduce(function (m, x) { return Math.max(m, x[1]); }, 0) || 1;
+    return '<ol class="cur-barras">' + arr.map(function (x) {
+      var ni = x[0] == null || x[0] === -1;
+      return '<li><span class="nm' + (x[0] == null ? ' ni' : '') + '" title="' + esc(nomeGrupo(t, x)) + '">' + esc(nomeGrupo(t, x)) + '</span>' +
+        '<span class="vl"><b>' + C.fmtInt(x[1]) + '</b><small>' + (total ? C.fmtPct(x[1] / total, 0) : '') + '</small></span>' +
+        '<span class="br"><i style="width:' + (x[1] * 100 / max).toFixed(1) + '%' + (ni ? ';opacity:.55' : '') + '"></i></span></li>';
+    }).join('') + '</ol>';
+  }
+  function empresasCurso(pc) { return (pc && pc.e || []).filter(function (x) { return x[0] != null && x[0] !== -1; }); }
+  function nEmpresas(pc) {
+    var n = empresasCurso(pc).length; (pc && pc.e || []).forEach(function (x) { if (x[0] === -1) n += x[3] || 0; }); return n;
+  }
+  function textoEmpresas(pc) {
+    return empresasCurso(pc).map(function (x) { return nomeP('e', x[0]) + ' (' + x[1] + ')'; }).join(', ');
+  }
+
+  function renderCurso() {
+    var c = IDX.porId.get(estado.cursoId);
+    if (!c) {
+      $('#titulo-pg').textContent = 'Atividade não encontrada'; $('#sub-pg').textContent = 'Ela pode ter sido cancelada ou estar fora do período do painel.';
+      $('#cur-chips').innerHTML = ''; $('#kpis-cur').innerHTML = ''; $('#cur-enviar').hidden = true;
+      $('#t-cur-emp').innerHTML = ''; $('#cur-dep').innerHTML = ''; $('#cur-car').innerHTML = '';
+      return;
+    }
+    var pc = perfilCurso(c.id), realizado = c.fim ? c.fim < HOJE : c.inicio < HOJE;
+    $('#titulo-pg').textContent = c.titulo;
+    $('#sub-pg').textContent = 'Quem se inscreveu: empresas, departamentos, cargos e público da atividade';
+    document.title = c.titulo + ' | PES 2.0';
+    var pal = (c.palestrantes || []).map(function (p) { return p.nome; }).filter(Boolean);
+    $('#cur-chips').innerHTML = chipArea(c.area) +
+      '<span class="pill">' + (c.inicio === (c.fim || c.inicio) ? C.dataLonga(c.inicio) : C.dataLonga(c.inicio) + ' a ' + C.dataLonga(c.fim)) + '</span>' +
+      '<span class="pill">' + esc(C.FORMATOS[c.formato] || 'formato não informado') + '</span>' +
+      '<span class="pill">' + esc(C.MODELOS[c.modelo] || 'sem preço definido') + '</span>' +
+      '<span class="pill' + (c.status === 'abertas' ? ' ab' : '') + '">' + esc(STATUS_TXT[c.status] || c.status) + '</span>' +
+      (pal.length ? '<span class="pill" title="' + esc(pal.join(', ')) + '">' + (pal.length > 1 ? pal.length + ' palestrantes' : esc(pal[0])) + '</span>' : '');
+    var podeEnviar = presencial(c) && c.inicio >= HOJE;
+    $('#cur-enviar').hidden = !podeEnviar;
+    $('#cur-copiar').hidden = !pc || !empresasCurso(pc).length;
+
+    // ---- indicadores
+    var ocup = c.limite ? (c.inscricoes || 0) / c.limite : null;
+    var h = kpi('Inscrições', C.fmtInt(c.inscricoes || 0) + (c.limite ? '<small>de ' + C.fmtInt(c.limite) + ' vagas</small>' : ''),
+      ocup != null ? '<span class="pres-barra" style="max-width:140px"><i style="width:' + Math.min(100, ocup * 100) + '%;background:var(--data)"></i></span>' + C.fmtPct(ocup, 0) + ' das vagas' : 'sem limite de vagas cadastrado', '', c.inscricoes || 0);
+    if (pc) {
+      var emp = empresasCurso(pc), assoc = 0, semEmp = 0, nAssoc = 0;
+      emp.forEach(function (x) { if (assocP(x[0]) === true) { assoc += x[1]; nAssoc++; } });
+      (pc.e || []).forEach(function (x) { if (x[0] == null) semEmp = x[1]; });
+      var nE = nEmpresas(pc);
+      h += kpi('Empresas', C.fmtInt(nE), nE ? C.fmtInt(nAssoc) + ' associadas, ' + C.fmtInt(nE - nAssoc) + ' não associadas' + (semEmp ? '; ' + C.fmtInt(semEmp) + ' inscritos sem empresa no cadastro' : '') : 'nenhuma empresa informada', '', nE);
+      var pg = pc.pag || [0, 0, 0];
+      h += kpi('Público de associadas', pc.t ? C.fmtPct(assoc / pc.t, 0) : '—',
+        C.fmtInt(assoc) + ' de ' + C.fmtInt(pc.t) + ' inscritos · ' + C.fmtInt(pg[0]) + ' pagas, ' + C.fmtInt(pg[1]) + ' gratuitas' + (pg[2] ? ', ' + C.fmtInt(pg[2]) + ' outras' : '') +
+          (pc.terc ? ' · ' + C.fmtInt(pc.terc) + ' inscritos por colegas ou RH' : ''), '');
+      if (realizado && pc.pr != null) h += kpi('Participação', anelCur(pc.t ? pc.pr / pc.t : null) + '<span>' + C.fmtPct(pc.t ? pc.pr / pc.t : null, 0) + '</span>', C.fmtInt(pc.pr) + ' presentes de ' + C.fmtInt(pc.t) + ' inscritos', '');
+    } else if (!realizado) {
+      var dias = C.difDias(HOJE, c.inicio);
+      h += kpi('Começa', dias <= 0 ? 'hoje' : dias + '<small>' + (dias > 1 ? 'dias' : 'dia') + '</small>', C.dataLonga(c.inicio), '');
+    }
+    if (presencial(c)) h += '<div class="kpi" id="kpi-pres">' + kpiPresenca(c) + '</div>';
+    $('#kpis-cur').innerHTML = h;
+
+    // ---- tabelas
+    if (!pc) {
+      var msg = (c.inscricoes || 0) ? (PUB ? 'O perfil desta atividade chega na próxima execução do workflow de Público no n8n (todo dia às 7h40).' :
+        'Os dados de público ainda não foram carregados. Atualize o workflow de Público no n8n.') : 'Ainda não há inscrições nesta atividade.';
+      $('#t-cur-emp').innerHTML = '<tbody><tr><td class="cur-vazio">' + esc(msg) + '</td></tr></tbody>';
+      $('#cur-dep').innerHTML = $('#cur-car').innerHTML = '<p class="cur-vazio">' + esc(msg) + '</p>';
+      $('#cur-n-emp').textContent = $('#cur-n-dep').textContent = $('#cur-n-car').textContent = '';
+    } else {
+      tabelaEmpresasCurso(c, pc, realizado);
+      $('#cur-dep').innerHTML = listaBarras(ordena(pc.d), 'd', pc.t); $('#cur-car').innerHTML = listaBarras(ordena(pc.c), 'c', pc.t);
+      $('#cur-n-dep').textContent = (pc.d || []).filter(function (x) { return x[0] != null; }).length + ' com inscritos';
+      $('#cur-n-car').textContent = (pc.c || []).filter(function (x) { return x[0] != null; }).length + ' com inscritos';
+    }
+    if (presencial(c)) carregaPresenca(c, false);
+    contar(); requestAnimationFrame(marcaRolagem);
+  }
+
+  function tabelaEmpresasCurso(c, pc, realizado) {
+    var q = semAcento(cursoBusca.trim()), st = PRES_CACHE[c.id], porEmp = {};
+    if (st && st.estado === 'ok' && st.dados && st.dados.enviados) (st.dados.por_empresa || []).forEach(function (x) { porEmp[semAcento(x[0])] = x; });
+    var temConf = Object.keys(porEmp).length > 0;
+    var linhas = ordena(pc.e).filter(function (x) { return !q || semAcento(nomeGrupo('e', x)).indexOf(q) >= 0; });
+    var max = (pc.e || []).reduce(function (m, x) { return Math.max(m, x[1]); }, 0) || 1;
+    $('#cur-n-emp').textContent = nEmpresas(pc) + (nEmpresas(pc) === 1 ? ' empresa' : ' empresas');
+    if (!linhas.length) { $('#t-cur-emp').innerHTML = '<tbody><tr><td class="cur-vazio">Nenhuma empresa com esse nome nesta atividade.</td></tr></tbody>'; return; }
+    $('#t-cur-emp').innerHTML = '<thead><tr><th>Empresa</th><th class="n">Inscritos</th>' + (realizado && pc.pr != null ? '<th class="n">Presentes</th>' : '') +
+      (temConf ? '<th class="n" title="Confirmaram presença pelo e-mail">Confirmados</th>' : '') + '</tr></thead><tbody>' +
+      linhas.map(function (x) {
+        var nome = nomeGrupo('e', x), a = x[0] != null && x[0] !== -1 ? assocP(x[0]) : null, cf = porEmp[semAcento(nome)];
+        return '<tr><td class="titulo"><b' + (x[0] == null ? ' class="nota"' : '') + '>' + esc(nome) + '</b>' + (a === true ? '<span class="linha-sub"><span class="tag-assoc" title="Empresa associada">associada</span></span>' : '') + '</td>' +
+          '<td class="n"><span class="mini-b"><i style="width:' + (x[1] * 100 / max).toFixed(1) + '%"></i></span><span class="num-g">' + C.fmtInt(x[1]) + '</span> <span class="pct">' + C.fmtPct(pc.t ? x[1] / pc.t : null, 0) + '</span></td>' +
+          (realizado && pc.pr != null ? '<td class="n">' + C.fmtInt(x[2]) + '</td>' : '') +
+          (temConf ? '<td class="n">' + (cf ? C.fmtInt(cf[1]) + '<span class="pct"> de ' + C.fmtInt(cf[3]) + '</span>' : '<span class="nota">—</span>') + '</td>' : '') + '</tr>';
+      }).join('') + '</tbody>';
+  }
+
+  /* ---------- confirmação de presença ---------- */
+  function kpiPresenca(c) {
+    var st = PRES_CACHE[c.id], futuro = c.inicio >= HOJE;
+    var rot = '<div class="rot"><span>Confirmação de presença</span>' + (st && st.estado !== 'carregando' ? '<button class="kpi-btn" type="button" data-pres-atualiza>atualizar</button>' : '') + '</div>';
+    if (!st || st.estado === 'carregando') return rot + '<div class="valor">…</div><div class="ctx">Consultando as respostas</div>';
+    if (st.estado === 'erro') return rot + '<div class="valor">—</div><div class="ctx">' + esc(st.msg || 'Não foi possível consultar as respostas agora.') + '</div>';
+    var d = st.dados || {};
+    if (!d.enviados) return rot + '<div class="valor"><span class="kpi-txt" style="font-size:20px">Não enviada</span></div><div class="ctx">' +
+      (futuro ? 'Use “Enviar confirmação de presença” para pedir a confirmação aos inscritos.' : 'Nenhuma confirmação foi pedida para esta atividade.') + '</div>';
+    var r = d.confirmados / d.enviados;
+    return rot + '<div class="valor">' + anelCur(r) + '<span>' + C.fmtInt(d.confirmados) + '<small>de ' + C.fmtInt(d.enviados) + '</small></span></div>' +
+      '<div class="ctx"><span class="pres-barra"><i style="width:' + (d.confirmados * 100 / d.enviados) + '%"></i><i style="width:' + (d.recusados * 100 / d.enviados) + '%"></i></span>' +
+      '<span class="leg-pres" style="--c:var(--up)">' + C.fmtInt(d.confirmados) + ' vão</span><span class="leg-pres" style="--c:var(--down)">' + C.fmtInt(d.recusados) + ' não vão</span>' +
+      '<span class="leg-pres" style="--c:var(--line-strong)">' + C.fmtInt(d.pendentes) + ' sem resposta</span>' +
+      (d.prazo ? '<span>prazo ' + C.dataCurta(d.prazo) + '</span>' : '') + (d.ultimo_envio ? '<span>último envio ' + C.dataCurta(String(d.ultimo_envio).slice(0, 10)) + '</span>' : '') + '</div>';
+  }
+  function atualizaKpiPresenca(c) {
+    var el = $('#kpi-pres'); if (el && estado.pg === 'curso' && estado.cursoId === c.id) el.innerHTML = kpiPresenca(c);
+    var pc = perfilCurso(c.id); if (pc && estado.pg === 'curso' && estado.cursoId === c.id) tabelaEmpresasCurso(c, pc, c.fim ? c.fim < HOJE : c.inicio < HOJE);
+  }
+  function postPresenca(rota, corpo) {
+    var ctrl = new AbortController(), tm = setTimeout(function () { ctrl.abort(); }, 30000);
+    return fetch(PRES_BASE + '/' + rota, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo), signal: ctrl.signal, credentials: 'omit', cache: 'no-store' })
+      .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { return { status: r.status, ok: r.ok, json: j }; }); })
+      .finally(function () { clearTimeout(tm); });
+  }
+  function demoPresenca(c) {
+    var t = c.inscricoes || 0, conf = Math.round(t * 0.58), rec = Math.round(t * 0.07), pc = perfilCurso(c.id);
+    return { enviados: t, confirmados: conf, recusados: rec, pendentes: t - conf - rec, prazo: C.addDias(c.inicio, -2), ultimo_envio: C.addDias(HOJE, -3) + 'T10:00:00',
+      por_empresa: empresasCurso(pc).map(function (x) { var k = Math.round(x[1] * 0.58); return [nomeP('e', x[0]), k, 0, x[1]]; }) };
+  }
+  function carregaPresenca(c, forcar) {
+    var st = PRES_CACHE[c.id];
+    if (st && !forcar && (st.estado === 'ok' || st.estado === 'carregando') && Date.now() - st.em < 120000) return;
+    if (DEMO) { PRES_CACHE[c.id] = { estado: 'ok', dados: c.inicio >= HOJE && (c.inscricoes || 0) ? demoPresenca(c) : { enviados: 0 }, em: Date.now() }; atualizaKpiPresenca(c); return; }
+    if (!PRES_BASE) { PRES_CACHE[c.id] = { estado: 'erro', msg: 'Configure o link do n8n em pes-presenca-config (index.html).', em: Date.now() }; atualizaKpiPresenca(c); return; }
+    PRES_CACHE[c.id] = { estado: 'carregando', em: Date.now() }; atualizaKpiPresenca(c);
+    postPresenca('status', { curso_id: c.id }).then(function (r) {
+      if (!r.ok || !r.json || r.json.ok !== true) throw new Error((r.json && r.json.erro) || 'http ' + r.status);
+      PRES_CACHE[c.id] = { estado: 'ok', dados: r.json, em: Date.now() };
+    }).catch(function () {
+      PRES_CACHE[c.id] = { estado: 'erro', msg: 'Não foi possível consultar o n8n agora. Confira se o workflow “Confirmação de presença” está ativo.', em: Date.now() };
+    }).then(function () { atualizaKpiPresenca(c); });
+  }
+
+  // ---- diálogo de envio
+  function abreEnvioPresenca() {
+    var c = IDX.porId.get(estado.cursoId); if (!c) return;
+    var dlg = $('#dlg-presenca'), st = PRES_CACHE[c.id], d = st && st.estado === 'ok' ? st.dados : null;
+    $('#dlg-pres-curso').innerHTML = '<b>' + esc(c.titulo) + '</b><br>' + C.dataLonga(c.inicio) + ' · ' + esc(C.FORMATOS[c.formato] || '');
+    $('#dlg-pres-resumo').innerHTML = d && d.enviados
+      ? 'Já foi enviada a ' + C.fmtInt(d.enviados) + ' inscritos (' + C.fmtInt(d.confirmados) + ' confirmaram, ' + C.fmtInt(d.recusados) + ' não vão). ' +
+        '<b>Um novo envio vai só para os ' + C.fmtInt(d.pendentes) + ' que ainda não responderam</b> e para quem se inscreveu depois.'
+      : 'O e-mail vai para <b>todos os inscritos ativos</b> (' + C.fmtInt(c.inscricoes || 0) + ' hoje), com dois botões: “Vou participar” e “Não poderei ir”.';
+    var prazo = C.addDias(c.inicio, -2); if (prazo < HOJE) prazo = c.inicio;
+    $('#dlg-pres-prazo').value = (d && d.prazo && d.prazo >= HOJE && d.prazo <= c.inicio) ? d.prazo : prazo;
+    $('#dlg-pres-prazo').min = HOJE; $('#dlg-pres-prazo').max = c.inicio;
+    $('#dlg-pres-codigo').value = le('pes-presenca-codigo') || '';
+    $('#dlg-pres-teste-email').value = le('pes-presenca-teste') || '';
+    $('#dlg-pres-erro').hidden = true; $('#dlg-pres-ok-msg').hidden = true;
+    $('#dlg-pres-ok').disabled = false; $('#dlg-pres-ok').textContent = 'Enviar';
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+  function fechaEnvioPresenca() { var dlg = $('#dlg-presenca'); if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  function erroEnvio(msg) { $('#dlg-pres-erro').textContent = msg; $('#dlg-pres-erro').hidden = false; $('#dlg-pres-ok').disabled = false; $('#dlg-pres-ok').textContent = 'Enviar'; }
+  function enviaPresenca(ev) {
+    ev.preventDefault();
+    var c = IDX.porId.get(estado.cursoId); if (!c) return;
+    var prazo = $('#dlg-pres-prazo').value, codigo = $('#dlg-pres-codigo').value.trim(), teste = $('#dlg-pres-teste').checked, email = $('#dlg-pres-teste-email').value.trim();
+    $('#dlg-pres-erro').hidden = true; $('#dlg-pres-ok-msg').hidden = true;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(prazo) || prazo < HOJE || prazo > c.inicio) return erroEnvio('Escolha um prazo entre hoje e o dia da atividade (' + C.dataLonga(c.inicio) + ').');
+    if (!codigo) return erroEnvio('Informe o código da equipe PES.');
+    if (teste && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return erroEnvio('Informe um e-mail válido para o teste.');
+    guarda('pes-presenca-codigo', codigo); if (teste) guarda('pes-presenca-teste', email);
+    if (DEMO) { $('#dlg-pres-ok-msg').textContent = 'Demonstração: nada foi enviado.'; $('#dlg-pres-ok-msg').hidden = false; return; }
+    if (!PRES_BASE) return erroEnvio('O link do n8n não está configurado em pes-presenca-config (index.html).');
+    $('#dlg-pres-ok').disabled = true; $('#dlg-pres-ok').textContent = 'Enviando…';
+    postPresenca('envio', { curso_id: c.id, prazo: prazo, mensagem: $('#dlg-pres-msg').value.trim().slice(0, 600), codigo: codigo, teste_email: teste ? email : null })
+      .then(function (r) {
+        var j = r.json || {};
+        if (r.status === 401) return erroEnvio('Código da equipe incorreto.');
+        if (!r.ok || j.ok !== true) return erroEnvio(j.erro || 'O n8n não confirmou o envio (status ' + r.status + '). Nada foi registrado.');
+        $('#dlg-pres-ok').textContent = 'Enviado';
+        $('#dlg-pres-ok-msg').textContent = j.teste ? 'Teste enviado para ' + email + '. Nenhuma resposta será contada.'
+          : 'Pronto: ' + C.fmtInt(j.enviados) + (j.enviados === 1 ? ' e-mail na fila de envio.' : ' e-mails na fila de envio.') + (j.ja_responderam ? ' ' + C.fmtInt(j.ja_responderam) + (j.ja_responderam === 1 ? ' já tinha respondido e não recebeu de novo.' : ' já tinham respondido e não receberam de novo.') : '') +
+            (j.sem_email ? (j.sem_email === 1 ? ' 1 inscrito está sem e-mail no cadastro.' : ' ' + C.fmtInt(j.sem_email) + ' inscritos estão sem e-mail no cadastro.') : '');
+        $('#dlg-pres-ok-msg').hidden = false;
+        if (!j.teste) setTimeout(function () { carregaPresenca(c, true); }, 2500);
+      })
+      .catch(function (e) { erroEnvio(e && e.name === 'AbortError' ? 'O n8n demorou para responder. Confira a execução no n8n antes de tentar de novo, para não duplicar o envio.' : 'Não foi possível falar com o n8n. Confira se o workflow está ativo.'); });
+  }
+  function copiaEmpresas() {
+    var c = IDX.porId.get(estado.cursoId), pc = c && perfilCurso(c.id); if (!pc) return;
+    var txt = textoEmpresas(pc), bt = $('#cur-copiar span');
+    var ok = function () { bt.textContent = 'Copiado'; setTimeout(function () { bt.textContent = 'Copiar empresas'; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () { prompt('Copie o texto:', txt); });
+    else prompt('Copie o texto:', txt);
+  }
+  function ligaCurso() {
+    $('#cur-busca').addEventListener('input', function () {
+      cursoBusca = this.value; var c = IDX.porId.get(estado.cursoId), pc = c && perfilCurso(c.id);
+      if (pc) tabelaEmpresasCurso(c, pc, c.fim ? c.fim < HOJE : c.inicio < HOJE);
+    });
+    $('#cur-copiar').onclick = copiaEmpresas;
+    $('#cur-enviar').onclick = abreEnvioPresenca;
+    $('#kpis-cur').addEventListener('click', function (e) {
+      if (!e.target.closest('[data-pres-atualiza]')) return;
+      var c = IDX.porId.get(estado.cursoId); if (c) carregaPresenca(c, true);
+    });
+    $('#form-presenca').addEventListener('submit', enviaPresenca);
+    $('#dlg-pres-cancelar').onclick = fechaEnvioPresenca; $('#dlg-pres-x').onclick = fechaEnvioPresenca;
+    $('#dlg-pres-teste').onchange = function () { $('#dlg-pres-teste-email').hidden = !this.checked; if (this.checked) $('#dlg-pres-teste-email').focus(); };
+  }
+
+  var renders = { curso: renderCurso, receita: renderReceita, atividades: renderAtividades, divulgacoes: renderDivulgacoes, qualidade: renderQualidade, interna: renderInterna, publico: renderPublico, indicadores: renderIndicadores, comparacao: renderComparacao };
   function irPara(pg, semHash) {
     if (pg === 'cursos') pg = 'atividades';
+    var mCurso = /^curso\/(\d+)$/.exec(pg || '');
+    if (mCurso) { estado.cursoId = +mCurso[1]; pg = 'curso'; cursoBusca = ''; var bq = $('#cur-busca'); if (bq) bq.value = ''; }
+    else if (pg === 'curso' && !estado.cursoId) pg = 'atividades';
     if (!renders[pg]) pg = 'atividades';
     estado.pg = pg;
     if (ddAberto) ddAberto.fechar();
     $$('.pagina').forEach(function (s) { s.hidden = s.getAttribute('data-pg') !== pg; });
-    $$('.navbtn').forEach(function (b) { if (b.getAttribute('data-pg') === pg) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    $$('.navbtn').forEach(function (b) { if (b.getAttribute('data-pg') === (pg === 'curso' ? 'atividades' : pg)) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     var pai = $('.navbtn[data-pg="qualidade"]'); if (pai) pai.classList.toggle('pai-ativo', pg === 'interna');
     $('#titulo-pg').textContent = PAGINAS[pg][0]; $('#sub-pg').textContent = PAGINAS[pg][1];
     document.title = PAGINAS[pg][0] + ' | PES 2.0';
-    if (!semHash && location.hash.slice(1) !== pg) history.replaceState(null, '', '#' + pg);
+    var hashPg = pg === 'curso' ? 'curso/' + estado.cursoId : pg;
+    if (!semHash && location.hash.slice(1) !== hashPg) history.replaceState(null, '', '#' + hashPg);
     escondeTip();
     renders[pg]();
     requestAnimationFrame(marcaRolagem);
@@ -4661,6 +5099,7 @@ window.iniciarPainel = function () {
     document.documentElement.style.setProperty('--logo', 'url("' + LOGO_PES + '")');
     document.documentElement.style.setProperty('--sym', 'url("' + SIMBOLO_PES + '")');
     cabecalho();
+    ligaCurso();
 
     // ---- página 1
     var anos = uniq(IDX.cursos.map(function (c) { return String(c.inicio).slice(0, 4); })).sort().reverse();
@@ -4672,8 +5111,24 @@ window.iniciarPainel = function () {
       onChange: function (v) { estado.f.modelo = v; renderAtividades(); } });
     dd.formato = new Dropdown($('#dd-formato'), { rotulo: 'Formato', valor: 'todos', padrao: 'todos', opcoes: [{ v: 'todos', t: 'Todos' }, { v: 'online', t: 'Online' }, { v: 'presencial', t: 'Presencial' }, { v: 'hibrido', t: 'Híbrido' }],
       onChange: function (v) { estado.f.formato = v; renderAtividades(); } });
-    dd.ano = new Dropdown($('#dd-ano'), { rotulo: 'Ano', valor: estado.f.ano, padrao: ANO_ATUAL, opcoes: anos.map(function (a) { return { v: a, t: a }; }).concat([{ v: 'todos', t: 'Todos os anos', curto: 'Todos' }]),
-      onChange: function (v) { estado.f.ano = v; renderAtividades(); } });
+    dd.ano = new Dropdown($('#dd-ano'), { rotulo: 'Ano', valor: estado.f.ano, padrao: ANO_ATUAL, opcoes: anos.map(function (a) { return { v: a, t: a }; }).concat([{ v: 'todos', t: 'Todos os anos', curto: 'Todos' }, { v: 'periodo', t: 'Período personalizado…', curto: 'Período' }]),
+      onChange: function (v) {
+        estado.f.ano = v;
+        if (v === 'periodo') {
+          if (!estado.f.de) estado.f.de = ANO_ATUAL + '-01-01';
+          if (!estado.f.ate) estado.f.ate = ANO_ATUAL + '-12-31';
+          $('#atv-de').value = estado.f.de; $('#atv-ate').value = estado.f.ate;
+        }
+        $('#datas-atv').hidden = v !== 'periodo';
+        if (v === 'periodo') $('#atv-de').focus();
+        renderAtividades();
+      } });
+    function mudaPeriodoAtv() {
+      var de = $('#atv-de').value, ate = $('#atv-ate').value;
+      if (de && ate && de > ate) { var t = de; de = ate; ate = t; $('#atv-de').value = de; $('#atv-ate').value = ate; }
+      estado.f.de = de || null; estado.f.ate = ate || null; renderAtividades();
+    }
+    $('#atv-de').addEventListener('change', mudaPeriodoAtv); $('#atv-ate').addEventListener('change', mudaPeriodoAtv);
     var areas = uniq(IDX.cursos.map(function (c) { return c.area; }).filter(Boolean)).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); });
     dd.area = new Dropdown($('#dd-area'), { rotulo: 'Área', valor: 'todos', padrao: 'todos', busca: areas.length > 8 ? 'Buscar área' : null,
       opcoes: [{ v: 'todos', t: 'Todas as áreas', curto: 'Todas' }].concat(areas.map(function (a) { return { v: a, t: a, cor: corArea(a) }; })),
@@ -4690,7 +5145,7 @@ window.iniciarPainel = function () {
     };
     $('#limpar-atv').onclick = function () {
       estado.f = { status: 'todos', modelo: 'todos', formato: 'todos', area: 'todos', ano: anos.indexOf(ANO_ATUAL) >= 0 ? ANO_ATUAL : (anos[0] || 'todos') };
-      dd.status.definir('todos'); dd.modelo.definir('todos'); dd.formato.definir('todos'); dd.area.definir('todos'); dd.ano.definir(estado.f.ano);
+      dd.status.definir('todos'); dd.modelo.definir('todos'); dd.formato.definir('todos'); dd.area.definir('todos'); dd.ano.definir(estado.f.ano); $('#datas-atv').hidden = true;
       renderAtividades();
     };
 
@@ -4840,6 +5295,12 @@ $$('#chips-grupo .chip-filtro').forEach(function (b) { b.onclick = function () {
 
     // ---- tabelas, leitura e navegação
     $('#t-atv').addEventListener('click', function (e) {
+      var tr = !e.target.closest('button[data-sort]') && !e.target.closest('a.lk-curso') && e.target.closest('tbody tr[data-id]');
+      if (tr) {
+        var dest = '#curso/' + tr.getAttribute('data-id');
+        if (e.ctrlKey || e.metaKey || e.shiftKey) window.open(location.pathname + location.search + dest, '_blank'); else location.hash = dest;
+        return;
+      }
       var b = e.target.closest('button[data-sort]'); if (!b) return;
       var k = b.getAttribute('data-sort'), s = estado.sortA;
       estado.sortA = { col: k, dir: s.col === k ? -s.dir : (k === 'titulo' ? 1 : -1) }; renderAtividades();
