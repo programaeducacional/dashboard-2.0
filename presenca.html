@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#002d78">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Confirmação de presença nas atividades presenciais do Programa Educacional Sindusfarma.">
+  <title>Confirmação de presença | PES Sindusfarma</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23002d78'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-size='31' font-weight='bold' fill='%2300f0b4'%3EP%3C/text%3E%3C/svg%3E">
+  <style>
+    :root{--blue:#002d78;--mint:#00f0b4;--cyan:#00b9f2;--night:#000f2e;--ink:#132b4b;--muted:#586980;--line:#dbe4ee;--page:#f4f8fc;--red:#a02435;--radius:22px}
+    *{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--page);color:var(--ink);font-size:16px;line-height:1.55}button,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:wait;opacity:.6}[hidden]{display:none!important}
+    button:focus-visible,textarea:focus-visible,.choice input:focus-visible+span{outline:3px solid #008a9d;outline-offset:4px}
+    .brandbar{background:var(--night);color:#fff}.brandinner{max-width:1120px;margin:auto;padding:22px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:17px}.monogram{font-size:30px;line-height:1;letter-spacing:-1.7px;font-weight:800;color:var(--mint)}.brandcopy{border-left:1px solid #ffffff40;padding-left:17px;font-size:14px;line-height:1.35}.brandcopy strong{display:block;font-size:16px;font-weight:600}.sindus{font-size:17px;font-weight:600;letter-spacing:-.3px;color:#dce9fb}.sindus span{color:var(--mint)}
+    .hero{background:linear-gradient(120deg,var(--night),var(--blue));color:#fff;position:relative;overflow:hidden}.hero:before,.hero:after{content:"";position:absolute;pointer-events:none;border:1px solid #00f0b42b;border-radius:50%;width:380px;height:380px;right:-100px;top:-170px}.hero:after{width:520px;height:520px;right:-170px;top:-240px;border-color:#00b9f222}
+    .heroinner{max-width:760px;position:relative;margin:auto;padding:46px 32px 70px}.eyebrow{color:var(--mint);font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:10px;margin:0 0 14px}.eyebrow:before{content:"";width:26px;height:2px;background:var(--mint)}
+    h1{font-size:clamp(27px,4vw,39px);font-weight:650;letter-spacing:-1.2px;line-height:1.15;margin:0 0 14px}.lead{max-width:600px;color:#ccdbf2;font-size:17px;margin:0}
+    main{max-width:760px;margin:-30px auto 0;position:relative;padding:0 32px 24px}
+    .notice{background:#e7f6ff;border:1px solid #b8deef;border-radius:13px;padding:13px 17px;margin-bottom:16px;font-size:14px;color:#184965}
+    .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 15px 45px #102e5809;overflow:hidden}
+    .event{padding:26px 30px;border-bottom:1px solid var(--line);background:#f8fbfe}.event h2{font-size:22px;letter-spacing:-.5px;line-height:1.25;margin:0 0 14px;color:var(--blue)}
+    .facts{display:grid;gap:8px;margin:0;padding:0;list-style:none;font-size:15px}.facts li{display:flex;gap:10px}.facts b{min-width:62px;color:var(--muted);font-weight:600;font-size:13px;letter-spacing:.4px;text-transform:uppercase;padding-top:2px}
+    .body{padding:28px 30px}.q{font-size:19px;font-weight:650;letter-spacing:-.3px;margin:0 0 6px}.qhint{color:var(--muted);font-size:14px;margin:0 0 20px}
+    .status{display:flex;gap:10px;align-items:center;margin:0 0 20px;padding:12px 15px;border-radius:12px;font-size:14px;background:#f3f8fe;border:1px solid #dce8f7}.status i{width:10px;height:10px;border-radius:50%;flex:none;background:#9fb3cf}.status.sim i{background:#00b98a}.status.nao i{background:#d9822b}
+    .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice{position:relative;cursor:pointer}.choice input{position:absolute;opacity:0;width:1px;height:1px}
+    .choice span{display:flex;flex-direction:column;gap:4px;height:100%;padding:18px 18px 16px;border:1.5px solid #cbd8e6;border-radius:14px;transition:border-color .15s,background .15s,transform .15s}
+    .choice span strong{font-size:17px;color:var(--blue)}.choice span small{font-size:13px;color:var(--muted)}.choice:hover span{border-color:#98b2d4;transform:translateY(-2px)}
+    .choice.sim input:checked+span{border-color:#00aa80;background:#e6fcf5;box-shadow:0 2px 10px #00b98820}.choice.nao input:checked+span{border-color:#d9822b;background:#fff5ea}
+    .field{display:block;margin:20px 0 0}.field span{display:block;font-weight:600;font-size:14px;margin-bottom:7px}.field em{font-style:normal;color:var(--muted);font-weight:400}
+    textarea{width:100%;border:1px solid #cbd8e6;border-radius:10px;padding:11px 13px;min-height:84px;resize:vertical;color:var(--ink)}textarea:focus{border-color:var(--blue)}
+    .actions{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:20px 30px;background:#fcfdff}.actions p{margin:0;font-size:13px;color:var(--muted);max-width:330px}
+    .button{border:0;border-radius:10px;padding:12px 22px;min-height:48px;font-size:15px;font-weight:650}.primary{background:var(--blue);color:#fff}.primary:hover{background:#003b96}.secondary{background:#fff;border:1px solid #cbd8e6;color:var(--blue)}
+    .errorbox{background:#fff1f2;border:1px solid #ecc6cd;border-radius:11px;color:#8c263c;font-size:14px;margin:0 30px 20px;padding:12px 15px}
+    .state{padding:44px 30px;text-align:center}.stateicon{width:64px;height:64px;display:grid;place-items:center;margin:0 auto 20px;background:#e1fbf3;border:1px solid #a8ecd4;color:#006d51;border-radius:50%;font-size:28px}.stateicon.warn{background:#fff3e6;border-color:#f3cfa5;color:#9a5300}
+    .state h2{font-size:25px;letter-spacing:-.7px;margin:0 0 10px;color:var(--blue)}.state p{color:var(--muted);max-width:500px;margin:0 auto 16px;font-size:15px}
+    .spinner{width:27px;height:27px;border-radius:50%;border:3px solid #d7e4f4;border-top-color:var(--blue);animation:spin 1s linear infinite;margin:0 auto 17px}@keyframes spin{to{transform:rotate(360deg)}}
+    footer{max-width:700px;margin:0 auto;padding:4px 24px 34px;text-align:center;color:var(--muted);font-size:13px}footer p{margin:6px 0}footer strong{color:#3a5271}
+    @media(max-width:600px){.brandinner{padding:18px 20px}.brandcopy{font-size:12px}.brandcopy strong{font-size:14px}.sindus{font-size:14px}.heroinner{padding:34px 22px 58px}.lead{font-size:15.5px}main{padding:0 14px 20px}.event,.body{padding:22px 20px}.actions{padding:18px 20px;flex-direction:column-reverse;align-items:stretch}.actions .button{width:100%}.choices{grid-template-columns:1fr}.errorbox{margin:0 20px 18px}.state{padding:34px 22px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="brandbar"><div class="brandinner"><div class="brand"><div class="monogram" aria-label="PES">PES</div><div class="brandcopy"><strong>Programa Educacional</strong>Atividades presenciais</div></div><div class="sindus">sindusfarma<span>.</span></div></div></header>
+  <section class="hero" aria-labelledby="title"><div class="heroinner"><p class="eyebrow">Confirmação de presença</p><h1 id="title">Contamos com você?</h1><p class="lead">Confirme se vai participar. Assim preparamos a recepção, os materiais e o espaço para todos.</p></div></section>
+  <main id="main" tabindex="-1">
+    <div id="previewNotice" class="notice" hidden><strong>Prévia.</strong> Você pode testar a página. Nenhuma resposta será enviada.</div>
+    <div id="testNotice" class="notice" hidden><strong>Convite de teste.</strong> A resposta é registrada, mas não entra nas contagens do painel.</div>
+    <section class="card" aria-live="polite">
+      <div id="loading" class="state"><div class="spinner" aria-hidden="true"></div><h2>Abrindo seu convite</h2><p>Estamos conferindo as informações da atividade.</p></div>
+      <div id="unavailable" class="state" hidden><div class="stateicon warn" aria-hidden="true">!</div><h2 id="unavailableTitle"></h2><p id="unavailableText"></p><button id="retry" type="button" class="button secondary" hidden>Tentar novamente</button></div>
+
+      <form id="form" novalidate hidden>
+        <div class="event"><h2 id="evTitle"></h2><ul class="facts"><li><b>Quando</b><span id="evDates"></span></li><li id="evPlaceRow"><b>Onde</b><span id="evPlace"></span></li><li><b>Prazo</b><span id="evDeadline"></span></li></ul></div>
+        <div class="body">
+          <p id="current" class="status" hidden><i aria-hidden="true"></i><span id="currentText"></span></p>
+          <fieldset style="border:0;margin:0;padding:0;min-width:0">
+            <legend class="q" id="question">Você vai participar?</legend>
+            <p class="qhint" id="qhint">Escolha uma opção e confirme.</p>
+            <div class="choices">
+              <label class="choice sim"><input type="radio" name="r" value="sim"><span><strong id="optYes">Vou participar</strong><small>Conte comigo nesta data.</small></span></label>
+              <label class="choice nao"><input type="radio" name="r" value="nao"><span><strong id="optNo">Não poderei ir</strong><small>Libero meu lugar e aviso a equipe.</small></span></label>
+            </div>
+          </fieldset>
+          <label class="field" id="reasonField" hidden><span>Quer contar o motivo? <em>(opcional)</em></span><textarea id="reason" maxlength="300" placeholder="Ex.: conflito de agenda, viagem…"></textarea></label>
+        </div>
+        <div id="formError" class="errorbox" role="alert" tabindex="-1" hidden></div>
+        <div class="actions"><p>Você pode mudar sua resposta por este mesmo link até o prazo.</p><button id="submit" type="submit" class="button primary">Confirmar resposta</button></div>
+      </form>
+
+      <div id="success" class="state" hidden><div class="stateicon" id="successIcon" aria-hidden="true">✓</div><h2 id="successTitle" tabindex="-1"></h2><p id="successText"></p><button id="change" type="button" class="button secondary">Mudar minha resposta</button></div>
+    </section>
+  </main>
+  <footer><p><strong>Programa Educacional Sindusfarma</strong></p><p>Sua resposta fica vinculada à sua inscrição nesta atividade e é usada só para a organização do evento.</p></footer>
+  <noscript><p style="max-width:700px;margin:20px auto;padding:16px;background:#fff1f2;border:1px solid #ecc6cd">Ative o JavaScript do navegador para confirmar sua presença.</p></noscript>
+
+  <!-- CONFIGURAÇÃO: só o endereço público dos webhooks do n8n. Nunca coloque senhas ou chaves neste arquivo. -->
+  <script type="application/json" id="pes-config">{"webhookBase":"https://gibs-sindusfarma.app.n8n.cloud/webhook/pes-presenca","requestTimeoutMs":20000}</script>
+  <script>
+  (() => {
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    const token = params.get('t') || '';
+    const preselect = params.get('r') === 'sim' || params.get('r') === 'nao' ? params.get('r') : '';
+    const demo = !token || params.get('preview') === '1';
+    let cfg = {}; try { cfg = JSON.parse($('pes-config').textContent); } catch { cfg = {}; }
+    const base = /^https:\/\/[^\s]+$/.test(cfg.webhookBase || '') ? String(cfg.webhookBase).replace(/\/+$/, '') : '';
+    const timeout = Math.max(3000, Math.min(60000, Number(cfg.requestTimeoutMs) || 20000));
+    let convite = null, sending = false;
+
+    const br = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '') ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : '';
+    const chosen = () => { const i = document.querySelector('input[name="r"]:checked'); return i ? i.value : ''; };
+    function show(id) { ['loading', 'unavailable', 'form', 'success'].forEach(k => { $(k).hidden = k !== id; }); }
+    function unavailable(title, text, retry) { $('unavailableTitle').textContent = title; $('unavailableText').textContent = text; $('retry').hidden = !retry; show('unavailable'); }
+    function setError(msg) { $('formError').textContent = msg; $('formError').hidden = false; $('formError').focus(); }
+    async function post(rota, body) {
+      const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), timeout);
+      try {
+        const r = await fetch(base + '/' + rota, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctrl.signal, credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' });
+        let json = null; try { json = await r.json(); } catch { json = null; }
+        return { r, json };
+      } finally { clearTimeout(tm); }
+    }
+    function labels() {
+      const hib = convite.formato === 'hibrido';
+      $('question').textContent = hib ? 'Você vai participar presencialmente?' : 'Você vai participar?';
+      $('optYes').textContent = hib ? 'Vou presencialmente' : 'Vou participar';
+      $('optNo').textContent = hib ? 'Não vou presencialmente' : 'Não poderei ir';
+      $('qhint').textContent = hib ? 'Esta atividade também tem transmissão online. A confirmação vale para a participação no local.' : 'Escolha uma opção e confirme.';
+    }
+    function statusLine() {
+      const st = convite.status;
+      $('current').hidden = st !== 'confirmado' && st !== 'recusado';
+      $('current').className = 'status ' + (st === 'confirmado' ? 'sim' : st === 'recusado' ? 'nao' : '');
+      $('currentText').textContent = st === 'confirmado' ? 'Sua presença está confirmada.' : st === 'recusado' ? 'Você avisou que não poderá ir.' : '';
+    }
+    function render() {
+      $('evTitle').textContent = convite.titulo;
+      $('evDates').textContent = convite.datas || br(convite.inicio);
+      $('evPlace').textContent = convite.local || ''; $('evPlaceRow').hidden = !convite.local;
+      $('evDeadline').textContent = convite.prazo ? 'responda até ' + br(convite.prazo) : '';
+      $('testNotice').hidden = !convite.teste;
+      labels(); statusLine();
+      if (convite.encerrado) {
+        unavailable('O prazo para confirmar terminou', (convite.status === 'confirmado' ? 'Sua presença ficou confirmada. ' : convite.status === 'recusado' ? 'Sua resposta ficou registrada como “não poderei ir”. ' : '') +
+          'Se algo mudou, fale com a equipe do Programa Educacional.', false);
+        return;
+      }
+      const pre = preselect || (convite.status === 'confirmado' ? 'sim' : convite.status === 'recusado' ? 'nao' : '');
+      document.querySelectorAll('input[name="r"]').forEach(i => { i.checked = i.value === pre; });
+      $('reasonField').hidden = chosen() !== 'nao';
+      $('submit').textContent = demo ? 'Simular resposta' : 'Confirmar resposta';
+      $('formError').hidden = true;
+      show('form');
+    }
+    async function open() {
+      show('loading');
+      if (demo) {
+        $('previewNotice').hidden = false;
+        convite = { titulo: 'Boas práticas de fabricação na prática', datas: '10/12/2026, das 09:00 às 17:00', local: 'Sindusfarma · Rua Alvorada, 1280, São Paulo', formato: 'presencial', prazo: '2026-12-08', status: 'pendente', encerrado: false, teste: false };
+        render(); return;
+      }
+      if (!/^[A-Za-z0-9_-]{8,400}\.[A-Za-z0-9_-]{32}$/.test(token)) { unavailable('Este link não é válido', 'Confira se você abriu o link completo recebido por e-mail.', false); return; }
+      if (!base) { unavailable('Página aguardando configuração', 'A conexão desta página ainda precisa ser concluída pelo Programa Educacional.', false); return; }
+      try {
+        const { r, json } = await post('contexto', { token });
+        if (r.status === 404) { unavailable('Não encontramos este convite', 'Confira o link recebido por e-mail ou fale com o Programa Educacional.', false); return; }
+        if (r.status === 410) { unavailable('Este convite não está mais ativo', (json && json.erro) || 'Fale com o Programa Educacional se precisar de ajuda.', false); return; }
+        if (!r.ok || !json || json.ok !== true || !json.convite) throw new Error('contexto');
+        convite = json.convite; render();
+      } catch (e) {
+        unavailable('Não foi possível abrir o convite', e.name === 'AbortError' ? 'A conexão demorou mais que o esperado. Tente novamente em instantes.' : 'Confira sua conexão e tente novamente.', true);
+      }
+    }
+    function success(resp) {
+      const sim = resp === 'sim';
+      $('successIcon').textContent = sim ? '✓' : '✓';
+      $('successTitle').textContent = sim ? 'Presença confirmada!' : 'Obrigado por avisar';
+      $('successText').textContent = sim ? 'Esperamos você em ' + (convite.datas || br(convite.inicio)) + (convite.local ? ', ' + convite.local : '') + '.' : 'Registramos que você não poderá participar. Se mudar de ideia, use o mesmo link até ' + br(convite.prazo) + '.';
+      convite.status = sim ? 'confirmado' : 'recusado';
+      show('success'); $('successTitle').focus();
+    }
+
+    document.querySelectorAll('input[name="r"]').forEach(i => i.addEventListener('change', () => { $('reasonField').hidden = chosen() !== 'nao'; $('formError').hidden = true; }));
+    $('retry').addEventListener('click', open);
+    $('change').addEventListener('click', () => { render(); });
+    $('form').addEventListener('submit', async ev => {
+      ev.preventDefault();
+      if (sending) return;
+      const resp = chosen();
+      if (!resp) { setError('Escolha se vai ou não participar.'); return; }
+      if (demo) { success(resp); return; }
+      sending = true; $('submit').disabled = true; $('submit').textContent = 'Enviando…';
+      try {
+        const { r, json } = await post('resposta', { token, resposta: resp, motivo: resp === 'nao' ? $('reason').value.trim().slice(0, 300) : '' });
+        if (r.status === 410) { unavailable('Não foi possível registrar', (json && json.erro) || 'O prazo para confirmar terminou.', false); return; }
+        if (r.status === 404) { unavailable('Não encontramos este convite', 'Confira o link recebido por e-mail ou fale com o Programa Educacional.', false); return; }
+        if (!r.ok || !json || json.ok !== true) { setError((json && json.erro) || 'Ainda não recebemos a confirmação do servidor. Tente novamente.'); return; }
+        success(resp);
+      } catch (e) {
+        setError(e.name === 'AbortError' ? 'A confirmação demorou mais que o esperado. Tente novamente.' : 'Não conseguimos enviar. Confira sua conexão e tente novamente.');
+      } finally { sending = false; $('submit').disabled = false; $('submit').textContent = demo ? 'Simular resposta' : 'Confirmar resposta'; }
+    });
+    open();
+  })();
+  </script>
+</body>
+</html>
