@@ -1548,6 +1548,16 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
   color: var(--up); border: 1px solid currentColor; }
 #t-cur-emp td.titulo b { white-space: normal; overflow-wrap: anywhere; }
 #t-cur-emp td.titulo .linha-sub { margin-top: 4px; }
+/* a tabela de empresas cabe sempre no painel: colunas de números com largura fixa e o nome quebrando linha */
+.corpo:has(> #t-cur-emp) { container-type: inline-size; }
+#t-cur-emp { table-layout: fixed; }
+#t-cur-emp th:nth-child(2) { width: 164px; }
+#t-cur-emp th:nth-child(3) { width: 92px; }
+@container (max-width: 500px) {
+  #t-cur-emp .mini-b { display: none; }
+  #t-cur-emp th:nth-child(2) { width: 96px; }
+  #t-cur-emp th:nth-child(3) { width: 84px; }
+}
 .kpi .kpi-btn { all: unset; cursor: pointer; color: var(--accent); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
 .kpi .pres-barra { display: flex; width: 100%; height: 6px; border-radius: 3px; overflow: hidden; background: var(--line); }
 .kpi .pres-barra i:nth-child(1) { background: var(--up); }
@@ -2260,6 +2270,7 @@ var PESCore = (function () {
     return ((c.promotores || 0) - (c.detratores || 0)) * 100 / t;
   }
   // base da taxa de participação: inscritos da pesquisa de qualidade, quando houver; senão, os do sistema
+  function ocupadas(c) { return c.vagas_ocupadas != null ? c.vagas_ocupadas : (c.inscricoes || 0); }
   function basePart(c) { return c.inscritos_base != null ? c.inscritos_base : (c.inscricoes || 0); }
   function zonaNps(v) {
     if (v == null) return null;
@@ -2577,19 +2588,19 @@ var PESCore = (function () {
     // abertas com baixa ocupação perto da data
     cursos.filter(function (c) {
       return c.status === 'abertas' && c.limite && c.inicio >= hoje && difDias(hoje, c.inicio) <= CFG.diasAlertaOcupacao &&
-        (c.inscricoes || 0) / c.limite < CFG.ocupacaoAlerta;
+        ocupadas(c) / c.limite < CFG.ocupacaoAlerta;
     }).sort(function (a, b) { return a.inicio < b.inicio ? -1 : 1; }).slice(0, 2).forEach(function (c) {
       var ult = (idx.divPorCurso.get(c.id) || []).slice(-1)[0];
       itens.push({ tipo: 'alerta', titulo: 'Ocupação baixa', curso_id: c.id,
-        texto: '“' + c.titulo + '” começa em ' + difDias(hoje, c.inicio) + ' dias com ' + fmtPct((c.inscricoes || 0) / c.limite, 0) +
+        texto: '“' + c.titulo + '” começa em ' + difDias(hoje, c.inicio) + ' dias com ' + fmtPct(ocupadas(c) / c.limite, 0) +
           ' das vagas preenchidas. ' + (ult ? 'Última divulgação em ' + dataCurta(ult.data) + '.' : 'Ainda não teve divulgação registrada.'),
         peso: 2.8 });
     });
     // lotando
-    cursos.filter(function (c) { return c.status === 'abertas' && c.limite && (c.inscricoes || 0) / c.limite >= CFG.ocupacaoLotando; })
+    cursos.filter(function (c) { return c.status === 'abertas' && c.limite && ocupadas(c) / c.limite >= CFG.ocupacaoLotando; })
       .slice(0, 1).forEach(function (c) {
         itens.push({ tipo: 'oportunidade', titulo: 'Perto de lotar', curso_id: c.id,
-          texto: '“' + c.titulo + '” já está com ' + fmtPct((c.inscricoes || 0) / c.limite, 0) + ' das vagas. Vale avaliar turma extra.', peso: 2.4 });
+          texto: '“' + c.titulo + '” já está com ' + fmtPct(ocupadas(c) / c.limite, 0) + ' das vagas. Vale avaliar turma extra.', peso: 2.4 });
       });
     // NPS baixo
     cursos.filter(function (c) { return respostas(c.nps_curso) >= CFG.minRespostasNps && nps(c.nps_curso) < CFG.npsAlerta; })
@@ -3072,7 +3083,19 @@ window.iniciarPainel = function () {
     if (D && D.meta) { meta.cruzamento = D.meta.cruzamento; if (D.meta.fontes) meta.fontes.trello = D.meta.fontes.trello; }
     meta.fontes.ia = [A, D, P, K].some(function (x) { return x && x.insights; }) ? 'ok' : 'erro';
     var dim = { e: {}, d: {}, c: {}, a: {} };
-    [P && P.publico && P.publico.dim, D && D.dim_potencial].forEach(function (x) { if (x) ['e', 'd', 'c', 'a'].forEach(function (t) { Object.assign(dim[t], x[t] || {}); }); });
+    // Divulgações não consulta o /companies: lá a marcação de associada sai sempre 0.
+    // Por isso o nome pode vir de lá, mas a marcação de associada só vale a do Público.
+    if (D && D.dim_potencial) ['e', 'd', 'c', 'a'].forEach(function (t) { var x = D.dim_potencial[t] || {};
+      Object.keys(x).forEach(function (k) { var v = x[k]; dim[t][k] = t === 'e' && Array.isArray(v) ? [v[0], null] : v; }); });
+    if (P && P.publico && P.publico.dim) ['e', 'd', 'c', 'a'].forEach(function (t) { Object.assign(dim[t], P.publico.dim[t] || {}); });
+    // vagas: só presenciais e híbridos têm limite. No híbrido, o limite e a ocupação são os da parte presencial.
+    (A.cursos || []).forEach(function (c) {
+      if (c.formato === 'online') { c.limite = null; return; }
+      if (c.formato === 'hibrido') {
+        if (c.insc_pres != null) { c.limite = c.lim_pres || null; c.vagas_ocupadas = c.insc_pres; }
+        else c.limite = null;   // sem a divisão por modalidade não dá para medir a ocupação presencial
+      }
+    });
     var ins = function (x, k) { return x && x.insights && x.insights[k] || null; };
     // a série pela data real da inscrição (vem das Divulgações) tem preferência: é a que
     // permite cruzar a inscrição com a data da divulgação. Sem ela, vale a série por diferença diária.
@@ -3510,7 +3533,7 @@ window.iniciarPainel = function () {
     });
     COLS_A[0].t = 'Atividades <span class="th-n">' + lista.length + '</span>';
     var tb = '<tbody>' + linhas.map(function (l) {
-      var c = l.c, ocup = c.limite ? Math.min(1, l.inscricoes / c.limite) : null;
+      var c = l.c, ocup = c.limite ? Math.min(1, (c.vagas_ocupadas != null ? c.vagas_ocupadas : l.inscricoes) / c.limite) : null;
       var pal = (c.palestrantes || []).map(function (p) { return p.nome; }).filter(Boolean);
       var cel = {
         titulo: '<td class="titulo"><a class="lk-curso" href="#curso/' + c.id + '" title="Abrir a ficha da atividade (Ctrl+clique abre em nova aba)"><b>' + esc(c.titulo) + '</b></a><span class="linha-sub">' + chipArea(c.area) + '</span></td>',
@@ -4472,7 +4495,7 @@ window.iniciarPainel = function () {
   var AGENTE = {}; (DATA.agente_publico || []).forEach(function (x) { AGENTE[x.curso_id] = x; });
   var FAIXAS_P = ['1 curso', '2 cursos', '3 a 5', '6 a 10', 'mais de 10'];
   function nomeP(t, id) { var v = PUB && PUB.dim[t][id]; return v == null ? '(não informado)' : Array.isArray(v) ? v[0] : v; }
-  function assocP(e) { var v = PUB && PUB.dim.e[e]; return v ? !!v[1] : null; }
+  function assocP(e) { var v = PUB && PUB.dim.e[e]; return v && v[1] != null ? !!v[1] : null; }
   
   function agrupaP(rows, idx) {
     var m = new Map();
@@ -4919,9 +4942,7 @@ window.iniciarPainel = function () {
     $('#cur-copiar').hidden = !pc || !empresasCurso(pc).length;
 
     // ---- indicadores
-    var ocup = c.limite ? (c.inscricoes || 0) / c.limite : null;
-    var h = kpi('Inscrições', C.fmtInt(c.inscricoes || 0) + (c.limite ? '<small>de ' + C.fmtInt(c.limite) + ' vagas</small>' : ''),
-      ocup != null ? '<span class="pres-barra" style="max-width:140px"><i style="width:' + Math.min(100, ocup * 100) + '%;background:var(--data)"></i></span>' + C.fmtPct(ocup, 0) + ' das vagas' : 'sem limite de vagas cadastrado', '', c.inscricoes || 0);
+    var h = kpisInscricao(c);
     if (pc) {
       var emp = empresasCurso(pc), assoc = 0, semEmp = 0, nAssoc = 0;
       emp.forEach(function (x) { if (assocP(x[0]) === true) { assoc += x[1]; nAssoc++; } });
@@ -5006,6 +5027,22 @@ window.iniciarPainel = function () {
     var t = c.inscricoes || 0, conf = Math.round(t * 0.58), rec = Math.round(t * 0.07), pc = perfilCurso(c.id);
     return { enviados: t, confirmados: conf, recusados: rec, pendentes: t - conf - rec, prazo: C.addDias(c.inicio, -2), ultimo_envio: C.addDias(HOJE, -3) + 'T10:00:00',
       por_empresa: empresasCurso(pc).map(function (x) { var k = Math.round(x[1] * 0.58); return [nomeP('e', x[0]), k, 0, x[1]]; }) };
+  }
+  function barraVagas(n, lim) {
+    var o = n / lim;
+    return '<span class="pres-barra" style="max-width:140px"><i style="width:' + Math.min(100, o * 100) + '%;background:var(--data)"></i></span>' + C.fmtPct(o, 0) + ' das vagas';
+  }
+  /* vagas só existem para presenciais e híbridos; no híbrido, presencial e online aparecem separados */
+  function kpisInscricao(c) {
+    var n = c.inscricoes || 0, vagas = function (lim) { return lim ? '<small>de ' + C.fmtInt(lim) + ' vagas</small>' : ''; };
+    if (c.formato === 'online') return kpi('Inscrições', C.fmtInt(n), 'atividade online · sem limite de vagas', '', n);
+    if (c.formato === 'hibrido') {
+      if (c.insc_pres == null) return kpi('Inscrições', C.fmtInt(n), 'atividade híbrida · a divisão entre presencial e online chega na próxima execução do workflow de Atividades', '', n);
+      var p = c.insc_pres || 0, o = c.insc_online || 0;
+      return kpi('Inscrições presenciais', C.fmtInt(p) + vagas(c.limite), c.limite ? barraVagas(p, c.limite) : 'sem limite de vagas presenciais cadastrado', '', p) +
+        kpi('Inscrições online', C.fmtInt(o), 'sem limite de vagas · ' + C.fmtInt(n) + ' inscritos no total', '', o);
+    }
+    return kpi('Inscrições', C.fmtInt(n) + vagas(c.limite), c.limite ? barraVagas(n, c.limite) : 'sem limite de vagas cadastrado', '', n);
   }
   function carregaPresenca(c, forcar) {
     var st = PRES_CACHE[c.id];
@@ -6042,3 +6079,4 @@ $$('#chips-grupo .chip-filtro').forEach(function (b) { b.onclick = function () {
 </script>
 </body>
 </html>
+
