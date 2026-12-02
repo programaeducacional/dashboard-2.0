@@ -2,78 +2,202 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#002d78">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#002D78">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
   <meta name="description" content="Confirmação de presença nas atividades presenciais do Programa Educacional Sindusfarma.">
   <title>Confirmação de presença | PES Sindusfarma</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23002d78'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-size='31' font-weight='bold' fill='%2300f0b4'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root{--blue:#002d78;--mint:#00f0b4;--cyan:#00b9f2;--night:#000f2e;--ink:#132b4b;--muted:#586980;--line:#dbe4ee;--page:#f4f8fc;--red:#a02435;--radius:22px}
-    *{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--page);color:var(--ink);font-size:16px;line-height:1.55}button,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:wait;opacity:.6}[hidden]{display:none!important}
-    button:focus-visible,textarea:focus-visible,.choice input:focus-visible+span{outline:3px solid #008a9d;outline-offset:4px}
-    .brandbar{background:var(--night);color:#fff}.brandinner{max-width:1120px;margin:auto;padding:22px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:17px}.monogram{font-size:30px;line-height:1;letter-spacing:-1.7px;font-weight:800;color:var(--mint)}.brandcopy{border-left:1px solid #ffffff40;padding-left:17px;font-size:14px;line-height:1.35}.brandcopy strong{display:block;font-size:16px;font-weight:600}.sindus{font-size:17px;font-weight:600;letter-spacing:-.3px;color:#dce9fb}.sindus span{color:var(--mint)}
-    .hero{background:linear-gradient(120deg,var(--night),var(--blue));color:#fff;position:relative;overflow:hidden}.hero:before,.hero:after{content:"";position:absolute;pointer-events:none;border:1px solid #00f0b42b;border-radius:50%;width:380px;height:380px;right:-100px;top:-170px}.hero:after{width:520px;height:520px;right:-170px;top:-240px;border-color:#00b9f222}
-    .heroinner{max-width:760px;position:relative;margin:auto;padding:46px 32px 70px}.eyebrow{color:var(--mint);font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:10px;margin:0 0 14px}.eyebrow:before{content:"";width:26px;height:2px;background:var(--mint)}
-    h1{font-size:clamp(27px,4vw,39px);font-weight:650;letter-spacing:-1.2px;line-height:1.15;margin:0 0 14px}.lead{max-width:600px;color:#ccdbf2;font-size:17px;margin:0}
-    main{max-width:760px;margin:-30px auto 0;position:relative;padding:0 32px 24px}
-    .notice{background:#e7f6ff;border:1px solid #b8deef;border-radius:13px;padding:13px 17px;margin-bottom:16px;font-size:14px;color:#184965}
-    .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 15px 45px #102e5809;overflow:hidden}
-    .event{padding:26px 30px;border-bottom:1px solid var(--line);background:#f8fbfe}.event h2{font-size:22px;letter-spacing:-.5px;line-height:1.25;margin:0 0 14px;color:var(--blue)}
-    .facts{display:grid;gap:8px;margin:0;padding:0;list-style:none;font-size:15px}.facts li{display:flex;gap:10px}.facts b{min-width:62px;color:var(--muted);font-weight:600;font-size:13px;letter-spacing:.4px;text-transform:uppercase;padding-top:2px}
-    .body{padding:28px 30px}.q{font-size:19px;font-weight:650;letter-spacing:-.3px;margin:0 0 6px}.qhint{color:var(--muted);font-size:14px;margin:0 0 20px}
-    .status{display:flex;gap:10px;align-items:center;margin:0 0 20px;padding:12px 15px;border-radius:12px;font-size:14px;background:#f3f8fe;border:1px solid #dce8f7}.status i{width:10px;height:10px;border-radius:50%;flex:none;background:#9fb3cf}.status.sim i{background:#00b98a}.status.nao i{background:#d9822b}
-    .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice{position:relative;cursor:pointer}.choice input{position:absolute;opacity:0;width:1px;height:1px}
-    .choice span{display:flex;flex-direction:column;gap:4px;height:100%;padding:18px 18px 16px;border:1.5px solid #cbd8e6;border-radius:14px;transition:border-color .15s,background .15s,transform .15s}
-    .choice span strong{font-size:17px;color:var(--blue)}.choice span small{font-size:13px;color:var(--muted)}.choice:hover span{border-color:#98b2d4;transform:translateY(-2px)}
-    .choice.sim input:checked+span{border-color:#00aa80;background:#e6fcf5;box-shadow:0 2px 10px #00b98820}.choice.nao input:checked+span{border-color:#d9822b;background:#fff5ea}
-    .field{display:block;margin:20px 0 0}.field span{display:block;font-weight:600;font-size:14px;margin-bottom:7px}.field em{font-style:normal;color:var(--muted);font-weight:400}
-    textarea{width:100%;border:1px solid #cbd8e6;border-radius:10px;padding:11px 13px;min-height:84px;resize:vertical;color:var(--ink)}textarea:focus{border-color:var(--blue)}
-    .actions{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:20px 30px;background:#fcfdff}.actions p{margin:0;font-size:13px;color:var(--muted);max-width:330px}
-    .button{border:0;border-radius:10px;padding:12px 22px;min-height:48px;font-size:15px;font-weight:650}.primary{background:var(--blue);color:#fff}.primary:hover{background:#003b96}.secondary{background:#fff;border:1px solid #cbd8e6;color:var(--blue)}
-    .errorbox{background:#fff1f2;border:1px solid #ecc6cd;border-radius:11px;color:#8c263c;font-size:14px;margin:0 30px 20px;padding:12px 15px}
-    .state{padding:44px 30px;text-align:center}.stateicon{width:64px;height:64px;display:grid;place-items:center;margin:0 auto 20px;background:#e1fbf3;border:1px solid #a8ecd4;color:#006d51;border-radius:50%;font-size:28px}.stateicon.warn{background:#fff3e6;border-color:#f3cfa5;color:#9a5300}
-    .state h2{font-size:25px;letter-spacing:-.7px;margin:0 0 10px;color:var(--blue)}.state p{color:var(--muted);max-width:500px;margin:0 auto 16px;font-size:15px}
-    .spinner{width:27px;height:27px;border-radius:50%;border:3px solid #d7e4f4;border-top-color:var(--blue);animation:spin 1s linear infinite;margin:0 auto 17px}@keyframes spin{to{transform:rotate(360deg)}}
-    footer{max-width:700px;margin:0 auto;padding:4px 24px 34px;text-align:center;color:var(--muted);font-size:13px}footer p{margin:6px 0}footer strong{color:#3a5271}
-    @media(max-width:600px){.brandinner{padding:18px 20px}.brandcopy{font-size:12px}.brandcopy strong{font-size:14px}.sindus{font-size:14px}.heroinner{padding:34px 22px 58px}.lead{font-size:15.5px}main{padding:0 14px 20px}.event,.body{padding:22px 20px}.actions{padding:18px 20px;flex-direction:column-reverse;align-items:stretch}.actions .button{width:100%}.choices{grid-template-columns:1fr}.errorbox{margin:0 20px 18px}.state{padding:34px 22px}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+    :root{
+      --azul:#002D78;--azul2:#00B9F2;--azul3:#0072BC;--noite:#000F32;--menta:#00F0B4;--verde2:#00554B;--amarelo:#FFC56E;--laranja:#FF8F1C;
+      --ink:#0B1F45;--muted:#5A6E92;--line:#E1E8F3;--soft:#F4F7FC;--red:#C0263E;
+      --display:"Cabin","Trebuchet MS",system-ui,sans-serif;--text:"Work Sans",Arial,system-ui,sans-serif;
+      --ease:cubic-bezier(.22,1,.36,1);
+    }
+    *{box-sizing:border-box}
+    html{min-height:100%;background:#00215C}
+    body{margin:0;min-height:100vh;font:400 16px/1.55 var(--text);color:var(--ink);-webkit-font-smoothing:antialiased;
+      background:radial-gradient(70vw 60vw at 105% -10%,rgba(0,185,242,.35),transparent 60%),radial-gradient(50vw 50vw at -10% 110%,rgba(0,240,180,.18),transparent 60%),linear-gradient(165deg,#0A40A0 0%,#002D78 45%,#00215C 100%)}
+    button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:wait;opacity:.6}
+    ::selection{background:var(--menta);color:var(--azul)}[hidden]{display:none!important}
+    :focus-visible{outline:3px solid var(--azul2);outline-offset:3px}
+    .skip{position:absolute;left:12px;top:-80px;background:#fff;padding:12px 20px;border-radius:10px;z-index:9}.skip:focus{top:12px}
+
+    /* fundo: arcos do manual da marca */
+    .arcos{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+    .arcos svg{position:absolute;width:80vmax;height:80vmax;right:-22vmax;top:-30vmax;opacity:.9}
+    .arcos path{fill:none;stroke:rgba(255,255,255,.08);stroke-width:1.2;vector-effect:non-scaling-stroke}
+    .arcos path.m{stroke:rgba(0,240,180,.22)}
+    .pagina{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:26px 24px 40px}
+
+    /* topo: só o logo, direto no fundo */
+    .marca{display:flex;align-items:center;margin:0 4px 30px}
+    .logo{display:block;width:240px;height:auto}
+
+    .hero{color:#fff;margin:0 4px 26px;animation:sobe .7s var(--ease) both}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 16px;padding:6px 14px 6px 10px;border-radius:999px;border:1px solid rgba(0,240,180,.35);
+      background:rgba(0,240,180,.08);color:var(--menta);font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+    .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--menta);box-shadow:0 0 12px var(--menta);animation:pulsa 2.4s ease-in-out infinite}
+    @keyframes pulsa{50%{opacity:.35}}
+    h1{font:600 clamp(30px,5vw,46px)/1.08 var(--display);letter-spacing:-.025em;margin:0 0 14px;max-width:640px}
+    h1 em{font-style:normal;background:linear-gradient(100deg,var(--menta),var(--azul2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{color:#C9D9F4;font-size:17px;max-width:600px;margin:0}
+
+    /* cartão */
+    .notice{border-radius:16px;padding:13px 17px;margin-bottom:14px;font-size:14px;background:rgba(0,185,242,.14);border:1px solid rgba(0,185,242,.35);color:#E3F4FF}
+    .card{position:relative;background:#fff;border-radius:28px;box-shadow:0 40px 90px -40px rgba(0,8,40,.85),0 0 0 1px rgba(255,255,255,.4);overflow:hidden;animation:sobe .8s var(--ease) .08s both}
+    .card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--azul2),var(--menta))}
+    @keyframes sobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    .cardtop{padding:30px 34px 0}
+    .kicker{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
+    .evtitle{font:600 25px/1.22 var(--display);letter-spacing:-.015em;margin:0 0 20px;color:var(--azul)}
+    .context{display:grid;grid-template-columns:1fr 1fr;border-radius:18px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+    .context>div{padding:14px 18px;display:flex;gap:12px;align-items:center;min-width:0}
+    .context>div:nth-child(2){border-left:1px solid var(--line)}
+    .context>.full{grid-column:1/-1;border-top:1px solid var(--line)}
+    .ctxicon{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);color:var(--azul3)}
+    .ctxicon svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .context .txt{min-width:0}
+    .contextlabel{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+    .context strong{display:block;font:600 15.5px/1.3 var(--display);overflow-wrap:anywhere}
+
+    .formbody{padding:28px 34px 6px}
+    .status{display:flex;gap:10px;align-items:center;margin:0 0 22px;padding:11px 15px;border-radius:14px;font-size:14.5px;background:var(--soft);border:1px solid var(--line)}
+    .status i{width:10px;height:10px;border-radius:50%;flex:none;background:#9FB3CF}
+    .status.sim{background:#DFFBF3;border-color:#A8ECD4}.status.sim i{background:#00C99A;box-shadow:0 0 10px #00C99A}
+    .status.nao{background:#FFF1E3;border-color:#F8D2A8}.status.nao i{background:var(--laranja)}
+    fieldset{border:0;padding:0;margin:0;min-width:0}
+    legend{font:600 21px/1.35 var(--display);letter-spacing:-.01em;padding:0;margin-bottom:4px;width:100%;color:var(--ink)}
+    .qhint{color:var(--muted);font-size:15px;margin:0 0 20px}
+
+    /* opções */
+    .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .choice{position:relative;cursor:pointer;min-width:0}
+    .choice input{position:absolute;opacity:0;width:1px;height:1px}
+    .choice .opt{display:flex;gap:14px;align-items:flex-start;height:100%;padding:18px;border:1.5px solid var(--line);border-radius:18px;background:#fff;
+      transition:transform .3s var(--ease),border-color .3s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease)}
+    .choice.sim{--c:#00C99A;--cs:#DFFBF3}.choice.nao{--c:#FF8F1C;--cs:#FFF1E3}
+    .optico{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--cs);color:var(--c);transition:background .3s,color .3s}
+    .optico svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+    .opt strong{display:block;font:600 17px/1.3 var(--display);color:var(--azul)}
+    .opt small{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
+    .choice:hover .opt{transform:translateY(-3px);border-color:var(--c);background:var(--cs)}
+    .choice input:checked+.opt{border-color:var(--c);background:var(--cs);transform:translateY(-3px);box-shadow:0 14px 26px -16px var(--c)}
+    .choice input:checked+.opt .optico{background:var(--c);color:#fff}
+    .choice.sim input:checked+.opt .optico{color:var(--azul)}
+    .choice input:focus-visible+.opt{outline:3px solid var(--azul2);outline-offset:3px}
+    .choices.tem-escolha .choice input:not(:checked)+.opt{opacity:.6}
+    .choices.tem-escolha .choice:hover input+.opt{opacity:1}
+
+    .field{display:block;margin:22px 0 0}
+    .fieldlabel{display:block;font-weight:600;font-size:15px;margin-bottom:9px}
+    .optional{color:var(--muted);font-weight:400;font-size:14px}
+    textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;background:var(--soft);color:var(--ink);resize:vertical;min-height:96px;line-height:1.6;
+      transition:border-color .25s var(--ease),background .25s var(--ease),box-shadow .25s var(--ease)}
+    textarea:hover{border-color:#C5D3E8}
+    textarea:focus{outline:none;border-color:var(--azul3);background:#fff;box-shadow:0 0 0 4px rgba(0,114,188,.12)}
+    textarea::placeholder{color:#8293B0}
+
+    .errorbox{margin:16px 34px 0;padding:12px 15px;border-radius:14px;background:#FFF0F2;border:1px solid #F3C4CC;color:#8C1F36;font-size:14px}
+    .actions{display:flex;align-items:center;gap:14px;padding:22px 34px 28px}
+    .actionhint{margin:0 auto 0 0;font-size:13.5px;color:var(--muted);max-width:340px}
+    .button{border:0;border-radius:999px;min-height:52px;padding:0 26px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 15.5px var(--text);
+      transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s}
+    .button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+    .primary{margin-left:auto;background:linear-gradient(120deg,var(--menta),var(--azul2));color:var(--azul);box-shadow:0 14px 30px -12px rgba(0,201,154,.8)}
+    .primary:hover{transform:translateY(-2px)}
+    .secondary{background:var(--soft);color:var(--azul);border:1.5px solid var(--line)}.secondary:hover{background:#EAF0F8}
+
+    /* estados */
+    .state{position:relative;padding:54px 34px;text-align:center}
+    .stateicon{width:76px;height:76px;margin:0 auto 22px;border-radius:24px;display:grid;place-items:center;font:700 32px var(--display);color:var(--azul);
+      background:linear-gradient(135deg,var(--menta),var(--azul2));box-shadow:0 18px 40px -16px rgba(0,201,154,.8)}
+    #unavailable .stateicon{background:linear-gradient(135deg,var(--amarelo),var(--laranja));box-shadow:0 18px 40px -16px rgba(255,143,28,.7)}
+    #success.nao .stateicon{background:linear-gradient(135deg,#BFE9FB,var(--azul2));box-shadow:0 18px 40px -16px rgba(0,185,242,.7)}
+    .check{width:38px;height:38px;stroke:var(--azul);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:risca .7s var(--ease) .25s forwards}
+    @keyframes risca{to{stroke-dashoffset:0}}
+    #success:not([hidden]) .stateicon{animation:pop .6s var(--ease) both}
+    @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+    .state h2{font:600 28px/1.2 var(--display);letter-spacing:-.02em;margin:0 0 12px;color:var(--azul)}
+    .state p{max-width:520px;margin:0 auto 18px;color:var(--muted);font-size:15.5px}
+    .spinner{width:34px;height:34px;margin:0 auto 18px;border-radius:50%;border:3.5px solid var(--line);border-top-color:var(--azul2);animation:gira 1s linear infinite}
+    @keyframes gira{to{transform:rotate(360deg)}}
+    .confete{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .confete i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;opacity:0;animation:cai 1.8s var(--ease) forwards}
+    @keyframes cai{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(340px) rotate(540deg)}}
+
+    footer{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 24px 34px;text-align:center;color:#A6BDE8;font-size:13px}
+    footer p{margin:5px 0}footer strong{color:#fff;font-weight:600}
+    .noscript{max-width:760px;margin:20px auto;background:#fff;padding:18px;border-radius:14px;color:var(--red)}
+
+    @media(max-width:640px){
+      .pagina{padding:18px 14px 28px}.marca{margin-bottom:22px}.logo{width:190px}
+      .lead{font-size:15.5px}.cardtop{padding:24px 20px 0}.formbody{padding:24px 20px 4px}.evtitle{font-size:21px}
+      .context{grid-template-columns:1fr}.context>div:nth-child(2){border-left:0;border-top:1px solid var(--line)}
+      .choices{grid-template-columns:1fr}legend{font-size:18px}
+      .errorbox{margin:16px 20px 0}.actions{padding:18px 20px 22px;flex-direction:column-reverse;align-items:stretch}
+      .actionhint{text-align:center;margin:0;max-width:none}.primary{margin-left:0}.card{border-radius:22px}.state{padding:40px 22px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.check{stroke-dashoffset:0}}
   </style>
 </head>
 <body>
-  <header class="brandbar"><div class="brandinner"><div class="brand"><div class="monogram" aria-label="PES">PES</div><div class="brandcopy"><strong>Programa Educacional</strong>Atividades presenciais</div></div><div class="sindus">sindusfarma<span>.</span></div></div></header>
-  <section class="hero" aria-labelledby="title"><div class="heroinner"><p class="eyebrow">Confirmação de presença</p><h1 id="title">Contamos com você?</h1><p class="lead">Confirme se vai participar. Assim preparamos a recepção, os materiais e o espaço para todos.</p></div></section>
-  <main id="main" tabindex="-1">
-    <div id="previewNotice" class="notice" hidden><strong>Prévia.</strong> Você pode testar a página. Nenhuma resposta será enviada.</div>
-    <div id="testNotice" class="notice" hidden><strong>Convite de teste.</strong> A resposta é registrada, mas não entra nas contagens do painel.</div>
-    <section class="card" aria-live="polite">
-      <div id="loading" class="state"><div class="spinner" aria-hidden="true"></div><h2>Abrindo seu convite</h2><p>Estamos conferindo as informações da atividade.</p></div>
-      <div id="unavailable" class="state" hidden><div class="stateicon warn" aria-hidden="true">!</div><h2 id="unavailableTitle"></h2><p id="unavailableText"></p><button id="retry" type="button" class="button secondary" hidden>Tentar novamente</button></div>
+  <a class="skip" href="#main">Ir para a confirmação</a>
+  <div class="arcos" aria-hidden="true"><svg viewBox="0 0 400 400"><path d="M58 392 A176 176 0 1 1 352 118"/><path class="m" d="M44 398 A190 190 0 1 1 364 108"/><path d="M140 400 C150 300 186 214 262 210 C300 208 330 232 352 262"/><path d="M206 400 C216 326 238 276 282 268 C310 263 334 276 352 296"/></svg></div>
 
-      <form id="form" novalidate hidden>
-        <div class="event"><h2 id="evTitle"></h2><ul class="facts"><li><b>Quando</b><span id="evDates"></span></li><li id="evPlaceRow"><b>Onde</b><span id="evPlace"></span></li><li><b>Prazo</b><span id="evDeadline"></span></li></ul></div>
-        <div class="body">
-          <p id="current" class="status" hidden><i aria-hidden="true"></i><span id="currentText"></span></p>
-          <fieldset style="border:0;margin:0;padding:0;min-width:0">
-            <legend class="q" id="question">Você vai participar?</legend>
-            <p class="qhint" id="qhint">Escolha uma opção e confirme.</p>
-            <div class="choices">
-              <label class="choice sim"><input type="radio" name="r" value="sim"><span><strong id="optYes">Vou participar</strong><small>Conte comigo nesta data.</small></span></label>
-              <label class="choice nao"><input type="radio" name="r" value="nao"><span><strong id="optNo">Não poderei ir</strong><small>Libero meu lugar e aviso a equipe.</small></span></label>
-            </div>
-          </fieldset>
-          <label class="field" id="reasonField" hidden><span>Quer contar o motivo? <em>(opcional)</em></span><textarea id="reason" maxlength="300" placeholder="Ex.: conflito de agenda, viagem…"></textarea></label>
-        </div>
-        <div id="formError" class="errorbox" role="alert" tabindex="-1" hidden></div>
-        <div class="actions"><p>Você pode mudar sua resposta por este mesmo link até o prazo.</p><button id="submit" type="submit" class="button primary">Confirmar resposta</button></div>
-      </form>
+  <div class="pagina">
+    <header class="marca"><img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAABqCAMAAABTVnKtAAABgFBMVEUAAAD///////////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADA3zWAAAAgHRSTlMA/QUu0K9OcJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKMyV5sAABR8SURBVHja7V2JkuMoDLXF+f9fvCDAxiCBIOmezlZcNeOctOOHhI4ncRyTAwDwpKzzWp/50No4q6D6wPf4yAPBA+VMBW088hPjEOQvxJ+KbgAOrMnI+iizcL2lrEecvYUvxJ+Jb/infC2pBdv7cZDtiLH6QvyJ8GbhNbastTe21RNwQZDNF+KPW3vBRg2sHTRS2yjxIucI8ffGfY74Irwmra8wX6kDxB6+Qvw54huVcxRKEWYFYvcV4g8RXxeVs13wcePnlD4NfBH+AHxRfN2iwoU0L+xXTf95fJXeM5kAv+q/avqP42vPbXsJ4kr8I2oa7uOdY8E7xvgklRWuNS6/23oW1bR+L8LtLXzhlvZwLANEQvo5MCO+Wu2voxA1QBzgndFSPCs8qkDL7lAYZs2DLY52f+4aQz1e+wx8XxPAsBCf5xrCnL5LT8CGVMeV6zi18XY9w5GHCvHzeqyYFLtGA0neJWXVHmPEUfydWvv/4dsCgwi/QUunGJkzJ3HolOFYHUqf9BFC7cdkuNkQceY59bchRvtqDd8HsFdwOiC8NIx19dHFwpn76aQQYxjGDYa6Au4wdPOdPmeHdn84Jo+StyJ6BU+oFsekCRcRfuq7I+tfmN5QJ/kbiI0/TwE4HMJxCGtO2fFnY/LhZp0ri2fWWf5mAvhLRUVdYKSGywEPIM0Bdyx8hsn8ciO8UmwY63JliAwxOcy/tbXDn9boHy1kE3sR0zkzHFZzLfwxaWI9AUZ/WnRMHDqQj5R0AjHc4hBpmLG2/zcCHPNBhzz0zP1qY9cchhZgnyNickjGSbE1aHwHwMrF3DeBWDySXwX/SIFnA0usVjEeco4gFs8VXPqfiNk1oRsG1s5lhInI3vLRLR5Q7pi2/wLhgOzCAgyzNWkl0tkBDKPJs4Lwluw1w23i29/MqCG1MWamdP6Cgpb8aHmwsx3NLuLLzkv+MkN0wzvnPe3U1sO1s2/laAKswVewSHDCvwAl9ELSoJq34RFtuL8hN9vwd8itIidSdZvTRdk2CGFTTNBWFvsTL6BtX8vENCr8FOH96Idrz+rgKI7h0Jr14aC1NFJY00Qb7HjEvfrAHFT/lw/XNhq07840tNyClmpQaVKpHe/xzKvnGHSwgdJ5JL6JYHY8oqK9j2yrW+fJKJqq0Lj5w50z0IpQ+pvmtODC33AOoyc+BuXwXsXHDuMt1sYALToq+aUjvBTex69479I3IARevQWphfUWfG9OfHSEQbo68LGqo4lTA+Uf93+Jwldnghk0gbh2pb6wIRQ0hqoI/dgG3VqtgpGBJHfhclVQJHjZ/va/iz0YnoQwEb592WUqfsukh+b6xbabkG8Q4NH6q1H7wfVbZQjHKc1Zap2/hRCbqelLrp2O5udDG2m5V+H+0hx0ucHr6UMVAGFEe8xBBV4TAheWnjC8DuuPQbzSY1twjW+HAdNLFn+OVzi58eTQj3EqPQaZi7Rh8rbyUTSpYZxKOcCaC+qSLlpzP1PUph9P5omXO9b9WM0HmpMqMCcnVNWvNCis0eCyMaB7pFXZpccQNOmR31b5bX3mHCwm29PJp5wdfnnq/MgFmLhxjbxBVnt2HoWgQ9HVCg5skGWwbDKTxowct3bZMQVg16jd4YTF8DljFBQtERKLFn9x9DKC0OIJbMBLo22NDw/zeBtx9hhkC+Nfp6wRYJ4+WDCh+fXSPuTjikVJYsWwaqEBgV/jvLolm741lnUB2IxmEcN26A2s8itvhyetoeUUUS1vI4L122nxRsssG2jpFGdEfFjEfKYjRT4wr6C78Hr+6HzekABPVm/Ce6knRJz0swDkeJmAlPAgYd8SFgTiMutU+kgBMopnVM2QpfbxdpbaqKZRf6py0uldS0yn7SwSaw8RczsjLDAAFOGJTq/ZDa6gu0wzswUAHAWwGji2vD1DXX28YFMk+LBZu+oc8ogecl5R40s2XXBRvqip0z3JL+Epf9lNb3GicRzwggVN/on86ZkIU4MKrAbgL6EbUaJGXH8BfYhNZoYC6ZX76xILKJBNpmCa+WhYaQXBENf32wZDvhj5Ugnz6oQzBt+1U4CN0BriLCzDhQr9Odf9hF8tuJjOGKiuATivR34RsA8wiW8OVN7OV3yMCvmMcQMDt/VqjuvtqED0mR1in8S1Oun87lwchBqaFWC+8vCcU0R6u01i73XLrOYvUzRfJADLU21UschtN4I3ZZHHytucfHPGOITOm6xBottlrAly7AwG9+sTZsq0NfOIoZSIxa3Ag2yOm9/fflQruhbgrKxWgEXzhTayrERRvVhhD1CHmk3968eNE+RtFYR5JNqfGa2ySe+MIyh9GMkIlzrDRZ/UxnwBihbWqoKXyq6a4Ff1AA3pFHPHOFadXirR1Iv+Vp0A+LrtxyFcgrkgtD8mAQQ15lzAhgATV8OFFyURulbh+wNI+/4nGJPZsA4GlbW+QwLmVN75XxAvwbSGVqMIEczMrD4cKE1RWHJedBPGbvw0lwEGOpwN70O2NURe5gIQFyfkynIaWo/hMxPIdkyikSZux5OtwJZcz6EPoo4bWkiKN7gPhHS3szwOL8wqK43R2A3SG8x0NKtqtwE20gWEHcpc2t5zDPmXSuCoQiYY5+7F7BjiopzMruHC0IIV1g0B9svxwIEq7l4WxEy6pdZy9tqzcGZJlFU57qGb+PloxoSfpQ6h6dn9YikZi45yaJibp34IsNnR0DzAdsXEAiCSj6YidPDcQu3vTo6wkISDowpXrnDWnXAZ7dS8OcXfXbOhLwHVw8yQ3gkX8QD7JokJk6rjniCiqnrQMeUu9usEQeEoXmwkcHlzpZr9gkGF3xcuNv3N1kKArTTN0H9tYDu0OMGrAHcZPuZgKV7ukbaY88+yvh5bkqoOtUFKG6nWrW0IlA/bzDp4kIRy4v3JrqT1gizZv7UEl2VMDQBWW0twvz4qKsM3CC/SVLlWUPgEOGF4DZbQnEuCux4gzmXajIIqVHXMDLEHu5LWC1KADbMEz5XTYPxWMfhXAVYEvTUSE629zBxrWUp0l1m8uXAijIGXjjuXFIPOHhk6SSyDHlGFIulSnaoxuf45vajiR3K4Gou/jkjLjG+l3FX5AjxDnSsAA2NjCZLNegyw27KxWIB36xA4ZgDI6yw023iqMDGg5kIazAMfmZ9RqJ3+uNmVcL8YJ0j5pk+Gv7ncfHerK02scUKA1Y6NlYMFbgCw37KxmOAELFdFTKPNERJpAYy2XC7pVngWmQOYA05Z/JT3V8gBVz5SKQN9MRA17heRfmnxm8ixzFiHJ4VdGb+gb17AhpG1aWNNs82t5ldygB3hrgmXzEFFFa2F3CtVhZnHE48steic2pq5gW5Qjjuln/J4MUompNKXlJDAZlVPduXFBdnKNXCioV4GWO8CTAVIRo7rfmU+XQotL5RC0usVVrrZOjl9Hy1smylZcNxUyuTzpKN6hkhmGzxyPzLfEi5eAAGwP+BnbKwZwNteUndB5kWAhy3NU0WF11I1T0iHv67PFkIdSjGihGssQE2+tEiPdxeJq3oWAc6ferIrk14AIh1sBABv2VhzgNU2wJpMAOkt4Z1uSlC2rtA7MhzvgYMioBEOFNACjUcxtNmzRbvpks1cZhjngCvPIriZgxdtqrOwK31S01QsWkCdhvVMww2wfTvAbJxjFWAt3VakRB7sqJMSx4DQp7r0pUv0aZ/gyRLpIhcrJ28vKuX14rVix3d8+Opz9VbpZXfQJHgrWPo4I9q+DLDdBVjRYtPIdWxaRgMS/ePFjYGg2mFohLJvYxHRskpHbgOIpnC0odD6PfHXRCdLqUyl9NmIzi8iiOdNskwFDold6W92pSIDRUpA+eVsLBDkavRg/nTjygFmvtjabHcfRHsfVUvEY6NV5RUJMyIlXU1Gg5VzOpeCuPxQZ19WlyqzRKVMsz++iJJZnsUflSyxhl0JtBGNkQgjodYuJvsrVQo8wGYXYENXE+k2UgnjdMNOSrcKAtON+NpwpzL5iHIX1nFtkVcZHupQUWiSNAYbTmMMIygHH6iU14shyGmw9CZ/JHoQqVNTYVfqzL20htSVZnpjN1NJdykHD7DeApivByRNLz7b8IYeuJTlBcPMPRAR6Ot1YD8M/ddlXAA35fxiYGVzCbYD/cBX5m5S7jb4HC+jfBBxENVVs1YdNu7JUaeE4CZKVqv99amKZMmzK5lpq6b+DhcgAlmARO4Gy6sHDOmPtxdqfqGfDaYHlrwLYMQPKP4VCMR1lo3WY24k24rECJNQci9JmGzoEvGeYVHpX9kjpGf9+L/UrTKpuzGtxm57wRMby55vYb3fLCp77oU+39CFag4w7PY3fMlsyPI5pDebbQ09WoIJ70tWQwMcl7oTpRd5xvJNhexPSjC8Y/oZcVJ+SUP7lWThZKlgJ5y7yQ5wLtc18DdR3FeynVieqadlFys3phaHTD+G3OAVEbbsCs5UjUppAkqcLJTymC2rSljlvYev83ssbQZgwxbaDguAIPcV2jYZs6YE7q87rr+cSHPpEeNOy0vZeNPb1+6k21nUsfoLKNSkVp+VVMTzAOthS9XYdSeQAbYNiiyjhukIqM5NAZ4ng2E9eEIoFNXsF7FRXBiUgus8EhCrgHatIfzgWkX3GyEQd+neIAHOkvhnCypqFiYRqMtKz9PdsPW+AMMkqqOWOQREhx3/dCzNuilIVUFeE8mKMk2DvwnPtpR1DOP6PyXt6/RzFdqwOSPYlpVmtKuZcMfC6o/eM5Dqhs01xpJSbYfVpXaVRABEn7vnTjzdmFPiJ+ba2jq1aiJNt1SFYXwlgtF03ITSFxzKY1KCS/PwkjaE3FWcaEKKo0B1ThmWWpw10U4KeHwlJvSsBzWzuvM9CYDC19GCJ++5dTWo84/Ar392v4aZAuC587pwIeOOMqEFqbk7syGFMqQT4hrsbYYmPkjcysjiw5xVyHmae5uSSFCI6YjUydQY/AHhs0jC1DYNnBJVRj2XQwPHQxFYeVJ7vQc1FwFlutIBuVMH1fVT3OWuiSTXbWZdw5ZkMAZqcwN4Wn3IjIyaxMQOK6HZXXhuE3NDxyxAzB8F6NO9gvQgJASx6Y6/FIlOm4Y6hxyrmAZ2iWuE/8dLsPmsEm7eeZN6Ij7Ww7rdJk/6tmIBBlhvu5V3Lu72QKP6zPcEGULpUAARzWurgImlGnE2Tbnzp7tJ99QE2qeIv08AR8xSBgAzwpAZGwFgXQGscio7mmVpFuBsMLl3pcW2S4GJbV3k0ZocDs9nh3zb3NlWdTM/91SOebBzaycMcQO9tjOGf1Icn1kYZvMjiuKm+NqSJl3YpvoM04U07SdD/RQyWQgPgM0VM0kA5z8fX4882sSabADGF46Lh5eZtolGrXLOP2EYVQ1kkyGfo9SbI3W+PIHSbaHYw3s5J2W0zdZQgJtWgcB2Zg/GA309nqQhO7bX8cPSIZL1LpknTLsZ3OfwkmCuBb19mtD2arOcAc4mkNERxoJhA3DUwFblTTCzEZ1GLhsH6oxh3M8XDWhznX1qLo/l9xo29rAwokZWoKd73qhGfGy3tQLudccWEjEzjVP9yMLCgx1SZ7/DjHuea63ljCycm8i1QIALgzs+uLiCT4Bx4xmTt9hKVPjSMb6gljEsjM3cFy+dXf4GJEke+yBkAQAIGwLMOijZtrDAr+5OxBk+W+zZaxEW3gjZNUHuBx/bBHcAPyX4foKPovq3WJmY+9im4kSU3bz/J4pysr6rs8PwIQq9P+TbIQ02B1suG2UKz9aAYXvI8t6dsHZFXlQomHPplWhPtQCj0F5rsLkWZHtFKLROZlkCWOWzh1LhAlcFW312yURHskVXSzfbpU/UDSytYm6tiaFdBMaNCnJ3RNA+SBVuD9+OMutLcQIBsK+t6GJSx7PNscmwUBcqdaLNpt7+KfgB91a+z7NKsU17VjHOoa85rc8i44mrVE01CqxQrtS4z5/bwAb6lubn+crWh1iqYHNb5+wHlyKWWGqk45txkY5CGitGUyVLJManx7bo3rTmBc9W4631xWvOzfEeZ+TmRq4lfvTo2vAAB7F059SyAMNSL39Y2ZXSzwOQSwD1lZ/r++JRu45euuSKZJUqJXyQaNIGvLu3k3NwlazijrdpqSurhkF/ODNmjxTRgue5fNTHHUA83e2Y8Eq0l3byE3QwPLiG6rLtJCUzbaXqM0VWiF1l/StT5A5FK8XXLV7v1Z/MjzN75TIN7nenGChF7balymRJbqJu2slId0azssphRQYZ5pJj7CEz9IRVn8YyTYAXIOavCeCRInrkjI5Hkq/a1Kway18Z9fuz0PQzbc8VqxZa6oCq91nDko+SlICVrersck25r5qMDICRK5Jc9WleqCwUjRCDMjBm1MH4TfKTpb1OzUgCEEvwY848Fgx1QN+PUc7pg2y8LTfhdg9eMB26MiUmtNTKlavsLW2uAOZ1o1ysRTLGPllO5VX3nUx9UztCy3UeIMZ32J6jVPFhbWBqflCVAm60hMS4YhlLmzQaiCoLqxGqIdbGeGVPZ/dWbjfKsD/2yT+pEGZnC5eOUAETfbZcELg9nFjF/kBpzPHmHcORnUDZ+8Lp4RdaeusJtabv+PZaqVjTGG5ZFVBD/E5pzJvHsymoAxsVHJrY3FyaS/qJXsmzLr7/aIh/hu6dVZLGNB6X4sSxrh5g85fKef7nR9K0DhbNVWUkDLUlrvj3+CmEoxBn4ozU4fSzPT7HbrD7AvybCKc4n7aCZeBmbzHBOpkbbL8A/7YQp521hr2Q672v9ZJOnxUDfI9f0dM+94Ajwm23B4PUJqTqLbWrmXpJ3+MXTHRMyNx8tdb9K8Q1Y2HRpG8zv/oL8L+COMXaTYkUVh3Tc4A24L/usX29pL8D8R2tjwFYPO7ucSajC3uB9K+X9AcghrwxV5NQifH/nfD/10v6qxgjveBqBtjkmTeLzr9e0t/BGOBYyGN/vaSPhfk9eRRyS+bv8X+aLF8v6X+ez9jbEOt7fArAXy/pfw7w10v6peM/4VmDcwDdJmIAAAAASUVORK5CYII=" width="240" height="53" alt="PES · Programa Educacional Sindusfarma"></header>
 
-      <div id="success" class="state" hidden><div class="stateicon" id="successIcon" aria-hidden="true">✓</div><h2 id="successTitle" tabindex="-1"></h2><p id="successText"></p><button id="change" type="button" class="button secondary">Mudar minha resposta</button></div>
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow"><i></i>Confirmação de presença</p>
+      <h1 id="title">Contamos com <em>você?</em></h1>
+      <p class="lead">Confirme se vai participar. Assim preparamos a recepção, os materiais e o espaço para todos.</p>
     </section>
-  </main>
+
+    <main id="main" tabindex="-1">
+      <div id="previewNotice" class="notice" hidden><strong>Prévia.</strong> Você pode testar a página. Nenhuma resposta será enviada.</div>
+      <div id="testNotice" class="notice" hidden><strong>Convite de teste.</strong> A resposta é registrada, mas não entra nas contagens do painel.</div>
+      <section class="card" aria-live="polite" aria-label="Confirmação de presença">
+        <div id="loading" class="state"><div class="spinner" aria-hidden="true"></div><h2>Abrindo seu convite</h2><p>Estamos conferindo as informações da atividade.</p></div>
+        <div id="unavailable" class="state" hidden><div class="stateicon" aria-hidden="true">!</div><h2 id="unavailableTitle"></h2><p id="unavailableText"></p><button id="retry" type="button" class="button secondary" hidden>Tentar novamente</button></div>
+
+        <form id="form" novalidate hidden>
+          <div class="cardtop">
+            <span class="kicker">Atividade presencial</span>
+            <h2 id="evTitle" class="evtitle"></h2>
+            <div class="context">
+              <div><span class="ctxicon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="txt"><span class="contextlabel">Quando</span><strong id="evDates"></strong></span></div>
+              <div><span class="ctxicon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="txt"><span class="contextlabel">Responda até</span><strong id="evDeadline"></strong></span></div>
+              <div id="evPlaceRow" class="full"><span class="ctxicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="txt"><span class="contextlabel">Onde</span><strong id="evPlace"></strong></span></div>
+            </div>
+          </div>
+          <div class="formbody">
+            <p id="current" class="status" hidden><i aria-hidden="true"></i><span id="currentText"></span></p>
+            <fieldset>
+              <legend id="question">Você vai participar?</legend>
+              <p class="qhint" id="qhint">Escolha uma opção e confirme.</p>
+              <div class="choices" id="choices">
+                <label class="choice sim"><input type="radio" name="r" value="sim"><span class="opt"><span class="optico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></svg></span><span><strong id="optYes">Vou participar</strong><small>Conte comigo nesta data.</small></span></span></label>
+                <label class="choice nao"><input type="radio" name="r" value="nao"><span class="opt"><span class="optico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></span><span><strong id="optNo">Não poderei ir</strong><small>Libero meu lugar e aviso a equipe.</small></span></span></label>
+              </div>
+            </fieldset>
+            <label class="field" id="reasonField" hidden><span class="fieldlabel">Quer contar o motivo? <span class="optional">(opcional)</span></span><textarea id="reason" maxlength="300" placeholder="Ex.: conflito de agenda, viagem…"></textarea></label>
+          </div>
+          <div id="formError" class="errorbox" role="alert" tabindex="-1" hidden></div>
+          <div class="actions"><p class="actionhint">Você pode mudar sua resposta por este mesmo link até o prazo.</p><button id="submit" type="submit" class="button primary">Confirmar resposta</button></div>
+        </form>
+
+        <div id="success" class="state" hidden><div class="confete" id="confete" aria-hidden="true"></div><div class="stateicon" aria-hidden="true"><svg class="check" viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></svg></div><h2 id="successTitle" tabindex="-1"></h2><p id="successText"></p><button id="change" type="button" class="button secondary">Mudar minha resposta</button></div>
+      </section>
+    </main>
+  </div>
   <footer><p><strong>Programa Educacional Sindusfarma</strong></p><p>Sua resposta fica vinculada à sua inscrição nesta atividade e é usada só para a organização do evento.</p></footer>
-  <noscript><p style="max-width:700px;margin:20px auto;padding:16px;background:#fff1f2;border:1px solid #ecc6cd">Ative o JavaScript do navegador para confirmar sua presença.</p></noscript>
+  <noscript><p class="noscript">Ative o JavaScript do navegador para confirmar sua presença.</p></noscript>
 
   <!-- CONFIGURAÇÃO: só o endereço público dos webhooks do n8n. Nunca coloque senhas ou chaves neste arquivo. -->
   <script type="application/json" id="pes-config">{"webhookBase":"https://gibs-sindusfarma.app.n8n.cloud/webhook/pes-presenca","requestTimeoutMs":20000}</script>
@@ -95,6 +219,7 @@
     function show(id) { ['loading', 'unavailable', 'form', 'success'].forEach(k => { $(k).hidden = k !== id; }); }
     function unavailable(title, text, retry) { $('unavailableTitle').textContent = title; $('unavailableText').textContent = text; $('retry').hidden = !retry; show('unavailable'); }
     function setError(msg) { $('formError').textContent = msg; $('formError').hidden = false; $('formError').focus(); }
+    function marcarEscolha() { $('choices').classList.toggle('tem-escolha', !!chosen()); $('reasonField').hidden = chosen() !== 'nao'; }
     async function post(rota, body) {
       const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), timeout);
       try {
@@ -120,7 +245,7 @@
       $('evTitle').textContent = convite.titulo;
       $('evDates').textContent = convite.datas || br(convite.inicio);
       $('evPlace').textContent = convite.local || ''; $('evPlaceRow').hidden = !convite.local;
-      $('evDeadline').textContent = convite.prazo ? 'responda até ' + br(convite.prazo) : '';
+      $('evDeadline').textContent = convite.prazo ? br(convite.prazo) : '—';
       $('testNotice').hidden = !convite.teste;
       labels(); statusLine();
       if (convite.encerrado) {
@@ -130,7 +255,7 @@
       }
       const pre = preselect || (convite.status === 'confirmado' ? 'sim' : convite.status === 'recusado' ? 'nao' : '');
       document.querySelectorAll('input[name="r"]').forEach(i => { i.checked = i.value === pre; });
-      $('reasonField').hidden = chosen() !== 'nao';
+      marcarEscolha();
       $('submit').textContent = demo ? 'Simular resposta' : 'Confirmar resposta';
       $('formError').hidden = true;
       show('form');
@@ -154,16 +279,30 @@
         unavailable('Não foi possível abrir o convite', e.name === 'AbortError' ? 'A conexão demorou mais que o esperado. Tente novamente em instantes.' : 'Confira sua conexão e tente novamente.', true);
       }
     }
+    function confete() {
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const box = $('confete'); box.replaceChildren();
+      const cores = ['#00F0B4', '#00B9F2', '#002D78', '#FFC56E', '#AD96DC'];
+      for (let i = 0; i < 38; i++) {
+        const c = document.createElement('i');
+        c.style.left = Math.random() * 100 + '%'; c.style.background = cores[i % cores.length];
+        c.style.animationDelay = Math.random() * .5 + 's'; c.style.transform = `rotate(${Math.random() * 180}deg)`;
+        box.append(c);
+      }
+    }
     function success(resp) {
       const sim = resp === 'sim';
-      $('successIcon').textContent = sim ? '✓' : '✓';
+      $('success').classList.toggle('nao', !sim);
       $('successTitle').textContent = sim ? 'Presença confirmada!' : 'Obrigado por avisar';
       $('successText').textContent = sim ? 'Esperamos você em ' + (convite.datas || br(convite.inicio)) + (convite.local ? ', ' + convite.local : '') + '.' : 'Registramos que você não poderá participar. Se mudar de ideia, use o mesmo link até ' + br(convite.prazo) + '.';
       convite.status = sim ? 'confirmado' : 'recusado';
-      show('success'); $('successTitle').focus();
+      $('confete').replaceChildren();
+      show('success');
+      if (sim) confete();
+      $('successTitle').focus();
     }
 
-    document.querySelectorAll('input[name="r"]').forEach(i => i.addEventListener('change', () => { $('reasonField').hidden = chosen() !== 'nao'; $('formError').hidden = true; }));
+    document.querySelectorAll('input[name="r"]').forEach(i => i.addEventListener('change', () => { marcarEscolha(); $('formError').hidden = true; }));
     $('retry').addEventListener('click', open);
     $('change').addEventListener('click', () => { render(); });
     $('form').addEventListener('submit', async ev => {
