@@ -4197,7 +4197,8 @@ window.iniciarPainel = function () {
   var INT = window.PES_INTERNAS && Array.isArray(window.PES_INTERNAS.respostas) ? window.PES_INTERNAS : null;
   /* Fora dos indicadores: campanhas marcadas como teste e respostas da própria equipe do PES,
      que só testa o formulário. O dado continua guardado, apenas não é contado. */
-  var AREAS_FORA = ['pes', 'dipes', 'programa educacional'];
+  /* A pesquisa é sobre o PES: a própria área nunca entra (nem respostas, nem convites). */
+  var eAreaPes = function (v) { var t = String(v == null ? '' : v).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); return /^(di)?pes$|programa educacional/.test(t); };
   (function () {
     if (!INT) return;
     var testes = {};
@@ -4206,13 +4207,20 @@ window.iniciarPainel = function () {
       if (!r) return true;
       if (r.teste === true || r.teste === 'true' || r.teste === 1) return true;
       if (r.campanha_id && testes[r.campanha_id]) return true;
-      var a = String(r.area_id || r.area || '').trim().toLowerCase();
-      return AREAS_FORA.indexOf(a) >= 0;
+      return eAreaPes(r.area) || eAreaPes(r.area_informada) || eAreaPes(r.area_id);
     };
     var antes = INT.respostas.length;
     INT = Object.assign({}, INT, {
       respostas: INT.respostas.filter(function (r) { return !eTeste(r); }),
-      campanhas: (INT.campanhas || []).filter(function (c) { return !(c && testes[c.id]); })
+      campanhas: (INT.campanhas || []).filter(function (c) {
+        if (!c || testes[c.id]) return false;
+        var ar = Array.isArray(c.areas) ? c.areas : null;
+        return !(ar && ar.length && ar.every(eAreaPes));          // enviada só para o PES: fica fora
+      }).map(function (c) {
+        var ar = Array.isArray(c.areas) ? c.areas : null, nPes = ar ? ar.filter(eAreaPes).length : 0;
+        if (!nPes) return c;                                        // convite do PES não entra na taxa de resposta
+        return Object.assign({}, c, { areas: ar.filter(function (a) { return !eAreaPes(a); }), convites: c.convites == null ? null : Math.max(0, c.convites - nPes) });
+      })
     });
     INT.ignoradas = antes - INT.respostas.length;
     if (!INT.respostas.length) INT = null;
@@ -5454,7 +5462,12 @@ $$('#chips-grupo .chip-filtro').forEach(function (b) { b.onclick = function () {
   function httpsOk(s) { try { var u = new URL(s); return u.protocol === 'https:' && !u.username && !u.password && !u.hash; } catch (e) { return false; } }
   function corDe(a) { var h = 0; String(a || '').split('').forEach(function (ch) { h = (h * 31 + ch.charCodeAt(0)) >>> 0; }); return CORES[h % CORES.length]; }
   function iniciais(n) { return String(n || '').split(/\s+/).filter(Boolean).map(function (w) { return w[0]; }).slice(0, 2).join('').toUpperCase(); }
-  function selecionadas() { return state.areas.filter(function (a) { return state.selectedIds.indexOf(a.id) >= 0; }); }
+  var eAreaPes = function (v) { var t = String(v == null ? '' : v).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); return /^(di)?pes$|programa educacional/.test(t); };
+  function semPes() {   // a pesquisa avalia o PES: a própria área fica fora do cadastro e da seleção
+    state.areas = state.areas.filter(function (a) { return !eAreaPes(a.name) && !eAreaPes(a.id); });
+    state.selectedIds = state.selectedIds.filter(function (id) { return state.areas.some(function (a) { return a.id === id; }); });
+  }
+  function selecionadas() { return state.areas.filter(function (a) { return state.selectedIds.indexOf(a.id) >= 0 && !eAreaPes(a.name); }); }
   function tituloPeriodo() {
     var c = state.campaign;
     if (['1', '2', '3', '4'].indexOf(String(c.quarter)) >= 0) return c.quarter + 'º trimestre de ' + c.year;
@@ -5492,7 +5505,7 @@ $$('#chips-grupo .chip-filtro').forEach(function (b) { b.onclick = function () {
       // o endereço salvo pelo organizacao.html apontava para a página dele; aqui a pesquisa fica ao lado do painel
       r.settings.surveyBaseUrl = urlPesquisa();
       r.settings.mode = httpsOk(r.settings.dispatchWebhook) ? 'production' : 'demo';
-      state = r;
+      state = r; semPes();
     } catch (e) { $('ev-salvo').textContent = 'Rascunho local indisponível · exporte um backup'; }
   }
   function salva() { try { localStorage.setItem(STORAGE, JSON.stringify(state)); $('ev-salvo').textContent = 'Rascunho salvo neste navegador'; } catch (e) { $('ev-salvo').textContent = 'Rascunho local indisponível · exporte um backup'; } }
@@ -5680,6 +5693,7 @@ $$('#chips-grupo .chip-filtro').forEach(function (b) { b.onclick = function () {
     if (areas.some(function (a) { return !a.name || (a.email && !emailOk(a.email)); })) return falha('Informe o nome de cada área e corrija os e-mails preenchidos. O e-mail pode ficar vazio durante a preparação.');
     var nomes = areas.map(function (a) { return a.name.toLocaleLowerCase('pt-BR'); });
     if (nomes.some(function (n, i) { return nomes.indexOf(n) !== i; })) return falha('Há nomes de áreas repetidos.');
+    if (areas.some(function (a) { return eAreaPes(a.name); })) return falha('O PES não entra no cadastro: a pesquisa é a avaliação que as outras áreas fazem do PES.');
     state.areas = areas; if (padraoCarregado) state.catalogRevision = 1;
     state.selectedIds = state.selectedIds.filter(function (id) { return areas.some(function (a) { return a.id === id; }); });
     state.catalogEdited = true; mudou(); renderAreas();
@@ -5765,7 +5779,7 @@ $$('#chips-grupo .chip-filtro').forEach(function (b) { b.onclick = function () {
       var f = $('ev-arquivo').files && $('ev-arquivo').files[0]; if (!f) return;
       if (f.size > 1000000) { $('ev-erro-areas').textContent = 'O arquivo passa de 1 MB.'; $('ev-erro-areas').hidden = false; return; }
       f.text().then(function (t) {
-        var r = normaliza(JSON.parse(t)); state = r;
+        var r = normaliza(JSON.parse(t)); state = r; semPes();
         mudou(); sincroniza(); $('ev-dlg-areas').close(); $('ev-enviar').disabled = false; ir(1); toast('Backup importado. Revise antes de ativar a produção.');
       }).catch(function (e) { $('ev-erro-areas').textContent = 'Não foi possível importar: ' + e.message; $('ev-erro-areas').hidden = false; })
         .then(function () { $('ev-arquivo').value = ''; });
@@ -6079,4 +6093,3 @@ $$('#chips-grupo .chip-filtro').forEach(function (b) { b.onclick = function () {
 </script>
 </body>
 </html>
-
