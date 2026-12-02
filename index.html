@@ -1539,6 +1539,7 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
 .cur-barras .vl small { color: var(--muted); margin-left: 6px; }
 .cur-barras .br { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .cur-barras .br i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--data-2, #0072BC), var(--data)); }
+#t-cur-emp td.cur-vazio, .cur-vazio { white-space: normal; }
 .cur-vazio { padding: 18px 4px; color: var(--muted); font-size: 13px; line-height: 1.5; white-space: normal; }
 #t-cur-emp .pct { color: var(--muted); font-size: 12px; }
 #t-cur-emp .mini-b { display: inline-block; width: 60px; height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; vertical-align: middle; margin-right: 8px; }
@@ -1580,25 +1581,26 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
 #pg-comparacao .area-comp { grid-template-columns: minmax(0, 1.55fr) minmax(400px, 1fr); align-items: stretch; }
 #pg-comparacao .coluna { grid-template-rows: minmax(0, 1fr); }
 #pg-comparacao .coluna > .painel { height: 100%; }
-#pg-comparacao .painel.grande > header { flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 6px; }
-#pg-comparacao .painel.grande > header .dir { margin-left: 0; }
+#pg-comparacao .painel.grande > header { flex-direction: row; flex-wrap: nowrap; flex-shrink: 0; align-items: baseline; gap: 10px; min-height: 0; margin-bottom: 8px; }
+#pg-comparacao #tit-anual { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 #pg-comparacao #tit-anual .nota { font: 400 12px var(--f-text); color: var(--muted); margin-left: 8px; }
-#pg-comparacao #leg-anual:empty { display: none; }
-#nota-anual { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; font-size: 12.5px; color: var(--fg-2); }
-#nota-anual .ra-item { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-#nota-anual .ra-item b { font: 600 16px var(--f-display); color: var(--fg); }
-#nota-anual .ra-fim { margin-left: auto; color: var(--muted); }
-#nota-anual .ra-fim b { color: var(--fg-2); font-size: 14px; }
+#pg-comparacao .resumo-anual { flex-shrink: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin: 0 0 6px; font-size: 12.5px; color: var(--fg-2); min-width: 0; }
+#pg-comparacao .resumo-anual .ra-item { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+#pg-comparacao .resumo-anual .ra-item b { font: 600 15px var(--f-display); color: var(--fg); }
+#pg-comparacao .resumo-anual .ra-fim { color: var(--muted); }
+#pg-comparacao .resumo-anual .ra-fim b { color: var(--fg-2); font-size: 13.5px; }
+#pg-comparacao .resumo-anual .delta { font-size: 11.5px; }
 .ra-cheia, .ra-trac, .hb-ant { display: inline-block; width: 18px; height: 0; border-top: 2.5px solid var(--data); }
 .ra-trac { border-top: 2px dashed var(--muted); }
 .hb-ant { border-top: 4px solid var(--organico); border-radius: 2px; }
-#pg-comparacao .painel.grande .corpo { min-height: 260px; }
+#pg-comparacao .painel.grande > .corpo { flex: 1 1 0; min-height: 110px; }
 #pg-comparacao .eixo text { font-size: 11.5px; }
-#pg-comparacao .meses { margin-top: 6px; padding-top: 12px; }
-#pg-comparacao .mes { gap: 1px; padding: 2px 0; }
+#pg-comparacao .meses { flex-shrink: 0; margin-top: 4px; padding-top: 8px; }
+#pg-comparacao .mes { gap: 0; padding: 1px 0; white-space: nowrap; overflow: hidden; }
 #pg-comparacao .mes + .mes { border-left: 0; }
-#pg-comparacao .mes .q { font-size: 14.5px; }
-#pg-comparacao .mes .d { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+#pg-comparacao .mes .q { font-size: clamp(12px, 1vw, 14.5px); line-height: 1.25; }
+#pg-comparacao .mes .m { font-size: 11px; line-height: 1.3; }
+#pg-comparacao .mes .d { font-size: 11px; line-height: 1.3; font-weight: 600; color: var(--muted); }
 #pg-comparacao .mes .d.up { color: var(--up); }
 #pg-comparacao .mes .d.down { color: var(--down); }
 #pg-comparacao .mes.parcial { background: transparent; }
@@ -2129,9 +2131,9 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
         <div class="painel grande">
           <header>
             <h2 id="tit-anual">Inscrições acumuladas no ano</h2>
-            <div class="legenda" id="leg-anual"></div>
-            <div class="dir"><span class="nota" id="nota-anual"></span></div>
+            <div class="legenda" id="leg-anual" hidden></div>
           </header>
+          <div class="resumo-anual" id="nota-anual" aria-live="polite"></div>
           <div class="corpo"><div class="grafico" id="g-anual"></div></div>
           <div class="meses" id="meses"></div>
         </div>
@@ -3131,7 +3133,7 @@ window.iniciarPainel = function () {
     if (t[t.length - 1] < max) t.push(t[t.length - 1] + step);
     return t;
   }
-  function tamanho(el, minH) { var r = el.getBoundingClientRect(); return { w: Math.max(260, Math.floor(r.width)), h: Math.max(minH || 180, Math.floor(r.height)) }; }
+  function tamanho(el, minH) { var r = el.getBoundingClientRect(), cw = el.clientWidth || Math.floor(r.width), ch = el.clientHeight || Math.floor(r.height); return { w: Math.max(260, cw), h: Math.max(minH || 180, ch) }; }
   var REDUZ = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function guarda(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* armazenamento indisponível */ } }
   function le(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -3866,7 +3868,22 @@ window.iniciarPainel = function () {
       (ateQuando ? '<span class="ra-item"><i class="ra-trac"></i>' + Yb + ' na mesma data<b>' + C.fmtInt(vbHoje) + '</b>' + (vbHoje ? chip((ultimoA - vbHoje) / vbHoje, 'pct', 1) : '') + '</span>' : '') +
       '<span class="ra-item ra-fim">' + Yb + ' fechado<b>' + C.fmtInt(totalB) + '</b></span>';
 
-    var T = tamanho(el, 240), w = T.w, h = T.h, m = { l: 50, r: 18, t: 12, b: 28 };
+    var T = tamanho(el, 100), w = T.w, h = T.h, m = { l: 50, r: 18, t: 12, b: 28 };
+    el._desenho = { P: P, w: w, h: h };
+    // redesenha quando o espaço muda depois do desenho (fontes carregando, menu recolhido, leitura aberta):
+    // sem isso o SVG encolhe proporcionalmente e fica pequeno, com o texto miúdo
+    if (!el._obs && window.ResizeObserver) {
+      var tmR;
+      el._obs = new ResizeObserver(function () {
+        clearTimeout(tmR);
+        tmR = setTimeout(function () {
+          var d = el._desenho, cw = el.clientWidth, ch = el.clientHeight;
+          if (!d || estado.pg !== 'comparacao' || !cw || !ch) return;
+          if (Math.abs(cw - d.w) > 2 || Math.abs(ch - d.h) > 2) graficoAnual(d.P);
+        }, 80);
+      });
+      el._obs.observe(el);
+    }
     var iw = w - m.l - m.r, ih = h - m.t - m.b;
     var tk = ticks(Math.max(ultimoA, totalB, 1), 4), top = tk[tk.length - 1];
     var x = function (i) { return m.l + i / (nDias - 1) * iw; }, y = function (v) { return m.t + ih - v / top * ih; };
@@ -3927,9 +3944,9 @@ window.iniciarPainel = function () {
       var fimB = parcial ? C.iso(new Date(Y - 1, mm, C.parse(ONTEM).getDate())) : fimBm;
       if (fimB > fimBm) fimB = fimBm;
       var va = somaPeriodo(ini, fimA), vb = somaPeriodo(iniB, fimB), d = vb ? (va - vb) / vb : null;
-      var dica = C.MESES[mm] + '/' + Y + ': ' + C.fmtInt(va) + ' · ' + C.MESES[mm] + '/' + (Y - 1) + ': ' + C.fmtInt(vb) + (parcial ? ' (dias 1 a ' + C.parse(ONTEM).getDate() + ')' : '');
+      var dica = C.MESES[mm] + '/' + Y + ': ' + C.fmtInt(va) + ' · ' + C.MESES[mm] + '/' + (Y - 1) + ': ' + C.fmtInt(vb) + (parcial ? ' (dias 1 a ' + C.parse(ONTEM).getDate() + ')' : '') + (vb ? '' : ' · sem base de comparação');
       h += '<div class="mes' + (parcial ? ' parcial' : '') + '" title="' + dica + '"><span class="m">' + C.MESES[mm] + (parcial ? '*' : '') + '</span><span class="q">' + C.fmtInt(va) + '</span>' +
-        '<span class="d ' + (d == null ? '' : d >= 0.005 ? 'up' : d <= -0.005 ? 'down' : '') + '">' + (d == null ? 'sem base' : (d >= 0 ? '+' : '−') + C.fmtDec(Math.abs(d) * 100, 0) + '%') + '</span></div>';
+        '<span class="d ' + (d == null ? '' : d >= 0.005 ? 'up' : d <= -0.005 ? 'down' : '') + '">' + (d == null ? '—' : (d >= 0 ? '+' : '−') + C.fmtDec(Math.abs(d) * 100, 0) + '%') + '</span></div>';
     }
     $('#meses').innerHTML = h;
   }
