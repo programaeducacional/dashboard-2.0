@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel PES · HUB Educacional</title>
+<!--
+  Moldura do painel para o HUB Educacional.
+  O painel (colaboradores.html) foi desenhado para telas a partir de 1.280 px. Dentro do HUB o espaço é
+  menor, e o painel trocaria para o layout de tela pequena (blocos empilhados). Esta moldura abre o painel
+  como se a tela tivesse 1.280 px e reduz o conjunto até caber no espaço disponível, mantendo o layout
+  de computador. Em celular (menos de 720 px) não reduz: o painel usa o próprio layout de celular.
+-->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #081936; }
+  #painel { position: absolute; top: 0; left: 0; border: 0; display: block; transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<iframe id="painel" title="Painel do Programa Educacional" allowfullscreen></iframe>
+<script>
+(function () {
+  var LARGURA_BASE = 1280, MIN_CELULAR = 720;
+  var f = document.getElementById('painel');
+  f.src = 'colaboradores.html' + (location.hash || '');
+  function ajusta() {
+    var w = document.documentElement.clientWidth, h = document.documentElement.clientHeight;
+    var s = (w >= LARGURA_BASE || w < MIN_CELULAR) ? 1 : w / LARGURA_BASE;
+    f.style.width = Math.ceil(w / s) + 'px';
+    f.style.height = Math.ceil(h / s) + 'px';
+    f.style.transform = s === 1 ? 'none' : 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', ajusta);
+  ajusta();
+})();
+</script>
+</body>
+</html>
