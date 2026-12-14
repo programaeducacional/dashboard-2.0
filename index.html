@@ -617,6 +617,7 @@ body.pes { background: var(--bg-grad); background-attachment: fixed; }
 .tit-com { min-width: 0; display: grid; gap: 3px; }
 .tit-com h2 { font-size: 16px; line-height: 1.3; }
 .q-com .coment { font-size: 14px; padding: 14px 16px; }
+.coment-meta { display: block; margin-top: 6px; font-size: 11.5px; color: var(--muted, #6B7FA3); }
 
 /* =====================================================================
    Paletas de cor (gradientes do manual: azul, verde e roxo)
@@ -2912,7 +2913,9 @@ window.iniciarPainel = function () {
   var DATA = window.PES_DATA || gerarDadosDemo();
   var DEMO = !window.PES_DATA || !!(DATA.meta && DATA.meta.demo);
   var META = DATA.meta || {};
-  var QDATA = window.__DASH__ && Array.isArray(window.__DASH__.eventos) && window.__DASH__.eventos.length ? window.__DASH__ : (DEMO ? gerarQualidadeDemo(DATA) : null);
+  /* qualidade.js (workflow "PES · Pesquisas de qualidade (API)") tem preferência; o acervo antigo (__DASH__) fica só como reserva */
+  var QAPI = window.PES_QUALIDADE && Array.isArray(window.PES_QUALIDADE.eventos) && window.PES_QUALIDADE.eventos.length ? window.PES_QUALIDADE : null;
+  var QDATA = QAPI || (window.__DASH__ && Array.isArray(window.__DASH__.eventos) && window.__DASH__.eventos.length ? window.__DASH__ : (DEMO ? gerarQualidadeDemo(DATA) : null));
   var QJ = juntarQualidade(DATA, QDATA);
   if (META.fontes) META.fontes.pesquisas = QDATA ? (DEMO ? 'demo' : 'ok') : 'erro';
   var IDX = C.indexar(DATA);
@@ -3969,7 +3972,9 @@ window.iniciarPainel = function () {
   }
 
   function comentariosDe(id) {
-    return (COMENTARIOS[String(id)] || []).filter(function (c) { return c && String(c).trim().length > 2 && !/^sem coment/i.test(String(c).trim()); });
+    // aceita texto simples (acervo antigo) ou { t: texto, n: nota, d: data } (qualidade.js)
+    return (COMENTARIOS[String(id)] || []).map(function (c) { return c && typeof c === 'object' ? c : { t: c }; })
+      .filter(function (c) { var t = String(c.t == null ? '' : c.t).trim(); return t.length > 2 && !/^sem coment/i.test(t); });
   }
   function comentariosView(evs) {
     var lista = evs.map(function (e) { return { e: e, cs: comentariosDe(e.id) }; }).filter(function (x) { return x.cs.length; })
@@ -3988,7 +3993,10 @@ window.iniciarPainel = function () {
     var e = sel.e;
     $('#tit-coment').textContent = e.curso;
     $('#sub-coment').innerHTML = esc(dataCurtaAno(e._dia)) + (e.nps != null ? ', NPS <b class="z-txt-' + C.zonaNps(e.nps) + '">' + e.nps + '</b>' : '') + ', ' + C.fmtInt(e.aval) + ' avaliações, ' + sel.cs.length + (sel.cs.length > 1 ? ' comentários' : ' comentário');
-    $('#lista-coment').innerHTML = sel.cs.map(function (c) { return '<blockquote class="coment">' + esc(c) + '</blockquote>'; }).join('');
+    $('#lista-coment').innerHTML = sel.cs.map(function (c) {
+      var meta = (c.n != null ? 'Nota <b class="z-txt-' + (c.n >= 9 ? 'excelencia' : c.n >= 7 ? 'aperfeicoamento' : 'critica') + '">' + c.n + '</b>' : '') + (c.d ? (c.n != null ? ' · ' : '') + esc(dataCurtaAno(c.d)) : '');
+      return '<blockquote class="coment">' + esc(c.t) + (meta ? '<span class="coment-meta">' + meta + '</span>' : '') + '</blockquote>';
+    }).join('');
     $('#lista-coment').closest('.rolagem').scrollTop = 0;
   }
   function abrirComentarios(id) { estado.q.vista = 'comentarios'; estado.q.sel = id; renderQualidade(); }
@@ -5210,7 +5218,7 @@ $$('#chips-grupo .chip-filtro').forEach(function (b) { b.onclick = function () {
    qualidade (acervo_pesquisas_qualidade). Sem os dados do painel, abre em demonstração. */
 (function () {
   var QUALIDADE = 'https://programaeducacional.github.io/acervo_pesquisas_qualidade/data_dash.js';
-  var faltam = 9, feito = false;   // atividades, divulgacoes, publico, comparacao, data_dash, receita, indicadores, qualidade, pesquisas internas
+  var faltam = 10, feito = false;   // atividades, divulgacoes, publico, comparacao, data_dash, receita, indicadores, qualidade (acervo), qualidade.js, pesquisas internas
   function seguir() {
     if (feito) return; feito = true;
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', window.iniciarPainel);
@@ -5228,13 +5236,14 @@ $$('#chips-grupo .chip-filtro').forEach(function (b) { b.onclick = function () {
   carregar('receita.js');
   carregar('indicadores.js');   // metas e valores informados dos indicadores GIBS
   carregar(QUALIDADE);
+  carregar('qualidade.js');   // pesquisas de qualidade dos eventos e palestrantes, 100% pela API (inclui os comentários)
   carregar('pesquisas_internas.js');   // pesquisas internas: as áreas do Sindusfarma avaliam o PES
   setTimeout(seguir, 6000);
 
   /* ---- atualização automática: procura dados novos sem precisar de F5 ----
      Lê só o cabeçalho de cada arquivo (onde está o carimbo do n8n). Se algum mudou,
      avisa e recarrega, mantendo a página aberta. Pausa quando a aba está em segundo plano. */
-  var ARQ = ['atividades.js', 'divulgacoes.js', 'publico.js', 'comparacao.js', 'receita.js', 'pesquisas_internas.js'], carimbos = {}, primeira = true;
+  var ARQ = ['atividades.js', 'divulgacoes.js', 'publico.js', 'comparacao.js', 'receita.js', 'pesquisas_internas.js', 'qualidade.js'], carimbos = {}, primeira = true;
   function carimbo(url) {
     return fetch(url + '?v=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.text() : ''; })
