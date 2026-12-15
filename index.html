@@ -114,6 +114,62 @@ main.palco { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 12px; 
 .topo h1 { margin: 0; font: 600 22px/1.15 var(--f-display); letter-spacing: -.01em; }
 .topo .sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
 .status-dados { display: flex; align-items: center; gap: 10px; justify-content: flex-end; }
+/* Perguntar ao NATA + sino de pendências */
+.btn-perg { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px 0 4px; border-radius: 999px; cursor: pointer; font: 600 12.5px var(--f-display); color: var(--fg);
+  border: 1px solid rgba(0, 240, 180, .45); background: linear-gradient(140deg, rgba(0, 240, 180, .14), rgba(0, 185, 242, .08)); transition: background .2s, transform .2s; }
+.btn-perg .nata-av { width: 26px; height: 26px; }
+.btn-perg:hover { background: linear-gradient(140deg, rgba(0, 240, 180, .26), rgba(0, 185, 242, .14)); transform: translateY(-1px); }
+.btn-perg:focus-visible, .sino:focus-visible { outline: 2px solid #00F0B4; outline-offset: 2px; }
+.sino { position: relative; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--fg);
+  border: 1px solid var(--line); background: var(--panel); transition: background .2s; }
+.sino:hover { background: var(--accent-soft); }
+.sino svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.sino-cont { position: absolute; top: -5px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; display: grid; place-items: center;
+  font: 700 10.5px/1 var(--f-display); color: #04203F; background: #FFC85A; box-shadow: 0 0 0 2px var(--bg, #00215C); }
+.sino.tem .sino-cont { background: #FF8F1C; color: #fff; }
+.sino.tem svg { animation: sino-balanca 2.4s ease-in-out 1s 2; transform-origin: 50% 15%; }
+@keyframes sino-balanca { 0%, 60%, 100% { rotate: 0deg; } 10% { rotate: 14deg; } 20% { rotate: -12deg; } 30% { rotate: 8deg; } 40% { rotate: -5deg; } }
+.pop-perg, .pop-sino { position: fixed; top: 64px; right: 24px; z-index: 60; width: min(440px, calc(100vw - 32px)); border-radius: 18px; padding: 14px 16px;
+  background: var(--panel-solid); color: var(--fg); border: 1px solid rgba(0, 240, 180, .35); box-shadow: var(--menu-shadow), 0 0 36px rgba(0, 240, 180, .12); animation: dlg-app-abre .22s ease; }
+.pop-sino { width: min(480px, calc(100vw - 32px)); max-height: calc(100vh - 90px); display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.pop-perg header, .pop-sino header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.pop-perg header .nata-av, .pop-sino header .nata-av { width: 38px; height: 38px; }
+.pop-perg h2, .pop-sino h2 { margin: 0; font: 600 15.5px/1.25 var(--f-display); }
+.pop-perg header p, .pop-sino header p { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); }
+.pop-perg .fechar, .pop-sino .fechar { margin-left: auto; align-self: flex-start; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: transparent; cursor: pointer; display: grid; place-items: center; flex: none; }
+.pop-perg .fechar svg, .pop-sino .fechar svg { width: 10px; height: 10px; stroke: var(--fg-2); stroke-width: 1.8; }
+#pop-perg-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+#pop-perg-txt { resize: none; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-sub); color: var(--fg); padding: 9px 11px; font: inherit; font-size: 13px; }
+#pop-perg-txt:focus { outline: none; border-color: #00F0B4; }
+.pop-perg .enviar { height: 38px; padding: 0 14px; border-radius: 999px; border: 0; cursor: pointer; font: 600 13px var(--f-display); color: #04203F; background: #00F0B4; }
+.pop-perg .sugs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.pop-perg .sugs button { all: unset; cursor: pointer; font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--fg-2); }
+.pop-perg .sugs button:hover { border-color: #00F0B4; color: var(--fg); }
+.pend-grupo { margin: 6px 0 4px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.pend-grupo b { font-size: 10.5px; padding: 1px 7px; border-radius: 999px; background: var(--panel-sub); color: var(--fg-2); letter-spacing: 0; }
+.pend { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 6px; display: grid; gap: 3px; }
+.pend[data-prio="alta"] { border-color: rgba(255, 143, 28, .55); }
+.pend .t { font-size: 13px; font-weight: 600; }
+.pend .d { font-size: 12px; color: var(--fg-2); line-height: 1.4; }
+.pend .acoes { display: flex; gap: 10px; align-items: center; margin-top: 4px; padding: 0; }
+.pend .resolver { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font: 600 12px var(--f-display); color: #04203F; background: #00F0B4; padding: 5px 11px; border-radius: 999px; }
+.pend .resolver:focus-visible { outline: 2px solid #fff; }
+.pend .resolver .nata-av { width: 18px; height: 18px; }
+.pend a { font-size: 12px; color: var(--fg-2); }
+.pend-vazio { font-size: 12.5px; color: var(--muted); padding: 6px 2px 10px; }
+.pend-cod { display: flex; gap: 6px; margin: 4px 0 10px; }
+.pend-cod input { flex: 1; min-width: 0; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-sub); color: var(--fg); padding: 7px 10px; font: inherit; font-size: 12.5px; }
+.pend-cod button { border: 0; border-radius: 10px; padding: 0 12px; cursor: pointer; font: 600 12px var(--f-display); background: #00F0B4; color: #04203F; }
+/* leitura do NATA nas gavetas */
+.btn-leitura .nata-av { width: 22px; height: 22px; margin-left: -4px; }
+.leit-nata { padding: 4px 2px 12px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.leit-nata .quando { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
+.leit-nata .quando .nata-av { width: 24px; height: 24px; }
+.leit-nata .resumo { margin: 0 0 6px; font-size: 13.5px; line-height: 1.55; }
+.leit-nata .perg { all: unset; cursor: pointer; font-size: 11.5px; color: #00F0B4; margin-top: 4px; display: inline-block; }
+.leit-nata .perg:hover { text-decoration: underline; }
+.sinais-tit { margin: 12px 2px 0; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 760px) { .btn-perg span:last-child { display: none; } .btn-perg { padding: 0 4px; } }
 .atualizado { text-align: right; line-height: 1.25; white-space: nowrap; }
 .atualizado b { display: block; font: 600 13px var(--f-display); }
 .atualizado span { font-size: 11.5px; color: var(--muted); }
@@ -616,6 +672,69 @@ body.pes { background: var(--bg-grad); background-attachment: fixed; }
 .q-graf .g-area { grid-column: 1; grid-row: 2; }
 .q-graf .hbar .nome { overflow: visible; }
 .q-com { display: grid; grid-template-columns: minmax(300px, .85fr) minmax(0, 1.6fr); gap: var(--gap); }
+/* Efeito de cada divulgação */
+.ef-div { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--gap); min-height: 0; }
+.ef-tipos { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+.ef-tipo { padding: 12px 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); }
+.ef-tipo .t { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--muted); }
+.ef-tipo .t i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.ef-tipo b { display: block; margin-top: 4px; font: 600 24px/1.1 var(--f-display); }
+.ef-tipo b small { display: block; font-family: inherit; font-size: 11.5px; font-weight: 500; color: var(--muted); margin: 2px 0 0; }
+.ef-tipo .s { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.ef-grade { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr); gap: var(--gap); min-height: 0; }
+.ef-grade > .painel { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-sub); }
+.seg button { all: unset; cursor: pointer; padding: 5px 11px; border-radius: 999px; font-size: 12px; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--fg); font-weight: 600; }
+.seg button:focus-visible { outline: 2px solid var(--azul2); }
+.t-ef td.n, .t-ef th.n { text-align: center; }
+.t-ef .cel { display: inline-grid; min-width: 54px; padding: 5px 7px; border-radius: 10px; line-height: 1.15; }
+.t-ef td, .t-ef th { padding-left: 6px; padding-right: 6px; }
+.t-ef td:first-child { white-space: normal; min-width: 150px; }
+.t-ef .cel b { font-size: 14px; }
+.t-ef .cel small { font-size: 10.5px; color: var(--muted); }
+.t-ef .cel.pos { background: rgba(0, 240, 180, calc(.08 + var(--i, 0) * .32)); }
+.t-ef .cel.neg { background: rgba(255, 143, 28, .14); }
+.t-ef .cel.pouco { opacity: .55; }
+.t-ef .melhor { box-shadow: inset 0 0 0 1.5px #00F0B4; }
+.ef-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 6px; }
+.ef-item .pos-n { grid-row: 1 / 3; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; background: var(--panel-sub); color: var(--muted); }
+.ef-item .tit { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ef-item .meta { grid-column: 2; font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ef-item .val { grid-row: 1 / 3; grid-column: 3; text-align: right; font: 600 17px/1.1 var(--f-display); color: #00F0B4; }
+.ef-item .val small { display: block; font-family: inherit; font-size: 10.5px; font-weight: 500; color: var(--muted); }
+.ef-nota { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 1080px) { .ef-grade { grid-template-columns: minmax(0, 1fr); } }
+/* Acervo de palestrantes */
+.q-pal { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(290px, 1fr); gap: var(--gap); }
+.q-pal > .painel { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.q-pal .pal-det { grid-template-rows: minmax(0, 1fr); }
+.legenda-pal { font-size: 11.5px; color: var(--muted); }
+.t-pal tbody tr { cursor: pointer; }
+.t-pal tbody tr[aria-selected="true"] > td { background: var(--accent-soft); }
+.t-pal tbody tr[aria-selected="true"] > td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.t-pal .pal-nome { white-space: normal; min-width: 180px; }
+.t-pal .pal-nome b { display: block; }
+.t-pal td, .t-pal th { padding-left: 8px; padding-right: 8px; }
+.t-pal th button { max-width: 92px; }
+.t-pal .pal-areas { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; font-size: 11px; }
+.t-pal .pal-areas .chip-area { font-size: 10.5px; padding: 1px 7px; }
+.t-pal .poucas { margin-left: 4px; font-size: 10px; color: var(--muted); }
+.pal-det .vazio-pal { display: grid; place-items: center; height: 100%; text-align: center; color: var(--muted); font-size: 13px; padding: 24px; }
+.pal-det h3 { margin: 0 0 2px; font: 600 18px/1.25 var(--f-display); }
+.pal-det .sub { margin: 0 0 14px; font-size: 12px; color: var(--muted); }
+.pal-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+.pal-kpis div { padding: 10px 12px; border-radius: 12px; background: var(--panel-sub); border: 1px solid var(--line); }
+.pal-kpis span { display: block; font-size: 11px; color: var(--muted); }
+.pal-kpis b { font: 600 20px/1.2 var(--f-display); }
+.pal-kpis small { display: block; font-size: 10.5px; color: var(--muted); }
+.pal-det h4 { margin: 4px 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pal-curso { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 6px; }
+.pal-curso b { font-size: 13px; font-weight: 600; }
+.pal-curso .meta { grid-column: 1; font-size: 11.5px; color: var(--muted); }
+.pal-curso .nps-dupla { grid-row: 1 / 3; grid-column: 2; align-self: center; text-align: right; font-size: 11px; color: var(--muted); }
+.pal-curso .nps-dupla .nps-cel { font-size: 15px; }
+@media (max-width: 1080px) { .q-pal { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1.4fr) minmax(0, 1fr); } }
 .curso-com { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; width: 100%; text-align: left; padding: 12px 14px; margin-bottom: 6px;
   border-radius: 14px; border: 1px solid transparent; background: transparent; color: var(--fg); cursor: pointer; transition: background .25s var(--ease), border-color .25s var(--ease); font: inherit; }
 .curso-com:hover { background: var(--panel-sub); }
@@ -2089,7 +2208,7 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
 </script>
 <!-- Confirmação de presença: endereço público dos webhooks do n8n (sem senhas ou chaves aqui) -->
 <!-- NATA: endereço público do webhook do n8n e, quando houver, a imagem do mascote (sem senhas ou chaves aqui) -->
-<script type="application/json" id="pes-nata-config">{"webhook":"https://gibs-sindusfarma.app.n8n.cloud/webhook/pes-nata/chat","avatar":""}</script>
+<script type="application/json" id="pes-nata-config">{"webhook":"https://gibs-sindusfarma.app.n8n.cloud/webhook/pes-nata/chat","pendencias":"https://gibs-sindusfarma.app.n8n.cloud/webhook/pes-nata/pendencias","avatar":""}</script>
 <script type="application/json" id="pes-presenca-config">{"webhookBase":"https://gibs-sindusfarma.app.n8n.cloud/webhook/pes-presenca"}</script>
 </head>
 <body class="pes">
@@ -2164,6 +2283,9 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
         <div class="sub" id="sub-pg"></div>
       </div>
       <div class="status-dados">
+        <button type="button" class="btn-perg" id="btn-perg" aria-haspopup="dialog" aria-expanded="false" aria-controls="pop-perg" title="Perguntar ao NATA sobre esta página"><span class="nata-av" aria-hidden="true"></span><span>Perguntar ao NATA</span></button>
+        <button type="button" class="sino" id="sino" aria-haspopup="dialog" aria-expanded="false" aria-controls="pop-sino" aria-label="Pendências do dia">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2H4.5z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="sino-cont" id="sino-cont" hidden>0</span></button>
         <span class="selo-demo" id="selo-demo" hidden>Dados de demonstração</span>
         <span class="selo-reserva" id="aviso-fonte" hidden></span>
         <span class="fontes" id="fontes" tabindex="0"></span>
@@ -2185,7 +2307,7 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
         <button class="limpar" type="button" id="limpar-atv" hidden>Limpar filtros</button>
         <div class="direita">
           <button class="btn-leitura" type="button" aria-expanded="false" aria-controls="gav-atv" data-gaveta="gav-atv">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg>Leitura do período<span class="cont" id="cont-atv">0</span>
+            <span class="nata-av" aria-hidden="true"></span>Leitura do NATA<span class="cont" id="cont-atv">0</span>
           </button>
         </div>
       </div>
@@ -2199,7 +2321,7 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
       </div>
     <aside class="gaveta leitura" id="gav-atv" aria-label="Leitura do período">
           <div class="painel">
-            <header><h2>Leitura do período</h2><span class="nota">muda com os filtros</span>
+            <header><h2>Leitura do NATA</h2><span class="nota">feita toda manhã</span>
               <button class="fechar" type="button" data-fecha="gav-atv" aria-label="Fechar leitura"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1 1 11"/></svg></button></header>
             <div class="corpo rolagem"><div class="insights" id="ins-atv"></div></div>
           </div>
@@ -2249,8 +2371,12 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
         <div class="dd" id="dd-curso"></div>
         <button class="limpar" type="button" id="limpar-div" hidden>Limpar filtros</button>
         <div class="direita">
+          <div class="vistas so-icones" role="group" aria-label="Seção da página">
+            <button type="button" class="vista" data-vista-div="lista" title="Atividades divulgadas" aria-label="Atividades divulgadas" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M4 14.5h16M10 10v9"/></svg><span>Atividades divulgadas</span></button>
+            <button type="button" class="vista" data-vista-div="efeito" title="Efeito de cada divulgação" aria-label="Efeito das divulgações" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16"/><path d="M6 15l4-4 3 3 6-7"/><path d="M15 7h4v4"/></svg><span>Efeito das divulgações</span></button>
+          </div>
           <button class="btn-leitura" type="button" aria-expanded="false" aria-controls="gav-div" data-gaveta="gav-div">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg>Leitura das divulgações<span class="cont" id="cont-div">0</span>
+            <span class="nata-av" aria-hidden="true"></span>Leitura do NATA<span class="cont" id="cont-div">0</span>
           </button>
         </div>
       </div>
@@ -2269,9 +2395,27 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
           <div class="painel"><div class="corpo rolagem" id="det-acao"></div></div>
         </aside>
       </div>
+
+      <div class="ef-div" id="div-efeito" hidden>
+        <div class="ef-tipos" id="ef-tipos"></div>
+        <div class="ef-grade">
+          <div class="painel ef-matriz">
+            <header><h2>O que funciona para cada tipo de curso</h2>
+              <div class="dir"><div class="seg" role="group" aria-label="Agrupar cursos por" id="ef-dim">
+                <button type="button" data-ef-dim="area" aria-pressed="true">Área</button><button type="button" data-ef-dim="formato" aria-pressed="false">Formato</button>
+                <button type="button" data-ef-dim="modelo" aria-pressed="false">Modelo</button><button type="button" data-ef-dim="antecedencia" aria-pressed="false">Antecedência</button></div></div></header>
+            <div class="corpo rolagem"><table class="tabela t-ef" id="t-ef"></table></div>
+          </div>
+          <div class="painel ef-top">
+            <header><h2>Divulgações que mais trouxeram inscrições</h2></header>
+            <div class="corpo rolagem" id="ef-top"></div>
+          </div>
+        </div>
+        <p class="ef-nota" id="ef-nota"></p>
+      </div>
     <aside class="gaveta leitura" id="gav-div" aria-label="Leitura das divulgações">
           <div class="painel">
-            <header><h2>Leitura das divulgações</h2>
+            <header><h2>Leitura do NATA</h2><span class="nota">feita toda manhã</span>
               <button class="fechar" type="button" data-fecha="gav-div" aria-label="Fechar leitura"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1 1 11"/></svg></button></header>
             <div class="corpo rolagem"><div class="insights" id="ins-div"></div></div>
           </div>
@@ -2292,6 +2436,7 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
             <button type="button" class="vista" data-vista="grafico" title="Desempenho e evolução" aria-label="Desempenho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 14 4-4 3 3 5-6"/></svg><span>Desempenho</span></button>
             <button type="button" class="vista" data-vista="tabela" title="Acervo de avaliações" aria-label="Acervo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M4 14.5h16M10 10v9"/></svg><span>Acervo</span></button>
             <button type="button" class="vista" data-vista="comentarios" title="Comentários dos participantes" aria-label="Comentários"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4.5 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg><span>Comentários</span></button>
+            <button type="button" class="vista" data-vista="palestrantes" title="Acervo de palestrantes" aria-label="Palestrantes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="m17.5 6.5.9 1.9 2.1.3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1-1.5-1.4 2.1-.3z"/></svg><span>Palestrantes</span></button>
           </div>
         </div>
       </div>
@@ -2312,8 +2457,19 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
 
       <div class="vista-q" id="q-tabela" hidden>
         <div class="painel tabela-p">
-          <header><h2>Acervo de avaliações</h2><span class="nota" id="n-q"></span><div class="dir"><div class="dd" id="dd-q-ver"></div></div></header>
+          <header><h2>Acervo de avaliações</h2><span class="nota" id="n-q"></span></header>
           <div class="corpo rolagem"><table class="tabela" id="t-q"></table></div>
+        </div>
+      </div>
+
+      <div class="vista-q q-pal" id="q-palest" hidden>
+        <div class="painel tabela-p">
+          <header><h2>Acervo de palestrantes</h2><span class="nota" id="n-pal"></span>
+            <div class="dir legenda-pal"><span>Clique no título da coluna para ordenar</span></div></header>
+          <div class="corpo rolagem"><table class="tabela t-pal" id="t-pal"></table></div>
+        </div>
+        <div class="painel pal-det">
+          <div class="corpo rolagem" id="pal-det"></div>
         </div>
       </div>
 
@@ -2388,7 +2544,7 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
           <button type="button" class="vista" data-pvista="responsaveis" title="Quem faz inscrições por outras pessoas" aria-label="Quem inscreve"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5 1.3 0 2.5.4 3.4 1.1"/><path d="M17.5 13v7M14 16.5h7"/></svg><span>Quem inscreve</span></button>
         </div>
           <button class="btn-leitura" type="button" aria-expanded="false" aria-controls="gav-pub" data-gaveta="gav-pub">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg>Leitura do público<span class="cont" id="cont-pub">0</span>
+            <span class="nata-av" aria-hidden="true"></span>Leitura do NATA<span class="cont" id="cont-pub">0</span>
           </button>
         </div>
 
@@ -2416,7 +2572,7 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
       </div>
     <aside class="gaveta leitura" id="gav-pub" aria-label="Leitura do público">
           <div class="painel">
-            <header><h2>Leitura do público</h2><span class="nota">observador de empresas e usuários</span>
+            <header><h2>Leitura do NATA</h2><span class="nota">feita toda manhã</span>
               <button class="fechar" type="button" data-fecha="gav-pub" aria-label="Fechar leitura"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1 1 11"/></svg></button></header>
             <div class="corpo rolagem"><div class="insights" id="ins-pub"></div></div>
           </div>
@@ -2496,7 +2652,7 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
         </div>
         <div class="direita">
           <button class="btn-leitura" type="button" aria-expanded="false" aria-controls="gav-comp" data-gaveta="gav-comp">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg>Leitura do período<span class="cont" id="cont-comp">0</span>
+            <span class="nata-av" aria-hidden="true"></span>Leitura do NATA<span class="cont" id="cont-comp">0</span>
           </button>
         </div>
       </div>
@@ -2528,7 +2684,7 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
       </div>
     <aside class="gaveta leitura" id="gav-comp" aria-label="Leitura do período">
           <div class="painel">
-            <header><h2>Leitura do período</h2><span class="nota">do maior para o menor impacto</span>
+            <header><h2>Leitura do NATA</h2><span class="nota">feita toda manhã</span>
               <button class="fechar" type="button" data-fecha="gav-comp" aria-label="Fechar leitura"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1 1 11"/></svg></button></header>
             <div class="corpo rolagem"><div class="insights" id="ins-comp"></div></div>
           </div>
@@ -2588,6 +2744,21 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
       </div>
     </section>
   </main>
+  <!-- ===================== Perguntar ao NATA sobre a página ===================== -->
+  <div class="pop-perg" id="pop-perg" role="dialog" aria-labelledby="pop-perg-tit" hidden>
+    <header><span class="nata-av" aria-hidden="true"></span><div><h2 id="pop-perg-tit">Perguntar ao NATA</h2><p id="pop-perg-ctx"></p></div>
+      <button class="fechar" type="button" id="pop-perg-x" aria-label="Fechar"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1 1 11"/></svg></button></header>
+    <form id="pop-perg-form"><textarea id="pop-perg-txt" rows="2" placeholder="Pergunte sobre o que está na tela…" aria-label="Sua pergunta"></textarea><button type="submit" class="enviar">Perguntar</button></form>
+    <div class="sugs" id="pop-perg-sugs"></div>
+  </div>
+
+  <!-- ===================== Central de pendências (sino) ===================== -->
+  <div class="pop-sino" id="pop-sino" role="dialog" aria-labelledby="pop-sino-tit" hidden>
+    <header><span class="nata-av" aria-hidden="true"></span><div><h2 id="pop-sino-tit">Hoje tem isto para olhar</h2><p id="pop-sino-sub"></p></div>
+      <button class="fechar" type="button" id="pop-sino-x" aria-label="Fechar"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1 1 11"/></svg></button></header>
+    <div class="corpo rolagem" id="pop-sino-lista"></div>
+  </div>
+
   <!-- ===================== NATA: funções de cada integração ===================== -->
   <dialog class="dlg-app" id="dlg-app" aria-labelledby="dlg-app-tit">
     <header><span class="logo" id="dlg-app-logo"></span><div><h2 id="dlg-app-tit"></h2><p id="dlg-app-nota"></p></div>
@@ -3608,13 +3779,13 @@ window.iniciarPainel = function () {
     f: { status: 'todos', modelo: 'todos', formato: 'todos', area: 'todos', ano: ANO_ATUAL },
     evo: false, ref: 'ultima',
     sortA: { col: 'agenda', dir: 1 },
-    d: { detalhe: null, per: '30', tipos: new Set(Object.keys(C.TIPOS)), curso: 'todos' },
+    d: { detalhe: null, per: '30', tipos: new Set(Object.keys(C.TIPOS)), curso: 'todos', vista: 'lista', efDim: 'area' },
     sortD: { col: 'proxima', dir: 1 },
     abertos: new Set(),
     c: { preset: 'mes', grupo: 'formato', a: null, b: null },
     g: { ano: ANO_ATUAL },
     p: { vista: 'usuarios', evo: false, ano: ANO_ATUAL, dep: 'todos', car: 'todos', assoc: 'todas', busca: '', sortE: { col: 'i', dir: -1 }, sel: null },
-    q: { area: 'todos', mod: 'todos', ano: ANO_ATUAL, mes: 'todos', busca: '', ver: 'eventos', vista: 'grafico', sel: null, areaGraf: 'todas' }
+    q: { area: 'todos', mod: 'todos', ano: ANO_ATUAL, mes: 'todos', busca: '', ver: 'eventos', vista: 'grafico', sel: null, areaGraf: 'todas', palOrd: 'nps', palDir: -1, palSel: null }
   };
   var primeiraVez = true;
 
@@ -3737,7 +3908,9 @@ window.iniciarPainel = function () {
     if ('inert' in g) g.inert = !aberta;
     if (btn) { btn.setAttribute('aria-expanded', String(aberta)); guarda('pes-' + id, aberta ? '1' : '0'); }
   }
+  var CONT_PG = { 'cont-atv': 'atividades', 'cont-div': 'divulgacoes', 'cont-comp': 'comparacao', 'cont-pub': 'publico' };
   function contador(id, itens) {
+    if (CONT_PG[id] && leituraCont(CONT_PG[id])) itens = new Array(leituraCont(CONT_PG[id]));
     var el = $('#' + id);
     el.textContent = itens.length;
     el.classList.toggle('alerta', itens.some(function (i) { return i.tipo === 'alerta' || i.tipo === 'queda'; }));
@@ -3776,6 +3949,34 @@ window.iniciarPainel = function () {
     return '<div class="kpi"><div class="rot"><span>' + rot + '</span>' + (delta || '') + '</div><div class="valor"' + (dataCount != null ? ' data-count="' + dataCount + '"' : '') + '>' +
       valorHtml + '</div><div class="ctx">' + (ctx || '') + '</div></div>';
   }
+  /* ---- Leitura do NATA: leituras.js, gerado todo dia pelo workflow "NATA · Manhã" (visão padrão de cada página) ---- */
+  var LEIT = null;
+  (function carregaLeituras() {
+    function usa(o) { if (o && o.paginas) { LEIT = o; try { if (renders[estado.pg]) renders[estado.pg](); } catch (e) {} } }
+    var h = location.hostname, m = h.match(/^([^.]+)\.github\.io$/);
+    var raw = m ? 'https://raw.githubusercontent.com/' + m[1] + '/' + (location.pathname.split('/').filter(Boolean)[0] || h) + '/main/leituras.js' : null;
+    function local() { var sc = document.createElement('script'); sc.src = 'leituras.js?v=' + Date.now(); sc.onload = function () { usa(window.PES_LEITURAS); }; document.head.appendChild(sc); }
+    setTimeout(function () {
+      if (!raw || !window.fetch) return local();
+      fetch(raw + '?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.text(); })
+        .then(function (t) { var o = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); window.PES_LEITURAS = o; usa(o); }).catch(local);
+    }, 400);
+  })();
+  function leituraNata(pg) {
+    var L = LEIT && LEIT.paginas && LEIT.paginas[pg];
+    var cab = '<div class="quando"><span class="nata-av" aria-hidden="true"></span>';
+    if (!L) return '<div class="leit-nata">' + cab + 'O NATA ainda não fez a leitura desta página hoje.</div></div><p class="sinais-tit">Sinais do painel · seguem os filtros</p>';
+    var quando = LEIT.carimbo || (LEIT.gerado_em ? C.dataCurta(LEIT.gerado_em.slice(0, 10)) : '');
+    var velho = LEIT.gerado_em && (Date.now() - new Date(LEIT.gerado_em).getTime()) > 30 * 3600 * 1000;
+    return '<div class="leit-nata">' + cab + 'Leitura do NATA · ' + esc(quando) + ' · visão padrão da página' + (velho ? ' · <b style="color:#FFC85A">não é de hoje</b>' : '') + '</div>' +
+      (L.resumo ? '<p class="resumo">' + esc(L.resumo) + '</p>' : '') +
+      (L.itens || []).map(function (i) {
+        return '<article class="insight" data-tipo="' + esc(i.tipo || 'neutro') + '"><h3>' + esc(i.titulo || '') + '<span class="orig ia">NATA</span></h3><p>' + esc(i.texto || '') + '</p>' +
+          (i.pergunta ? '<button type="button" class="perg" data-perg-nata="' + esc(i.pergunta) + '">Perguntar ao NATA: ' + esc(i.pergunta) + '</button>' : '') + '</article>';
+      }).join('') + '</div><p class="sinais-tit">Sinais do painel · seguem os filtros</p>';
+  }
+  function leituraCont(pg) { var L = LEIT && LEIT.paginas && LEIT.paginas[pg]; return L && L.itens ? L.itens.length : 0; }
+
   function insightsHtml(ia, regras, aviso) {
     function item(i, origem) {
       var alvo = i.curso_id != null ? ' data-curso="' + esc(i.curso_id) + '" role="button" tabindex="0"' : '';
@@ -3938,7 +4139,7 @@ window.iniciarPainel = function () {
     if (ia.length && !semFiltro) { aviso = 'Os destaques da IA consideram todas as atividades do ano. Limpe os filtros para vê-los.'; ia = []; }
     else if (!ia.length && DEMO) aviso = 'Na versão conectada, a IA acrescenta aqui a leitura em texto do período.';
     var regras = C.destaquesCursos(IDX, lista, rk, ref.iso).slice(0, 6);
-    $('#ins-atv').innerHTML = insightsHtml(ia, regras, aviso);
+    $('#ins-atv').innerHTML = leituraNata('atividades') + insightsHtml(ia, regras, aviso);
     contador('cont-atv', ia.concat(regras));
     contar(); requestAnimationFrame(marcaRolagem);
   }
@@ -4049,14 +4250,91 @@ window.iniciarPainel = function () {
       if (!prox.has(p.curso_id)) prox.set(p.curso_id, []); prox.get(p.curso_id).push(p);
     });
     tabelaDivulgacoes(efeito, at.porDiv, A.ds.filter(function (d) { return d.sem_atividade; }), prox, cursoSel);
+    $('#pg-divulgacoes .area').hidden = estado.d.vista === 'efeito'; $('#div-efeito').hidden = estado.d.vista !== 'efeito'; $('#kpis-div').hidden = estado.d.vista === 'efeito'; $('#dd-per').hidden = estado.d.vista === 'efeito';
+    $$('#pg-divulgacoes [data-vista-div]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-vista-div') === estado.d.vista)); });
+    if (estado.d.vista === 'efeito') efeitoDivulgacoesView(cursoSel);
 
     var ia = INS.divulgacoes || [], aviso = '';
     if (ia.length && !semFiltro) { aviso = 'A leitura da IA considera os últimos 30 dias, todos os tipos e atividades. Limpe os filtros para vê-la.'; ia = []; }
     else if (!ia.length && DEMO) aviso = 'Na versão conectada, a IA acrescenta aqui a leitura em texto das campanhas.';
     var regras = avisoSerie(J.ini).concat(C.destaquesDivulgacoes(IDX, A.ds, at.porDiv).slice(0, 6));
-    $('#ins-div').innerHTML = insightsHtml(ia, regras, aviso);
+    $('#ins-div').innerHTML = leituraNata('divulgacoes') + insightsHtml(ia, regras, aviso);
     contador('cont-div', ia.concat(regras));
     contar(); requestAnimationFrame(marcaRolagem);
+  }
+
+  // ---- Efeito de cada divulgação ----
+  // Para cada divulgação e cada atividade dela: inscrições nos 3 dias a partir da divulgação, acima da média diária dos 7 dias anteriores.
+  // Divulgações da mesma atividade com até 2 dias de diferença dividem o efeito. Só entram janelas completas e antes do início do curso.
+  var EF_FAIXAS = [{ k: 'mais30', t: 'Mais de 30 dias antes', min: 31 }, { k: '15a30', t: '15 a 30 dias antes', min: 15 }, { k: '7a14', t: '7 a 14 dias antes', min: 7 }, { k: 'ate6', t: 'Até 6 dias antes', min: 0 }];
+  function efeitoCalc(cursoSel) {
+    var ontem = C.addDias(IDX.hoje, -1), desde = (window.PES_DIVULGACOES && window.PES_DIVULGACOES.serie_real_desde) || '2000-01-01';
+    var itens = [];
+    IDX.divs.forEach(function (d) {
+      if (!estado.d.tipos.has(d.tipo)) return;
+      d.curso_ids.forEach(function (id) {
+        if (cursoSel && id !== cursoSel) return;
+        var c = IDX.porId.get(id); if (!c) return;
+        var inicio = c.inicio ? String(c.inicio).slice(0, 10) : null;
+        if (inicio && d.data > inicio) return;                            // divulgação depois do início não conta
+        if (C.addDias(d.data, -7) < desde) return;                         // sem a semana anterior na série
+        var m = IDX.diaria.get(id), antes = 0, depois = 0, dias = 0;
+        for (var k = -7; k < 0; k++) antes += m ? m.get(C.addDias(d.data, k)) || 0 : 0;
+        for (var j = 0; j < 3; j++) { var dia = C.addDias(d.data, j); if (inicio && dia > inicio) break; if (dia > ontem) return; depois += m ? m.get(dia) || 0 : 0; dias++; }
+        var vizinhas = (IDX.divPorCurso.get(id) || []).filter(function (o) { return Math.abs(C.difDias(o.data, d.data)) <= 2; }).length || 1;
+        var extra = (depois - antes / 7 * dias) / vizinhas;
+        var ante = inicio ? C.difDias(d.data, inicio) : null;
+        itens.push({ d: d, c: c, extra: extra, antes: antes / 7, depois: dias ? depois / dias : 0, dividida: vizinhas > 1,
+          area: c.area || 'Sem área', formato: C.FORMATOS[c.formato] || c.formato || '—', modelo: C.MODELOS[c.modelo] || 'Sem preço definido',
+          antecedencia: ante == null ? '—' : (EF_FAIXAS.filter(function (f) { return ante >= f.min; })[0] || EF_FAIXAS[3]).t });
+      });
+    });
+    return itens;
+  }
+  function efeitoDivulgacoesView(cursoSel) {
+    var itens = efeitoCalc(cursoSel), dim = estado.d.efDim;
+    var tipos = Object.keys(C.TIPOS).filter(function (t) { return itens.some(function (i) { return i.d.tipo === t; }); });
+    function media(L) { return L.length ? L.reduce(function (a, i) { return a + i.extra; }, 0) / L.length : null; }
+    function sinal(v, cd) { return v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + C.fmtDec(Math.abs(v), cd == null ? 1 : cd); }
+    // cartões por tipo
+    $('#ef-tipos').innerHTML = tipos.length ? tipos.map(function (t) {
+      var L = itens.filter(function (i) { return i.d.tipo === t; }), mm = media(L), nDiv = new Set(L.map(function (i) { return i.d.id; })).size;
+      var tot = L.reduce(function (a, i) { return a + i.extra; }, 0);
+      return '<div class="ef-tipo" style="--c:' + C.TIPOS[t].cor + '"><div class="t"><i></i>' + C.TIPOS[t].nome + '</div><b>' + sinal(mm) + '<small>inscrições por atividade</small></b>' +
+        '<div class="s">' + nDiv + (nDiv === 1 ? ' divulgação' : ' divulgações') + ' · ' + sinal(tot, 0) + ' no total</div></div>';
+    }).join('') : '<div class="ef-tipo"><div class="t">Sem divulgações com janela completa para medir com esses filtros.</div></div>';
+    // matriz: grupos de curso × tipo
+    var grupos = {};
+    itens.forEach(function (i) { (grupos[i[dim]] = grupos[i[dim]] || []).push(i); });
+    var ordem = dim === 'antecedencia' ? EF_FAIXAS.map(function (f) { return f.t; }).filter(function (g) { return grupos[g]; }) :
+      Object.keys(grupos).sort(function (a, b) { return grupos[b].length - grupos[a].length; });
+    var maxAbs = 0;
+    ordem.forEach(function (g) { tipos.forEach(function (t) { var L = grupos[g].filter(function (i) { return i.d.tipo === t; }); if (L.length >= 3) maxAbs = Math.max(maxAbs, media(L)); }); });
+    $('#t-ef').innerHTML = '<thead><tr><th>' + { area: 'Área', formato: 'Formato', modelo: 'Modelo', antecedencia: 'Quando foi enviada' }[dim] + '</th>' + tipos.map(function (t) { return '<th class="n">' + C.TIPOS[t].curto + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      ordem.map(function (g) {
+        var cels = tipos.map(function (t) { var L = grupos[g].filter(function (i) { return i.d.tipo === t; }); return { L: L, m: media(L) }; });
+        var validas = cels.filter(function (x) { return x.L.length >= 3; }), melhor = validas.length > 1 ? validas.reduce(function (a, b) { return b.m > a.m ? b : a; }) : null;
+        return '<tr><td><b>' + esc(g) + '</b></td>' + cels.map(function (x) {
+          if (!x.L.length) return '<td class="n"><span class="nota">—</span></td>';
+          var pouco = x.L.length < 3, cls = 'cel ' + (x.m >= 0 ? 'pos' : 'neg') + (pouco ? ' pouco' : '') + (x === melhor && x.m > 0 ? ' melhor' : '');
+          var i = maxAbs > 0 && x.m > 0 ? Math.min(1, x.m / maxAbs) : 0;
+          return '<td class="n"><span class="' + cls + '" style="--i:' + i.toFixed(2) + '" title="' + x.L.length + ' medições' + (pouco ? ' (poucas para concluir)' : '') + '"><b>' + sinal(x.m) + '</b><small>' + x.L.length + ' med.</small></span></td>';
+        }).join('') + '</tr>';
+      }).join('') + '</tbody>';
+    // ranking por divulgação
+    var porDiv = new Map();
+    itens.forEach(function (i) { var o = porDiv.get(i.d.id) || { d: i.d, extra: 0, cursos: [], dividida: false }; o.extra += i.extra; o.cursos.push(i.c); o.dividida = o.dividida || i.dividida; porDiv.set(i.d.id, o); });
+    var top = Array.from(porDiv.values()).sort(function (a, b) { return b.extra - a.extra; }).slice(0, 12);
+    $('#ef-top').innerHTML = top.length ? top.map(function (o, n) {
+      var e = o.d.email, ab = e && e.entregues ? ' · ' + C.fmtPct(e.aberturas_unicas / e.entregues, 0) + ' abertura' : '';
+      return '<div class="ef-item"><span class="pos-n">' + (n + 1) + '</span><span class="tit" title="' + esc(o.d.titulo || '') + '">' + esc(o.d.titulo || C.TIPOS[o.d.tipo].nome) + '</span>' +
+        '<span class="val">' + sinal(o.extra, 0) + '<small>inscrições</small></span>' +
+        '<span class="meta">' + C.TIPOS[o.d.tipo].curto + ' · ' + dataCurtaAno(o.d.data) + ' · ' + esc(o.cursos.map(function (c) { return c.titulo; }).join(', ')) + ab + (o.dividida ? ' · efeito dividido' : '') + '</span></div>';
+    }).join('') : '<p class="nota">Nada para mostrar com esses filtros.</p>';
+    var desde = window.PES_DIVULGACOES && window.PES_DIVULGACOES.serie_real_desde;
+    $('#ef-nota').innerHTML = '<b>Como é calculado:</b> para cada divulgação e cada atividade dela, contamos as inscrições nos 3 dias a partir do envio e descontamos o ritmo normal da atividade (a média diária dos 7 dias anteriores). ' +
+      'Divulgações da mesma atividade com até 2 dias de diferença dividem o resultado. Entram só janelas completas, antes do início do curso, desde ' + (desde ? C.dataCurta(desde) + '/' + desde.slice(2, 4) : 'o começo da série') +
+      '. Células com menos de 3 medições ficam apagadas: ainda não dá para concluir. É uma estimativa: outros fatores (preço, data, concorrência) também mexem nas inscrições. Este quadro usa todo o histórico, não o período do filtro.';
   }
 
   var COLS_D = [
@@ -4294,7 +4572,7 @@ window.iniciarPainel = function () {
     var aviso = !ia.length && DEMO ? 'Na versão conectada, a IA escreve aqui a justificativa de cada movimento.' :
       (!ia.length && estado.c.preset === 'custom' && INS.comparacao ? 'Períodos personalizados mostram só a explicação automática.' : '');
     var regrasC = C.explicarComparacao(IDX, A, B);
-    $('#ins-comp').innerHTML = insightsHtml(ia, regrasC, aviso);
+    $('#ins-comp').innerHTML = leituraNata('comparacao') + insightsHtml(ia, regrasC, aviso);
     contador('cont-comp', ia.concat(regrasC));
     contar(); requestAnimationFrame(marcaRolagem);
   }
@@ -4459,8 +4737,8 @@ window.iniciarPainel = function () {
     return r;
   }
 
-  function eventosQ() {
-    var f = estado.q, busca = semAcento(f.busca.trim());
+  function eventosQ(semBusca) {
+    var f = estado.q, busca = semBusca ? '' : semAcento(f.busca.trim());
     return QEV.filter(function (e) {
       return (f.area === 'todos' || e.area === f.area) && (f.mod === 'todos' || e.mod === f.mod) && (f.ano === 'todos' || e._dia.slice(0, 4) === f.ano) &&
         (f.mes === 'todos' || e._dia.slice(0, 7) === f.mes) && (!busca || semAcento(e.curso).indexOf(busca) >= 0);
@@ -4553,12 +4831,77 @@ window.iniciarPainel = function () {
   }
 
 
+  // ---- Acervo de palestrantes: junta as avaliações de cada palestrante nos cursos do período filtrado ----
+  function chavePal(n) { return semAcento(String(n || '').replace(/\s+/g, ' ').trim()); }
+  function palestrantesDados(evs) {
+    var porEv = {}; evs.forEach(function (e) { porEv[+e.id] = e; });
+    var por = {};
+    QPAL.forEach(function (p) {
+      var e = porEv[+p.id_evento]; if (!e || !p.nome || !p.aval) return;
+      var k = chavePal(p.nome);
+      var x = por[k] = por[k] || { k: k, nomes: {}, n: C.npsVazio(), cursos: [], areas: {}, insc: 0, conf: 0 };
+      x.nomes[p.nome.trim()] = (x.nomes[p.nome.trim()] || 0) + 1;
+      C.somaNps(x.n, { valor: p.nps, respostas: p.aval });
+      if (!x.cursos.some(function (c) { return c.e === e; })) { x.cursos.push({ e: e, nps: p.nps, aval: p.aval }); x.insc += e.inscritos || 0; x.conf += e.confirmados || 0; }
+      else { var c0 = x.cursos.filter(function (c) { return c.e === e; })[0]; c0.aval += p.aval; }
+      if (e.area) x.areas[e.area] = (x.areas[e.area] || 0) + 1;
+    });
+    return Object.keys(por).map(function (k) {
+      var x = por[k];
+      x.nome = Object.keys(x.nomes).sort(function (a, b) { return x.nomes[b] - x.nomes[a]; })[0];
+      x.cursos.sort(function (a, b) { return a.e._dia < b.e._dia ? 1 : -1; });
+      x.ultimo = x.cursos[0].e._dia; x.npsV = C.nps(x.n); x.aval = C.respostas(x.n);
+      x.npsCursos = npsPond(x.cursos.map(function (c) { return c.e; }));
+      x.part = x.insc ? x.conf / x.insc : null;
+      x.areasL = Object.keys(x.areas).sort(function (a, b) { return x.areas[b] - x.areas[a]; });
+      return x;
+    });
+  }
+  function palestrantesView(evs) {
+    var f = estado.q, busca = semAcento(f.busca.trim());
+    var todos = palestrantesDados(evs);
+    var ps = busca ? todos.filter(function (p) { return p.k.indexOf(busca) >= 0; }) : todos;
+    var chaves = { nome: function (p) { return p.k; }, cursos: function (p) { return p.cursos.length; }, aval: function (p) { return p.aval; },
+      nps: function (p) { return p.npsV == null ? -999 : p.npsV; }, npsc: function (p) { return p.npsCursos == null ? -999 : p.npsCursos; },
+      part: function (p) { return p.part == null ? -1 : p.part; }, ultimo: function (p) { return p.ultimo; } };
+    var kf = chaves[f.palOrd] || chaves.nps, dir = f.palDir;
+    ps.sort(function (a, b) { var x = kf(a), y = kf(b); return (x < y ? -1 : x > y ? 1 : 0) * dir || b.aval - a.aval; });
+    $('#n-pal').textContent = ps.length + (ps.length === 1 ? ' palestrante' : ' palestrantes') + ' · ' + evs.length + (evs.length === 1 ? ' curso avaliado' : ' cursos avaliados');
+    function th(k, rot, n) { var ativo = f.palOrd === k; return '<th' + (n ? ' class="n"' : '') + (ativo ? ' aria-sort="' + (dir > 0 ? 'ascending' : 'descending') + '"' : '') + '><button type="button" data-pal-ord="' + k + '">' + rot + '</button></th>'; }
+    $('#t-pal').innerHTML = '<thead><tr>' + th('nome', 'Palestrante') + th('cursos', 'Cursos', 1) + th('aval', 'Avaliações', 1) + th('nps', 'NPS', 1) + th('npsc', 'NPS dos cursos', 1) + th('part', 'Participação', 1) + th('ultimo', 'Último curso', 1) + '</tr></thead><tbody>' +
+      (ps.length ? ps.map(function (p) {
+        return '<tr data-pal="' + esc(p.k) + '" aria-selected="' + (f.palSel === p.k) + '"><td class="pal-nome"><b>' + esc(p.nome) + '</b><span class="pal-areas">' + chipArea(p.areasL[0]) + (p.areasL.length > 1 ? '<span class="nota" title="' + esc(p.areasL.slice(1).join(', ')) + '">+' + (p.areasL.length - 1) + (p.areasL.length > 2 ? ' áreas' : ' área') + '</span>' : '') + '</span></td>' +
+          '<td class="n">' + p.cursos.length + '</td><td class="n">' + C.fmtInt(p.aval) + (p.aval < 10 ? '<span class="poucas" title="Menos de 10 avaliações: o NPS ainda oscila muito">poucas</span>' : '') + '</td>' +
+          '<td class="n">' + npsCel(p.n) + '</td><td class="n">' + (p.npsCursos == null ? '<span class="nota">—</span>' : C.fmtDec(p.npsCursos, 0)) + '</td>' +
+          '<td class="n">' + (p.part == null ? '<span class="nota">—</span>' : C.fmtPct(p.part, 0)) + '</td><td class="n">' + dataCurtaAno(p.ultimo) + '</td></tr>';
+      }).join('') : '<tr><td colspan="7" class="nota" style="text-align:center;padding:28px">Nenhum palestrante avaliado com esses filtros.</td></tr>') + '</tbody>';
+    if (f.palSel && !todos.some(function (p) { return p.k === f.palSel; })) f.palSel = null;
+    if (!f.palSel && ps.length) f.palSel = ps[0].k;
+    $$('#t-pal tbody tr[data-pal]').forEach(function (tr) { tr.setAttribute('aria-selected', String(tr.getAttribute('data-pal') === f.palSel)); });
+    palestranteDetalhe(todos.filter(function (p) { return p.k === f.palSel; })[0]);
+  }
+  function palestranteDetalhe(p) {
+    var el = $('#pal-det');
+    if (!p) { el.innerHTML = '<div class="vazio-pal">Escolha um palestrante na lista para ver os cursos e as avaliações dele.</div>'; return; }
+    var z = C.zonaNps(p.npsV);
+    el.innerHTML = '<h3>' + esc(p.nome) + '</h3><p class="sub">' + p.areasL.map(esc).join(' · ') + '</p>' +
+      '<div class="pal-kpis"><div><span>NPS</span><b class="z-txt-' + (z || '') + '">' + (p.npsV == null ? '—' : C.fmtDec(p.npsV, 0)) + '</b><small>' + (z ? ZONA_TXT[z] : '') + '</small></div>' +
+      '<div><span>Cursos no período</span><b>' + p.cursos.length + '</b><small>último em ' + dataCurtaAno(p.ultimo) + '</small></div>' +
+      '<div><span>Avaliações</span><b>' + C.fmtInt(p.aval) + '</b><small>' + (p.part == null ? '' : C.fmtPct(p.part, 0) + ' de participação') + '</small></div></div>' +
+      '<h4>Cursos</h4>' + p.cursos.map(function (c) {
+        var e = c.e;
+        return '<div class="pal-curso"><b>' + esc(e.curso) + '</b><span class="nps-dupla">' + npsCel({ valor: c.nps, respostas: c.aval }) + '<br>curso ' + (e.nps == null ? '—' : C.fmtDec(e.nps, 0)) + '</span>' +
+          '<span class="meta">' + dataCurtaAno(e._dia) + ' · ' + esc(e.mod || '') + (e.area ? ' · ' + esc(e.area) : '') + ' · ' + C.fmtInt(c.aval) + ' avaliações</span></div>';
+      }).join('');
+  }
+
   function renderQualidade() {
     var f = estado.q;
     $$('#pg-qualidade .vista').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-vista') === f.vista)); });
-    $('#q-grafico').hidden = f.vista !== 'grafico'; $('#q-tabela').hidden = f.vista !== 'tabela'; $('#q-coment').hidden = f.vista !== 'comentarios';
+    $('#q-grafico').hidden = f.vista !== 'grafico'; $('#q-tabela').hidden = f.vista !== 'tabela'; $('#q-coment').hidden = f.vista !== 'comentarios'; $('#q-palest').hidden = f.vista !== 'palestrantes';
+    $('#q-busca').placeholder = f.vista === 'palestrantes' ? 'Buscar palestrante' : 'Buscar curso'; $('#q-busca').setAttribute('aria-label', $('#q-busca').placeholder);
     if (!QEV.length) { $('#kpis-q').innerHTML = '<div class="kpi"><div class="rot"><span>Pesquisas de qualidade</span></div><div class="valor">—</div><div class="ctx">Sem avaliações carregadas.</div></div>'; return; }
-    var evs = eventosQ();
+    var evs = eventosQ(f.vista === 'palestrantes');
     $('#limpar-q').hidden = f.area === 'todos' && f.mod === 'todos' && f.ano === ANO_ATUAL && f.mes === 'todos' && !f.busca;
     // indicadores do dashboard de pesquisas de qualidade
     var insc = 0, conf = 0, aval = 0, notaS = 0;
@@ -4583,6 +4926,7 @@ window.iniciarPainel = function () {
       graficoTendencia(evsG); atencao(evs);
     }
     else if (f.vista === 'tabela') tabelaQualidade(evs);
+    else if (f.vista === 'palestrantes') palestrantesView(evs);
     else comentariosView(evs);
     contar(); requestAnimationFrame(marcaRolagem);
   }
@@ -4996,8 +5340,8 @@ window.iniciarPainel = function () {
     $('.p-resp-w').hidden = f.vista !== 'responsaveis'; $('#p-usuarios').parentNode.hidden = f.vista === 'responsaveis';
     $('#p-filtros-perfil').hidden = f.vista === 'responsaveis'; $('#sw-p-evo').hidden = f.vista === 'responsaveis';
     var leitura = (INS.empresas || []).concat(INS.usuarios || []);
-    $('#ins-pub').innerHTML = insightsHtml(leitura, [], leitura.length ? '' : 'A leitura do observador de empresas e usuários aparece aqui depois da execução do workflow de Público no n8n.');
-    $('#cont-pub').textContent = leitura.length;
+    $('#ins-pub').innerHTML = leituraNata('publico') + insightsHtml(leitura, [], leitura.length ? '' : 'A leitura do observador de empresas e usuários aparece aqui depois da execução do workflow de Público no n8n.');
+    $('#cont-pub').textContent = leituraCont('publico') || leitura.length;
     // o botão de leitura vale para as três seções (Usuários, Empresas e Quem inscreve)
     var btnLe = $('[data-gaveta="gav-pub"]'); if (btnLe) btnLe.hidden = false;
     $('#sw-p-evo').setAttribute('aria-checked', String(!!f.evo));
@@ -5881,6 +6225,146 @@ window.iniciarPainel = function () {
   }
 
   var renders = { nata: renderNATA, curso: renderCurso, receita: renderReceita, atividades: renderAtividades, divulgacoes: renderDivulgacoes, qualidade: renderQualidade, interna: renderInterna, publico: renderPublico, indicadores: renderIndicadores, comparacao: renderComparacao };
+  /* ---- Perguntar ao NATA sobre a página (o contexto da tela vai junto na pergunta) ---- */
+  var SUGS = {
+    atividades: ['Quais cursos abertos estão com poucas inscrições?', 'Quais atividades tiveram o NPS mais baixo este ano?'],
+    curso: ['Como está esta atividade em inscrições e divulgações?', 'Quais empresas mais inscreveram nesta atividade?'],
+    divulgacoes: ['Que tipo de divulgação funcionou melhor nos últimos meses?', 'Quais divulgações estão previstas para esta semana?'],
+    qualidade: ['Quais palestrantes têm o melhor NPS este ano?', 'Quais cursos pedem atenção na pesquisa de qualidade?'],
+    interna: ['Como as áreas internas avaliam o PES?', 'O que mais aparece nos comentários das áreas?'],
+    publico: ['Quais empresas mais cresceram em inscrições?', 'Que cargos mais participam dos cursos?'],
+    receita: ['Como está a receita do ano em relação ao anterior?', 'Quais cursos mais trouxeram receita?'],
+    comparacao: ['O que explica a diferença em relação ao período anterior?', 'Quais áreas mais cresceram?'],
+    indicadores: ['Como estão os indicadores do GIBS e o que está em risco?', 'O painel está batendo hoje?']
+  };
+  function contextoPagina() {
+    var pg = estado.pg, sec = $('#pg-' + pg), nome = (PAGINAS[pg] || [pg])[0];
+    if (pg === 'curso') { var cc = IDX.porId.get(estado.cursoId); if (cc) nome = 'Atividade "' + cc.titulo + '" (id ' + cc.id + ')'; }
+    var filtros = sec ? $$('.filtros .dd', sec).filter(function (d) { return d.offsetParent; }).map(function (d) {
+      var r = $('.dd-btn .rot', d), v = $('.dd-btn .val', d); return v ? (r ? r.textContent.trim() + ': ' : '') + v.textContent.trim() : ''; }).filter(Boolean) : [];
+    var bq = sec && $$('.filtros input[type=search]', sec).filter(function (i) { return i.value.trim(); })[0]; if (bq) filtros.push('busca: "' + bq.value.trim() + '"');
+    var vista = sec ? $$('.vista[aria-pressed="true"], [data-vista-div][aria-pressed="true"]', sec).map(function (b) { return b.getAttribute('aria-label') || b.textContent.trim(); }) : [];
+    return { nome: nome, txt: nome + (vista.length ? ' › ' + vista.join(', ') : '') + (filtros.length ? ' · ' + filtros.join(' · ') : '') };
+  }
+  function perguntarNata(texto, comContexto) {
+    texto = String(texto || '').trim(); if (!texto) return;
+    var msg = comContexto ? 'Sobre a página ' + contextoPagina().txt + ': ' + texto : texto;
+    fechaPops(); irPara('nata');
+    setTimeout(function () { nataEnvia(msg); }, 60);
+  }
+  function abrePerg() {
+    var ctx = contextoPagina(), pop = $('#pop-perg');
+    $('#pop-perg-tit').textContent = 'Perguntar ao NATA sobre ' + ctx.nome.replace(/^Acompanhamento das /, '');
+    $('#pop-perg-ctx').textContent = ctx.txt;
+    $('#pop-perg-sugs').innerHTML = (SUGS[estado.pg] || []).map(function (q) { return '<button type="button" data-sug="' + esc(q) + '">' + esc(q) + '</button>'; }).join('');
+    fechaPops(); pop.hidden = false; $('#btn-perg').setAttribute('aria-expanded', 'true'); $('#pop-perg-txt').focus();
+  }
+  function fechaPops() {
+    ['pop-perg', 'pop-sino'].forEach(function (id) { var el = $('#' + id); if (el) el.hidden = true; });
+    $('#btn-perg').setAttribute('aria-expanded', 'false'); $('#sino').setAttribute('aria-expanded', 'false');
+  }
+
+  /* ---- Central de pendências: e-mails sem resposta (n8n, com o código da equipe) + sinais do próprio painel ---- */
+  var PEND = { emails: null, emailsEm: null, emailsErro: '', carregando: false };
+  var PEND_URL = /^https:\/\/\S+$/.test((typeof NATA_CFG !== 'undefined' && NATA_CFG.pendencias) || '') ? String(NATA_CFG.pendencias) : '';
+  function pendEmails(forcar) {
+    if (!PEND_URL || PEND.carregando || (PEND.emails && !forcar)) return;
+    var cod = nataCodigo(); if (!cod) { PEND.emailsErro = 'codigo'; desenhaSino(); return; }
+    PEND.carregando = true;
+    fetch(PEND_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit', cache: 'no-store', body: JSON.stringify({ codigo: cod }) })
+      .then(function (r) { if (r.status === 401) throw new Error('codigo'); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) { PEND.emails = (j && j.emails) || []; PEND.emailsEm = j && j.gerado_em; PEND.emailsErro = j && j.ok === false ? (j.erro || 'erro') : ''; })
+      .catch(function (e) { PEND.emails = null; PEND.emailsErro = e && e.message === 'codigo' ? 'codigo' : 'conexao'; })
+      .then(function () { PEND.carregando = false; desenhaSino(); });
+  }
+  function mediana(L) { if (!L.length) return null; L = L.slice().sort(function (a, b) { return a - b; }); var m = L.length >> 1; return L.length % 2 ? L[m] : (L[m - 1] + L[m]) / 2; }
+  function pendPainel() {
+    var hoje = IDX.hoje, itens = [];
+    // auditoria
+    var Au = window.PES_AUDITORIA;
+    if (Au && Au.verificacoes) Au.verificacoes.filter(function (v) { return v.status === 'falha' || v.status === 'erro'; }).forEach(function (v) {
+      itens.push({ grupo: 'Auditoria do painel', prio: v.relevancia === 'alta' ? 'alta' : 'media', t: v.titulo + (v.status === 'erro' ? ' (erro de leitura)' : ''), d: v.detalhe || v.causa || '',
+        perg: 'A auditoria do painel apontou "' + v.titulo + '" (' + v.id + '). Explique o que está errado, por que importa e como corrigir.' });
+    });
+    // divulgações previstas que passaram da data sem estar feitas
+    (DATA.proximas || []).filter(function (p) { return p.data < hoje && p.data >= C.addDias(hoje, -21) && !p.feito && IDX.porId.has(p.curso_id); }).forEach(function (p) {
+      var c = IDX.porId.get(p.curso_id);
+      itens.push({ grupo: 'Divulgações atrasadas', prio: 'media', t: (p.titulo || (C.TIPOS[p.tipo] || {}).nome || 'Divulgação') + ' · ' + c.titulo,
+        d: 'Prevista para ' + C.dataCurta(p.data) + ' e ainda não marcada como feita no Trello.', link: p.link,
+        perg: 'A divulgação "' + (p.titulo || p.tipo) + '" do curso "' + c.titulo + '" estava prevista para ' + C.dataCurta(p.data) + ' e não aparece como feita no Trello. Confira o cartão no Trello e me diga o que falta.' });
+    });
+    // cursos abertos perto do início com poucas inscrições (comparados com cursos parecidos já encerrados)
+    var umAno = C.addDias(hoje, -365), enc = IDX.cursos.filter(function (c) { return c.status === 'encerradas' && c.inicio >= umAno && c.inscricoes > 0; });
+    IDX.cursos.filter(function (c) { return c.status === 'abertas' && c.inicio >= hoje && c.inicio <= C.addDias(hoje, 14); }).forEach(function (c) {
+      var par = enc.filter(function (x) { return x.formato === c.formato && x.modelo === c.modelo; }), med = par.length >= 5 ? mediana(par.map(function (x) { return x.inscricoes; })) : null;
+      var n = c.inscricoes || 0, dias = C.difDias(hoje, c.inicio), ocup = c.limite ? n / c.limite : null, motivo = '';
+      if (ocup != null && ocup < .4) motivo = Math.round(ocup * 100) + '% das ' + c.limite + ' vagas preenchidas';
+      else if (med && n < med * .5) motivo = 'cursos ' + (C.FORMATOS[c.formato] || '').toLowerCase() + ' ' + (C.MODELOS[c.modelo] || '').toLowerCase() + 's parecidos fecharam com cerca de ' + Math.round(med) + ' (mediana do último ano)';
+      if (!motivo) return;
+      itens.push({ grupo: 'Inscrições abaixo do esperado', prio: dias <= 5 ? 'alta' : 'media', t: c.titulo, d: n + ' inscrições a ' + dias + (dias === 1 ? ' dia' : ' dias') + ' do início (' + C.dataCurta(c.inicio) + '); ' + motivo + '.',
+        perg: 'O curso "' + c.titulo + '" (id ' + c.id + ') começa em ' + C.dataCurta(c.inicio) + ' com ' + n + ' inscrições, abaixo do esperado (' + motivo + '). Veja as divulgações feitas e previstas e sugira um reforço.' });
+    });
+    return itens;
+  }
+  function itensSino() {
+    var L = [];
+    (PEND.emails || []).forEach(function (e) {
+      L.push({ grupo: 'E-mails sem resposta', prio: e.prioridade === 'alta' ? 'alta' : 'media', t: (e.assunto || '(sem assunto)'), d: (e.de ? e.de + ' · ' : '') + (e.recebido || '') + (e.resumo ? ' · ' + e.resumo : ''),
+        perg: 'Pendência da caixa do PES: e-mail de ' + (e.de || '?') + ' sobre "' + (e.assunto || '') + '", recebido em ' + (e.recebido || '?') + (e.id ? ' (id ' + e.id + ')' : '') + '. Leia o e-mail, resuma o pedido e sugira uma resposta.' });
+    });
+    return L.concat(pendPainel());
+  }
+  function desenhaSino() {
+    var itens = itensSino(), n = itens.length, b = $('#sino'), c = $('#sino-cont');
+    c.hidden = !n; c.textContent = n > 99 ? '99+' : n; b.classList.toggle('tem', n > 0);
+    b.setAttribute('aria-label', n ? n + (n === 1 ? ' pendência' : ' pendências') + ' para hoje' : 'Sem pendências para hoje');
+    if ($('#pop-sino').hidden) return;
+    var hr = new Date().getHours();
+    $('#pop-sino-tit').textContent = (hr < 12 ? 'Bom dia!' : hr < 18 ? 'Boa tarde!' : 'Boa noite!') + (n ? ' Hoje tem isto para olhar' : ' Nada pendente por aqui');
+    $('#pop-sino-sub').textContent = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' }) + (PEND.emailsEm ? ' · e-mails conferidos ' + PEND.emailsEm : '');
+    var grupos = ['E-mails sem resposta', 'Inscrições abaixo do esperado', 'Divulgações atrasadas', 'Auditoria do painel'], h = '';
+    grupos.forEach(function (g) {
+      var L = itens.filter(function (i) { return i.grupo === g; });
+      if (g === 'E-mails sem resposta') {
+        h += '<p class="pend-grupo">' + g + (L.length ? '<b>' + L.length + '</b>' : '') + '</p>';
+        if (PEND.emailsErro === 'codigo') h += '<p class="pend-vazio">Para ver os e-mails pendentes da caixa do PES, informe o código da equipe:</p><form class="pend-cod" id="pend-cod"><input type="password" id="pend-cod-in" placeholder="Código da equipe" autocomplete="off"><button type="submit">Ver</button></form>';
+        else if (PEND.emailsErro === 'conexao') h += '<p class="pend-vazio">Não consegui consultar os e-mails agora. Confira se o workflow "NATA · Manhã" está ativo.</p>';
+        else if (PEND.emails == null) h += '<p class="pend-vazio">' + (PEND_URL ? 'Consultando…' : 'A consulta de e-mails ainda não está configurada.') + '</p>';
+        else if (!L.length) h += '<p class="pend-vazio">Nenhum e-mail esperando resposta há mais de 1 dia útil.</p>';
+      } else if (!L.length) return;
+      else h += '<p class="pend-grupo">' + g + '<b>' + L.length + '</b></p>';
+      h += L.map(function (i, k) {
+        return '<div class="pend" data-prio="' + i.prio + '"><span class="t">' + esc(i.t) + '</span><span class="d">' + esc(i.d) + '</span><span class="acoes">' +
+          '<button type="button" class="resolver" data-resolver="' + esc(i.perg) + '"><span class="nata-av" aria-hidden="true"></span>Resolver com o NATA</button>' +
+          (i.link ? '<a href="' + esc(i.link) + '" target="_blank" rel="noopener">Abrir no Trello</a>' : '') + '</span></div>';
+      }).join('');
+    });
+    $('#pop-sino-lista').innerHTML = h || '<p class="pend-vazio">Tudo em dia.</p>';
+  }
+  function abreSino() { fechaPops(); $('#pop-sino').hidden = false; $('#sino').setAttribute('aria-expanded', 'true'); desenhaSino(); pendEmails(); }
+  function ligaSino() {
+    $('#btn-perg').onclick = function () { if ($('#pop-perg').hidden) abrePerg(); else fechaPops(); };
+    $('#sino').onclick = function () { if ($('#pop-sino').hidden) abreSino(); else fechaPops(); };
+    $('#pop-perg-x').onclick = fechaPops; $('#pop-sino-x').onclick = fechaPops;
+    $('#pop-perg-form').onsubmit = function (e) { e.preventDefault(); perguntarNata($('#pop-perg-txt').value, true); $('#pop-perg-txt').value = ''; };
+    $('#pop-perg-txt').onkeydown = function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#pop-perg-form').requestSubmit(); } };
+    $('#pop-perg-sugs').onclick = function (e) { var b = e.target.closest('[data-sug]'); if (b) perguntarNata(b.getAttribute('data-sug'), true); };
+    $('#pop-sino-lista').addEventListener('click', function (e) { var b = e.target.closest('[data-resolver]'); if (b) perguntarNata(b.getAttribute('data-resolver'), false); });
+    $('#pop-sino-lista').addEventListener('submit', function (e) {
+      if (e.target.id !== 'pend-cod') return; e.preventDefault();
+      var v = $('#pend-cod-in').value.trim(); if (!v) return; guarda('pes-presenca-codigo', v); PEND.emailsErro = ''; PEND.emails = null; desenhaSino(); pendEmails(true);
+    });
+    document.addEventListener('click', function (e) { if (e.target.closest('[data-perg-nata]')) { perguntarNata(e.target.closest('[data-perg-nata]').getAttribute('data-perg-nata'), true); return; }
+      if (!e.target.closest('.pop-perg, .pop-sino, #btn-perg, #sino')) fechaPops(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && (!$('#pop-perg').hidden || !$('#pop-sino').hidden)) fechaPops(); });
+    // contagem: agora, quando a auditoria chegar e depois dos e-mails; na primeira visita do dia, a central abre sozinha
+    desenhaSino(); setTimeout(desenhaSino, 2500); setTimeout(desenhaSino, 8000); pendEmails();
+    setTimeout(function () {
+      var hojeK = new Date().toISOString().slice(0, 10);
+      if (le('pes-sino-dia') !== hojeK && itensSino().length && estado.pg !== 'nata') { guarda('pes-sino-dia', hojeK); abreSino(); }
+    }, 3000);
+  }
+
   function irPara(pg, semHash) {
     if (pg === 'cursos') pg = 'atividades';
     var mCurso = /^curso\/(\d+)$/.exec(pg || '');
@@ -5893,6 +6377,7 @@ window.iniciarPainel = function () {
     $$('.navbtn').forEach(function (b) { if (b.getAttribute('data-pg') === (pg === 'curso' ? 'atividades' : pg)) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     var pai = $('.navbtn[data-pg="qualidade"]'); if (pai) pai.classList.toggle('pai-ativo', pg === 'interna');
     $('#titulo-pg').textContent = PAGINAS[pg][0]; $('#sub-pg').textContent = PAGINAS[pg][1];
+    var bp = $('#btn-perg'); if (bp) bp.hidden = pg === 'nata';
     document.title = PAGINAS[pg][0] + ' | PES 2.0';
     var hashPg = pg === 'curso' ? 'curso/' + estado.cursoId : pg;
     if (!semHash && location.hash.slice(1) !== hashPg) history.replaceState(null, '', '#' + hashPg);
@@ -6063,8 +6548,6 @@ $$('#chips-grupo .chip-filtro').forEach(function (b) { b.onclick = function () {
         onChange: function (v) { estado.q.ano = v; renderQualidade(); } });
       dd.qMes = new Dropdown($('#dd-q-mes'), { rotulo: 'Mês', valor: 'todos', padrao: 'todos', opcoes: [{ v: 'todos', t: 'Todos os meses', curto: 'Todos' }].concat(qMeses.map(function (m) { return { v: m, t: C.MESES[+m.slice(5, 7) - 1] + '/' + m.slice(0, 4) }; })),
         onChange: function (v) { estado.q.mes = v; renderQualidade(); } });
-      dd.qVer = new Dropdown($('#dd-q-ver'), { rotulo: 'Ver', valor: 'eventos', semDestaque: true, opcoes: [{ v: 'eventos', t: 'Eventos' }, { v: 'palestrantes', t: 'Palestrantes' }],
-        onChange: function (v) { estado.q.ver = v; renderQualidade(); } });
       var tmq; $('#q-busca').oninput = function () { var v = this.value; clearTimeout(tmq); tmq = setTimeout(function () { estado.q.busca = v; renderQualidade(); }, 180); };
       $('#limpar-q').onclick = function () { estado.q = { area: 'todos', mod: 'todos', ano: qAnos.indexOf(ANO_ATUAL) >= 0 ? ANO_ATUAL : (qAnos[0] || 'todos'), mes: 'todos', busca: '', ver: estado.q.ver, vista: estado.q.vista, sel: null, areaGraf: 'todas' }; dd.qArea.definir('todos'); dd.qMod.definir('todos'); dd.qAno.definir(estado.q.ano); dd.qMes.definir('todos'); $('#q-busca').value = ''; renderQualidade(); };
       document.addEventListener('click', function (e) {
@@ -6076,6 +6559,13 @@ $$('#chips-grupo .chip-filtro').forEach(function (b) { b.onclick = function () {
       });
     }
     $$('#pg-qualidade .vista').forEach(function (b) { b.onclick = function () { estado.q.vista = b.getAttribute('data-vista'); renderQualidade(); }; });
+    $$('#pg-divulgacoes [data-vista-div]').forEach(function (b) { b.onclick = function () { estado.d.vista = b.getAttribute('data-vista-div'); renderDivulgacoes(); }; });
+    $$('#ef-dim [data-ef-dim]').forEach(function (b) { b.onclick = function () { estado.d.efDim = b.getAttribute('data-ef-dim'); $$('#ef-dim [data-ef-dim]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); renderDivulgacoes(); }; });
+    $('#t-pal').addEventListener('click', function (ev) {
+      var o = ev.target.closest('[data-pal-ord]');
+      if (o) { var k = o.getAttribute('data-pal-ord'); if (estado.q.palOrd === k) estado.q.palDir *= -1; else { estado.q.palOrd = k; estado.q.palDir = k === 'nome' ? 1 : -1; } renderQualidade(); return; }
+      var tr = ev.target.closest('tr[data-pal]'); if (tr) { estado.q.palSel = tr.getAttribute('data-pal'); renderQualidade(); }
+    });
 
     // ---- qualidade › interno
     var inAreas = uniq(INT_R.map(function (r) { return r.area; })).sort(function (a, b) { return a === 'Não informada' ? 1 : b === 'Não informada' ? -1 : a.localeCompare(b, 'pt-BR'); });
@@ -6148,6 +6638,7 @@ $$('#chips-grupo .chip-filtro').forEach(function (b) { b.onclick = function () {
     var tm;
     window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(function () { if (estado.pg === 'comparacao') renderComparacao(); if (estado.pg === 'qualidade') renderQualidade(); if (estado.pg === 'interna' && estadoIn.vista === 'analytics') renderInterna(); }, 160); });
     irPara(location.hash.slice(1) || 'atividades', true);
+    ligaSino();
   }
   iniciar();
 };
