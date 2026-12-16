@@ -6413,7 +6413,7 @@ window.iniciarPainel = function () {
     $('#btn-perg').setAttribute('aria-expanded', 'false'); $('#sino').setAttribute('aria-expanded', 'false');
   }
 
-  /* ---- Central de pendências: e-mails sem resposta (n8n, com o código da equipe) + sinais do próprio painel ---- */
+  /* ---- Central de pendências: e-mails sem resposta (n8n, com o código pessoal) + sinais do próprio painel ---- */
   var PEND = { emails: null, emailsEm: null, emailsErro: '', carregando: false };
   var PEND_URL = /^https:\/\/\S+$/.test((typeof NATA_CFG !== 'undefined' && NATA_CFG.pendencias) || '') ? String(NATA_CFG.pendencias) : '';
   function pendEmails(forcar) {
@@ -6476,7 +6476,7 @@ window.iniciarPainel = function () {
       var L = itens.filter(function (i) { return i.grupo === g; });
       if (g === 'E-mails sem resposta') {
         h += '<p class="pend-grupo">' + g + (L.length ? '<b>' + L.length + '</b>' : '') + '</p>';
-        if (PEND.emailsErro === 'codigo') h += '<p class="pend-vazio">Para ver os e-mails pendentes da caixa do PES, informe o código da equipe:</p><form class="pend-cod" id="pend-cod"><input type="password" id="pend-cod-in" placeholder="Código da equipe" autocomplete="off"><button type="submit">Ver</button></form>';
+        if (PEND.emailsErro === 'codigo') h += '<p class="pend-vazio">Para ver os e-mails pendentes da caixa do PES, informe o seu código pessoal:</p><form class="pend-cod" id="pend-cod"><input type="password" id="pend-cod-in" placeholder="Seu código pessoal" autocomplete="off"><button type="submit">Ver</button></form>';
         else if (PEND.emailsErro === 'conexao') h += '<p class="pend-vazio">Não consegui consultar os e-mails agora. Confira se o workflow "NATTA · Manhã" está ativo.</p>';
         else if (PEND.emails == null) h += '<p class="pend-vazio">' + (PEND_URL ? 'Consultando…' : 'A consulta de e-mails ainda não está configurada.') + '</p>';
         else if (!L.length) h += '<p class="pend-vazio">Nenhum e-mail esperando resposta há mais de 1 dia útil.</p>';
@@ -6501,7 +6501,7 @@ window.iniciarPainel = function () {
     $('#pop-sino-lista').addEventListener('click', function (e) { var b = e.target.closest('[data-resolver]'); if (b) perguntarNata(b.getAttribute('data-resolver'), false); });
     $('#pop-sino-lista').addEventListener('submit', function (e) {
       if (e.target.id !== 'pend-cod') return; e.preventDefault();
-      var v = $('#pend-cod-in').value.trim(); if (!v) return; guarda('pes-presenca-codigo', v); PEND.emailsErro = ''; PEND.emails = null; desenhaSino(); pendEmails(true);
+      var v = $('#pend-cod-in').value.trim(); if (!v) return; guarda('pes-nata-codigo', v); PEND.emailsErro = ''; PEND.emails = null; desenhaSino(); pendEmails(true);
     });
     document.addEventListener('click', function (e) { if (e.target.closest('[data-perg-nata]')) { perguntarNata(e.target.closest('[data-perg-nata]').getAttribute('data-perg-nata'), true); return; }
       if (!e.target.closest('.pop-perg, .pop-sino, #btn-perg, #sino')) fechaPops(); });
