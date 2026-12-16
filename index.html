@@ -1804,6 +1804,13 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
 .nata-app .logo { flex: none; width: 34px; height: 34px; border-radius: 10px; background: #fff; display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0, 10, 40, .25); }
 .nata-app .logo svg { width: 22px; height: 22px; display: block; }
 .nata-app b { font: 600 13.5px/1.2 var(--f-display); }
+/* o Registro fica no mesmo quadro, mas numa faixa própria: não é um aplicativo de fora */
+.nata-app.faixa { grid-column: 1 / -1; gap: 8px; padding: 7px 10px; background: transparent; border-style: dashed; }
+.nata-app.faixa:hover { transform: none; box-shadow: none; background: rgba(0, 240, 180, .07); }
+.nata-app.faixa .logo { width: 24px; height: 24px; border-radius: 7px; background: transparent; box-shadow: none; }
+.nata-app.faixa .logo svg { width: 18px; height: 18px; stroke: #00F0B4; }
+.nata-app.faixa b { font-size: 12.5px; color: var(--fg-2); font-weight: 600; }
+.nata-app.faixa:hover b { color: var(--fg); }
 .dlg-app { width: min(480px, calc(100vw - 32px)); padding: 18px 20px 16px; border-radius: 18px; border: 1px solid rgba(0, 240, 180, .35); background: var(--panel-solid); color: var(--fg);
   box-shadow: var(--menu-shadow), 0 0 40px rgba(0, 240, 180, .12); }
 .dlg-app[open] { animation: dlg-app-abre .28s cubic-bezier(.3, 1.3, .5, 1); }
@@ -1821,6 +1828,20 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
 .dlg-app li em { font-style: normal; color: #FFC85A; }
 .dlg-app-dica { margin: 12px 0 0; font-size: 11.5px; color: var(--fg-2); text-align: center; }
 @keyframes dlg-app-abre { from { opacity: 0; scale: .94; } to { opacity: 1; scale: 1; } }
+.dlg-reg { width: min(620px, calc(100vw - 32px)); }
+.dlg-reg header .nata-av { width: 42px; height: 42px; }
+.dlg-reg .corpo { max-height: min(56vh, 460px); overflow: auto; margin: 0 -4px; padding: 0 4px; }
+.reg-filtros { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.reg-quem { padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg-2); font: 600 11.5px/1 var(--f-text); cursor: pointer; }
+.reg-quem:hover { border-color: var(--accent); color: var(--fg); }
+.reg-quem[aria-pressed="true"] { background: rgba(0, 240, 180, .16); border-color: rgba(0, 240, 180, .55); color: var(--fg); }
+.reg-dia { margin: 14px 0 7px; font: 600 11px/1 var(--f-text); letter-spacing: .07em; text-transform: uppercase; color: var(--fg-2); }
+.reg-dia:first-child { margin-top: 0; }
+.reg-item { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); background: rgba(0, 185, 242, .06); margin-bottom: 6px; }
+.reg-item .hora { grid-row: 1 / 3; font: 600 12px/1.3 var(--f-text); color: var(--fg-2); padding-top: 1px; font-variant-numeric: tabular-nums; }
+.reg-item .quem { font: 600 12.5px/1.3 var(--f-text); color: var(--accent); }
+.reg-item .msg { font-size: 12.5px; line-height: 1.45; color: var(--fg); overflow-wrap: anywhere; }
+.reg-vazio { font-size: 12.5px; color: var(--fg-2); text-align: center; padding: 22px 0; }
 @media (max-width: 1080px) { .nata-int { margin-left: auto; margin-right: auto; } }
 @media (max-width: 900px) { .nata-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .nata-int-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -2227,7 +2248,7 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
 </script>
 <!-- Confirmação de presença: endereço público dos webhooks do n8n (sem senhas ou chaves aqui) -->
 <!-- NATTA: endereço público do webhook do n8n e, quando houver, a imagem do mascote (sem senhas ou chaves aqui) -->
-<script type="application/json" id="pes-nata-config">{"webhook":"https://gibs-sindusfarma.app.n8n.cloud/webhook/pes-nata/chat","pendencias":"https://gibs-sindusfarma.app.n8n.cloud/webhook/pes-nata/pendencias","avatar":""}</script>
+<script type="application/json" id="pes-nata-config">{"webhook":"https://gibs-sindusfarma.app.n8n.cloud/webhook/pes-nata/chat","pendencias":"https://gibs-sindusfarma.app.n8n.cloud/webhook/pes-nata/pendencias","registro":"https://gibs-sindusfarma.app.n8n.cloud/webhook/pes-nata/registro","avatar":""}</script>
 <script type="application/json" id="pes-presenca-config">{"webhookBase":"https://gibs-sindusfarma.app.n8n.cloud/webhook/pes-presenca"}</script>
 </head>
 <body class="pes">
@@ -2761,14 +2782,15 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
                 <button type="button" class="nata-app" data-app="outlook" aria-haspopup="dialog"><span class="logo"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#0072c6" d="M19.484 7.937v5.477l1.916 1.205a.5.5 0 0 0 .21 0l8.238-5.554a1.174 1.174 0 0 0-.959-1.128Z"/><path fill="#0072c6" d="m19.484 15.457l1.747 1.2a.52.52 0 0 0 .543 0c-.3.181 8.073-5.378 8.073-5.378v10.066a1.408 1.408 0 0 1-1.49 1.555h-8.874zm-9.044-2.525a1.61 1.61 0 0 0-1.42.838a4.13 4.13 0 0 0-.526 2.218A4.05 4.05 0 0 0 9.02 18.2a1.6 1.6 0 0 0 2.771.022a4 4 0 0 0 .515-2.2a4.37 4.37 0 0 0-.5-2.281a1.54 1.54 0 0 0-1.366-.809"/><path fill="#0072c6" d="M2.153 5.155v21.427L18.453 30V2Zm10.908 14.336a3.23 3.23 0 0 1-2.7 1.361a3.19 3.19 0 0 1-2.64-1.318A5.46 5.46 0 0 1 6.706 16.1a5.87 5.87 0 0 1 1.036-3.616a3.27 3.27 0 0 1 2.744-1.384a3.12 3.12 0 0 1 2.61 1.321a5.64 5.64 0 0 1 1 3.484a5.76 5.76 0 0 1-1.035 3.586"/></svg></span><b>Outlook</b></button>
                 <button type="button" class="nata-app" data-app="jotform" aria-haspopup="dialog"><span class="logo"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 30"><path d="M7.47266 28.5098C8.03906 29.0589 7.6388 29.9996 6.83452 29.9996H1.80114C0.808059 29.9996 0 29.2163 0 28.2536V23.3741C0 22.5944 0.970426 22.2064 1.53682 22.7555L7.47266 28.5098Z" fill="#0A1551"/><path d="M15.3409 28.8897C13.851 27.4096 13.851 25.0097 15.3409 23.5295L20.718 18.1875C22.2079 16.7073 24.6235 16.7073 26.1134 18.1875C27.6033 19.6677 27.6033 22.0676 26.1134 23.5478L20.7363 28.8897C19.2464 30.3699 16.8308 30.3699 15.3409 28.8897Z" fill="#FFB629"/><path d="M1.135 15.4667C-0.354897 13.9865 -0.354896 11.5867 1.135 10.1065L10.184 1.11014C11.6739 -0.370046 14.0895 -0.370048 15.5794 1.11014C17.0693 2.59033 17.0693 4.99019 15.5794 6.47038L6.5304 15.4667C5.0405 16.9469 2.6249 16.9469 1.135 15.4667Z" fill="#0099FF"/><path d="M8.5324 21.8782C7.0425 20.398 7.0425 17.9982 8.5324 16.518L20.7592 4.37085C22.2491 2.89067 24.6647 2.89066 26.1546 4.37085C27.6445 5.85104 27.6445 8.2509 26.1546 9.73109L13.9278 21.8782C12.4379 23.3584 10.0223 23.3584 8.5324 21.8782Z" fill="#FF6100"/></svg></span><b>Jotform</b></button>
                 <button type="button" class="nata-app" data-app="auditoria" aria-haspopup="dialog"><span class="logo"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 250"><path fill="#161614" d="M128.001 0C57.317 0 0 57.307 0 128.001c0 56.554 36.676 104.535 87.535 121.46c6.397 1.185 8.746-2.777 8.746-6.158c0-3.052-.12-13.135-.174-23.83c-35.61 7.742-43.124-15.103-43.124-15.103c-5.823-14.795-14.213-18.73-14.213-18.73c-11.613-7.944.876-7.78.876-7.78c12.853.902 19.621 13.19 19.621 13.19c11.417 19.568 29.945 13.911 37.249 10.64c1.149-8.272 4.466-13.92 8.127-17.116c-28.431-3.236-58.318-14.212-58.318-63.258c0-13.975 5-25.394 13.188-34.358c-1.329-3.224-5.71-16.242 1.24-33.874c0 0 10.749-3.44 35.21 13.121c10.21-2.836 21.16-4.258 32.038-4.307c10.878.049 21.837 1.47 32.066 4.307c24.431-16.56 35.165-13.12 35.165-13.12c6.967 17.63 2.584 30.65 1.255 33.873c8.207 8.964 13.173 20.383 13.173 34.358c0 49.163-29.944 59.988-58.447 63.157c4.591 3.972 8.682 11.762 8.682 23.704c0 17.126-.148 30.91-.148 35.126c0 3.407 2.304 7.398 8.792 6.14C219.37 232.5 256 184.537 256 128.002C256 57.307 198.691 0 128.001 0m-80.06 182.34c-.282.636-1.283.827-2.194.39c-.929-.417-1.45-1.284-1.15-1.922c.276-.655 1.279-.838 2.205-.399c.93.418 1.46 1.293 1.139 1.931m6.296 5.618c-.61.566-1.804.303-2.614-.591c-.837-.892-.994-2.086-.375-2.66c.63-.566 1.787-.301 2.626.591c.838.903 1 2.088.363 2.66m4.32 7.188c-.785.545-2.067.034-2.86-1.104c-.784-1.138-.784-2.503.017-3.05c.795-.547 2.058-.055 2.861 1.075c.782 1.157.782 2.522-.019 3.08m7.304 8.325c-.701.774-2.196.566-3.29-.49c-1.119-1.032-1.43-2.496-.726-3.27c.71-.776 2.213-.558 3.315.49c1.11 1.03 1.45 2.505.701 3.27m9.442 2.81c-.31 1.003-1.75 1.459-3.199 1.033c-1.448-.439-2.395-1.613-2.103-2.626c.301-1.01 1.747-1.484 3.207-1.028c1.446.436 2.396 1.602 2.095 2.622m10.744 1.193c.036 1.055-1.193 1.93-2.715 1.95c-1.53.034-2.769-.82-2.786-1.86c0-1.065 1.202-1.932 2.733-1.958c1.522-.03 2.768.818 2.768 1.868m10.555-.405c.182 1.03-.875 2.088-2.387 2.37c-1.485.271-2.861-.365-3.05-1.386c-.184-1.056.893-2.114 2.376-2.387c1.514-.263 2.868.356 3.061 1.403"/></svg></span><b>Auditoria</b></button>
+                <button type="button" class="nata-app faixa" id="nata-app-reg" aria-haspopup="dialog"><span class="logo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.5v4.8l3.2 1.9"/><circle cx="12" cy="12" r="8.2"/><path d="M3.9 12H2m20 0h-1.9"/></svg></span><b>Ver o registro de pedidos da equipe</b></button>
               </div>
             </div>
             </div>
           </div>
         </div>
         <form class="nata-cod" id="nata-cod" autocomplete="off" hidden>
-          <label for="nata-cod-in">Para conversar com o NATTA, informe o <b>código da equipe PES</b> (o mesmo da confirmação de presença). Fica salvo só neste navegador.</label>
-          <div><input type="password" id="nata-cod-in" placeholder="Código da equipe" required><button type="submit" class="btn-acao">Liberar</button></div>
+          <label for="nata-cod-in">Para conversar com o NATTA, informe o <b>seu código pessoal</b> do PES. É ele que identifica quem pediu cada coisa no registro. Fica salvo só neste navegador.</label>
+          <div><input type="password" id="nata-cod-in" placeholder="Seu código pessoal" required><button type="submit" class="btn-acao">Liberar</button></div>
         </form>
         <form class="chat-form" id="nata-form" autocomplete="off">
           <textarea id="nata-txt" rows="1" maxlength="1500" placeholder="Pergunte ao NATTA…" aria-label="Mensagem para o NATTA"></textarea>
@@ -2794,6 +2816,14 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
   </div>
 
   <!-- ===================== Como o efeito das divulgações é calculado ===================== -->
+  <!-- ===================== Registro: quem pediu o quê ao NATTA ===================== -->
+  <dialog class="dlg-app dlg-reg" id="dlg-reg" aria-labelledby="dlg-reg-tit">
+    <header><span class="nata-av" aria-hidden="true"></span><div><h2 id="dlg-reg-tit">Registro de pedidos</h2><p id="dlg-reg-sub">O que a equipe pediu ao NATTA</p></div>
+      <button class="fechar" type="button" id="dlg-reg-x" aria-label="Fechar"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1 1 11"/></svg></button></header>
+    <div class="reg-filtros" id="dlg-reg-filtros"></div>
+    <div class="corpo rolagem" id="dlg-reg-lista"></div>
+  </dialog>
+
   <dialog class="dlg-app dlg-como" id="dlg-como" aria-labelledby="dlg-como-tit">
     <header><div><h2 id="dlg-como-tit">Como é calculado</h2><p>Efeito de cada divulgação</p></div>
       <button class="fechar" type="button" id="dlg-como-x" aria-label="Fechar"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1 1 11"/></svg></button></header>
@@ -5989,6 +6019,7 @@ window.iniciarPainel = function () {
   var NATA_CFG = (function () { try { return JSON.parse(($('#pes-nata-config') || {}).textContent || '{}'); } catch (e) { return {}; } })();
   var NATA_URL = /^https:\/\/\S+$/.test(NATA_CFG.webhook || '') ? String(NATA_CFG.webhook) : '';
   var NATA_AVATAR = /^(https:\/\/|data:image\/|\.?\/)\S+$/.test(NATA_CFG.avatar || '') ? String(NATA_CFG.avatar) : '';
+  var NATA_REG_URL = /^https:\/\/\S+$/.test(NATA_CFG.registro || '') ? String(NATA_CFG.registro) : '';
   var nata = { ligado: false, ocupado: false, sessao: null, msgs: [] };
 
   function nataAvatarHtml() { return ''; }   // a imagem do mascote vem do CSS (--nata-cabeca)
@@ -6063,7 +6094,57 @@ window.iniciarPainel = function () {
       'id | atividade | início | fim | status | formato | modelo | área | inscrições | participação | NPS atividade | NPS palestrantes\n' + linhas.join('\n');
   }
 
-  function nataCodigo() { return (le('pes-presenca-codigo') || '').trim(); }   // mesmo código da confirmação de presença
+  /* Registro: quem pediu o quê ao NATTA. Vem do n8n (não fica no GitHub, que é público)
+     e é o mesmo código pessoal do chat que libera a consulta. */
+  var registro = { itens: [], quem: null };
+  function regDia(iso) {
+    var d = new Date(iso), h = new Date(), o = new Date(h.getTime() - 86400000);
+    var ig = function (a, b) { return a.toDateString() === b.toDateString(); };
+    if (ig(d, h)) return 'Hoje';
+    if (ig(d, o)) return 'Ontem';
+    return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long' });
+  }
+  function regDesenha() {
+    var L = registro.itens.filter(function (i) { return !registro.quem || i.quem === registro.quem; });
+    var nomes = []; registro.itens.forEach(function (i) { if (nomes.indexOf(i.quem) < 0) nomes.push(i.quem); });
+    $('#dlg-reg-filtros').innerHTML = nomes.length < 2 ? '' :
+      ['<button type="button" class="reg-quem" data-quem="" aria-pressed="' + (!registro.quem) + '">Todos</button>']
+        .concat(nomes.sort().map(function (n) {
+          return '<button type="button" class="reg-quem" data-quem="' + esc(n) + '" aria-pressed="' + (registro.quem === n) + '">' + esc(n) + '</button>';
+        })).join('');
+    $$('#dlg-reg-filtros .reg-quem').forEach(function (b) {
+      b.onclick = function () { registro.quem = b.getAttribute('data-quem') || null; regDesenha(); };
+    });
+    if (!L.length) { $('#dlg-reg-lista').innerHTML = '<p class="reg-vazio">Nada por aqui ainda.</p>'; return; }
+    var h = '', dia = '';
+    L.forEach(function (i) {
+      var d = regDia(i.t);
+      if (d !== dia) { dia = d; h += '<p class="reg-dia">' + esc(d) + '</p>'; }
+      h += '<div class="reg-item"><span class="hora">' + new Date(i.t).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) +
+        '</span><span class="quem">' + esc(i.quem) + '</span><span class="msg">' + esc(i.msg) + '</span></div>';
+    });
+    $('#dlg-reg-lista').innerHTML = h;
+  }
+  function abreRegistro() {
+    var d = $('#dlg-reg'); if (!d) return;
+    d.showModal();
+    if (!NATA_REG_URL) { $('#dlg-reg-lista').innerHTML = '<p class="reg-vazio">Falta o endereço do registro em <b>pes-nata-config</b>, no index.html.</p>'; return; }
+    if (!nataCodigo()) { $('#dlg-reg-lista').innerHTML = '<p class="reg-vazio">Informe o seu código pessoal no chat primeiro.</p>'; return; }
+    $('#dlg-reg-lista').innerHTML = '<p class="reg-vazio">Buscando…</p>';
+    fetch(NATA_REG_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit', cache: 'no-store',
+      body: JSON.stringify({ codigo: nataCodigo(), limite: 200 }) })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) {
+        registro.itens = (j && j.registro || []).filter(function (i) { return i && i.t && i.quem; });
+        registro.quem = null; regDesenha();
+        $('#dlg-reg-sub').textContent = registro.itens.length ? 'Últimos ' + registro.itens.length + ' pedidos da equipe' : 'O que a equipe pediu ao NATTA';
+      })
+      .catch(function (e) {
+        $('#dlg-reg-lista').innerHTML = '<p class="reg-vazio">Não consegui buscar o registro agora (' + esc(e && e.message || 'erro de conexão') + ').</p>';
+      });
+  }
+
+  function nataCodigo() { return (le('pes-nata-codigo') || '').trim(); }   // código pessoal, diferente do da confirmação de presença
   function nataPedeCodigo(mostrar) {
     $('#nata-cod').hidden = !mostrar; $('#nata-form').hidden = !!mostrar;
     if (mostrar) setTimeout(function () { $('#nata-cod-in').focus(); }, 30);
@@ -6096,7 +6177,7 @@ window.iniciarPainel = function () {
       })
       .catch(function (e) {
         if (e && e.codigo) {   // código errado ou trocado no n8n: devolve a pergunta para a caixa e pede o código de novo
-          guarda('pes-presenca-codigo', ''); nata.msgs.pop(); $('#nata-txt').value = texto; nataPedeCodigo(true);
+          guarda('pes-nata-codigo', ''); nata.msgs.pop(); $('#nata-txt').value = texto; nataPedeCodigo(true);
           $('#nata-cod-in').setCustomValidity(''); $('#nata-cod-in').placeholder = 'Código incorreto. Tente de novo';
           return;
         }
@@ -6270,15 +6351,18 @@ window.iniciarPainel = function () {
     nataHeroiMontar();
     window.addEventListener('resize', function () { nataAjustaPalco(); nataCabe(); });
     $('#nata-heroi').onclick = nataAproxima;
-    $$('.nata-app').forEach(function (b) { b.onclick = function () { nataApp(b); }; });
+    $$('.nata-app[data-app]').forEach(function (b) { b.onclick = function () { nataApp(b); }; });
     $('#dlg-app-x').onclick = function () { $('#dlg-app').close(); };
+    $('#nata-app-reg').onclick = abreRegistro;
+    $('#dlg-reg-x').onclick = function () { $('#dlg-reg').close(); };
+    $('#dlg-reg').addEventListener('click', function (e) { if (e.target === this) this.close(); });
     $('#dlg-app').addEventListener('click', function (e) { if (e.target === this) this.close(); });   // clique fora fecha
     $('#nata-zoom').onclick = nataAfasta;
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nataZoom.aberto) { e.preventDefault(); nataAfasta(); } });
     $('#nata-cod').onsubmit = function (e) {
       e.preventDefault();
       var v = $('#nata-cod-in').value.trim(); if (!v) return;
-      guarda('pes-presenca-codigo', v); $('#nata-cod-in').value = ''; nataPedeCodigo(false);
+      guarda('pes-nata-codigo', v); $('#nata-cod-in').value = ''; nataPedeCodigo(false);
       var pend = $('#nata-txt').value; if (pend.trim()) nataEnvia(pend); else $('#nata-txt').focus();
     };
     $('#nata-nova').onclick = function () { if (nata.ocupado) return; nataNovaSessao(); nataDesenha(false); $('#nata-txt').focus(); };
