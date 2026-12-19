@@ -1,2 +1,2 @@
-/* Painel PES 2.0 · indicadores.js · gerado pelo n8n em 16/12/2026, 10:36:03 */
-window.PES_METAS = {"anos":{"2026":{"informados":{"receita":1777.02}}},"atualizado_em":"2026-12-16","receita_fonte":"automático (API de inscrições)"};
+/* Painel PES 2.0 · indicadores.js · gerado pelo n8n em 19/12/2026, 10:35:47 */
+window.PES_METAS = {"anos":{"2026":{"informados":{"receita":1777.02}}},"atualizado_em":"2026-12-19","receita_fonte":"automático (API de inscrições)"};
