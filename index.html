@@ -685,10 +685,17 @@ body.pes { background: var(--bg-grad); background-attachment: fixed; }
 .dlg-como .corpo-como { font-size: 13px; line-height: 1.6; color: var(--fg-2); }
 .dlg-como .corpo-como p { margin: 0 0 10px; }
 .dlg-como .corpo-como b { color: var(--fg); }
-.t-efa td:first-child { white-space: normal; min-width: 200px; }
+.t-efa td:first-child { white-space: normal; min-width: 220px; }
+.t-efa th.n, .t-efa td.n { white-space: nowrap; width: 1%; padding-left: 18px; font-variant-numeric: tabular-nums; }
 .t-efa tbody tr { cursor: pointer; }
-.t-efa tbody tr[aria-selected="true"] > td { background: var(--accent-soft); }
-.t-efa tbody tr[aria-selected="true"] > td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.t-efa tbody tr:hover > td { background: var(--accent-soft); }
+.t-efa tbody tr:focus-visible { outline: none; }
+.t-efa tbody tr:focus-visible > td { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.t-dc th.n, .t-dc td.n { white-space: nowrap; width: 1%; padding-left: 18px; font-variant-numeric: tabular-nums; }
+.t-dc td:first-child { white-space: normal; min-width: 240px; }
+.t-dc tbody tr[aria-selected="true"] > td { background: var(--accent-soft); }
+.t-dc tbody tr[aria-selected="true"] > td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+@media (max-width: 1240px) { .so-largo { display: none !important; } }
 .t-efa .ef-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; font-size: 11px; color: var(--muted); }
 .t-efa .traz { font-weight: 600; }
 .t-efa .traz.pos { color: #00F0B4; }
@@ -724,6 +731,40 @@ body.pes { background: var(--bg-grad); background-attachment: fixed; }
 .ef-item .val { grid-row: 1 / 3; grid-column: 3; text-align: right; font: 600 17px/1.1 var(--f-display); color: #00F0B4; }
 .ef-item .val small { display: block; font-family: inherit; font-size: 10.5px; font-weight: 500; color: var(--muted); }
 @media (max-width: 1080px) { .ef-grade { grid-template-columns: minmax(0, 1fr); } .ef-div { grid-template-rows: auto auto; } }
+
+/* ----- Detalhe de uma atividade dentro de Divulgações ----- */
+/* coluna em flex: cada painel fica do tamanho do seu conteúdo e a página é que rola */
+.dc { display: flex; flex-direction: column; gap: var(--gap); min-height: 0; overflow-y: auto; overflow-x: hidden; padding-right: 4px; }
+.dc > .painel { flex: 0 0 auto; }
+.dc-topo > header { margin-bottom: 4px; }
+.dc-volta { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: transparent; color: var(--fg-2); border-radius: 999px;
+  padding: 6px 13px 6px 9px; font: 600 12.5px var(--f-display); cursor: pointer; transition: color .18s, border-color .18s, background .18s; }
+.dc-volta:hover { color: var(--fg); border-color: var(--accent); background: var(--accent-soft); }
+.dc-volta svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.dc-topo h2 { font: 600 19px/1.3 var(--f-display); margin: 2px 0 6px; }
+.dc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 12.5px; color: var(--fg-2); margin: 0 0 12px; }
+.dc-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r-sm); overflow: hidden; }
+.dc-kpis > div { background: var(--panel-sub); padding: 10px 13px; }
+.dc-kpis .rot { font: 600 11px/1.3 var(--f-text); letter-spacing: .04em; text-transform: uppercase; color: var(--fg-2); margin-bottom: 3px; }
+.dc-kpis .val { font: 700 22px/1.1 var(--f-display); }
+.dc-kpis .ctx { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+/* o painel do gráfico segue o flex do .painel: o corpo tem altura fixa e a legenda fica abaixo */
+.dc-graf .corpo { flex: 0 0 auto; height: clamp(240px, 30vh, 360px); }
+.dc-graf .g { width: 100%; height: 100%; }
+.dc-graf .g svg { display: block; width: 100%; height: 100%; }
+.dc-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 11.5px; color: var(--fg-2); }
+.dc-leg span { display: inline-flex; align-items: center; gap: 6px; }
+.dc-leg i { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--accent)); }
+/* em tela estreita a tabela rola na horizontal dentro do painel, nunca a página */
+.dc-tab .corpo { overflow-x: auto; overflow-y: auto; max-height: none; }
+.dc-tab .t-dc { min-width: 620px; }
+.dc-tab .corpo.tem-mais::after { display: none; }
+.t-dc td .dc-cv { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.t-dc .semb { font-size: 11.5px; color: var(--muted); }
+.t-dc tr.fim td { color: var(--fg-2); }
+.dc-marca { cursor: pointer; }
+.dc-marca:focus-visible rect.alvo { stroke: var(--accent); stroke-width: 2; }
+@media (max-width: 760px) { .dc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dc-topo h2 { font-size: 16.5px; } }
 /* Acervo de palestrantes */
 .q-pal { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(290px, 1fr); gap: var(--gap); }
 .q-pal > .painel { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
@@ -1352,21 +1393,15 @@ tr.grupo:hover td.abrir svg, tr.sel td.abrir svg { stroke: var(--accent); transf
    Qualidade › Interno: avaliação das áreas do Sindusfarma sobre o PES
    ===================================================================== */
 /* item filho no menu, ligado à Qualidade por um traço */
-.navbtn.nav-sub { font-size: 11px; }
-.navbtn.pai-ativo { color: var(--fg); }
-@media (min-width: 761px) {
-  .rail .navbtn.nav-sub { width: calc(100% - 20px); margin: -2px 0 2px 20px; padding: 8px 12px; font-size: 13px; gap: 10px; border-radius: 12px; }
-  .rail .navbtn.nav-sub svg { width: 17px; height: 17px; }
-  .rail .navbtn.nav-sub::after { content: ""; position: absolute; left: -9px; top: -6px; height: calc(50% + 6px); width: 8px; pointer-events: none;
-    border-left: 1.5px solid var(--line-strong); border-bottom: 1.5px solid var(--line-strong); border-bottom-left-radius: 8px; }
-  .rail .navbtn.nav-sub[aria-current="page"]::before { left: -32px; }
-  :root[data-menu="recolhido"] .rail .navbtn.nav-sub { width: 40px; margin: -2px auto 2px; padding: 9px 0; }
-  :root[data-menu="recolhido"] .rail .navbtn.nav-sub::after { display: none; }
-  :root[data-menu="recolhido"] .rail .navbtn.nav-sub[aria-current="page"]::before { left: -16px; }
-}
-@media (max-width: 760px) { .navbtn.nav-sub { display: none; } }   /* barra inferior do celular já está cheia: Interno abre por #interna */
 
-.pg-interna { grid-template-rows: auto auto minmax(0, 1fr); }
+/* O Interno rola como página única: as faixas crescem com o conteúdo e nenhum painel
+   tem rolagem própria, para não existirem duas barras disputando a mesma tela. */
+.pg-interna { grid-template-rows: auto auto auto; overflow-y: auto; overflow-x: hidden; padding-right: 4px; align-content: start; }
+.pg-interna .in-grid { grid-template-rows: none; }
+.pg-interna .in-tend { min-height: 330px; }
+.pg-interna .in-com { max-height: none; }
+.pg-interna .rolagem { overflow: visible; max-height: none; }
+.pg-interna .rolagem.tem-mais::after, .pg-interna .corpo.tem-mais::after { display: none; }
 .in-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr); grid-template-rows: minmax(0, 1.12fr) minmax(0, 1fr);
   gap: var(--gap); min-height: 0; min-width: 0; animation: entra .45s var(--ease) both; }
 .in-tend { grid-column: 1; grid-row: 1; }
@@ -1448,12 +1483,6 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
   .in-com { max-height: 640px; min-height: 320px; }
 }
 @media (max-width: 760px) { .in-duo { grid-template-columns: minmax(0, 1fr); } }
-/* Interno em telas baixas (notebook com zoom): os painéis mantêm uma altura mínima legível e a
-   página rola por dentro, em vez de espremer o gráfico e cortar a composição das notas */
-@media (min-width: 1181px) and (max-height: 760px) {
-  .pg-interna { overflow-y: auto; overflow-x: hidden; padding-right: 4px; }
-  .pg-interna .in-grid { grid-template-rows: minmax(240px, 1.12fr) minmax(250px, 1fr); }
-}
 @media (max-width: 1500px) {
   .in-nps-leg div { padding: 7px 8px; }
   .in-nps-leg span { font-size: 10.5px; gap: 4px; }
@@ -1740,7 +1769,7 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
 .pg-nata { grid-template-rows: minmax(0, 1fr); }
 :root { --nata-cabeca: url("data:image/webp;base64,UklGRpYZAABXRUJQVlA4WAoAAAAQAAAAbwAAbwAAQUxQSMcFAAAB8IVt2/Fm27atOy7btm3btm3btm3btm3btu2myb7v2zKQNFebHBm6MUXEBPxMb629RM/N1mMKkFO2HmElp6d/oGWuOis5FQCNPudGJz34DS1LysWqx0pOhebaB7cc5NQ86tx7NjCjuaRcrCqs5FRorr1304ErTBklOR8lp6Ut8fOGR9z2Xh+VWVKmufbeLQetOHlQc4iSNP2I8sfQoEwghcmW3/+Gd/6sBCB/csdhK08e1BxiHCZKCto/vzGJtqXBj+PEqGa/JqX7yjNnbDjjcGoOMXinAZ1eh+00wc/GngpyPsThdDSp66zMLkk+Bu/U2q2wlOQ0zEdW9tHwn8Ms8pLk3EifU7oucbofzju1GbUHrCunUX+E/bV4Tqyn2BS1IZmuN34YTU7tet1f7Fg5jfcHHKQb6OdWhSYXX64CMlsrtuX0HJwir6kbhX39L2Q+jHJS8CtTqITXo2vHKX4A5yhodhJ7TIMZv4/bNKxOs1QFFJb0oa1Rv4NLFLQwdXZZmWSU6eQVtcyPZpWQOF7DtjXeH3C1glaknx22IwGzyUetkzAq0coPqysO5DVDyVyvqI3pZ9sjSBjzaVitXqxQkQYbK7YxJ4lbFbUzNba7lIyxkDR/zQqVWQqrK7QKmpfEHYo6kBrb39diUTfBV2QqtNjfsysMsCgN7lLUifSz04sUjAX1IIlKLXw8unetlqHBvYq6iDr7foEBU25EomIT1ym0Wpk69ynqRhqc/jdAY6mvi1UNiXUUWqxJnQcVdB+5PGBNtdcxKrfY16N7J0WtT51H5fQ0pfxGa6OCMycoNG1GncclvUlhwEIVW+mb0nlFbUedp6T4STsVnbhYQVG7UudZaaRvK8+sNpXzUXtT5zlp7F8xLKcKI3GGQtRB1HlBmqSGUfFmv46rYXQkdV6SpjMyx69/WR9WWST21PA6jjqvSLNBYgPp5yor9vYwUadS53VpQSyz/HA7FKPCjTkUz6fOm07LUIyb3qDas500vC6mzltea5ABSrVhfHrQwzR4x7t1m3KhJxbeHUbHNvXCkozCO+ERjN5Z+GxkeqvxVu4tvbj0nP/DtJReA6WnlLza66QekkEj3knJ1hss8fX2USNcCORUKq8keHBCyUkLXv8nVZ9TgR/2kqLkvDTpZud9aVZhBrx7wHiSU7P3klYhVxjXHbn0sFLQwD4OM+z7lqsq87gkRae2ozYjVddifrjg9C+dj6+Qqylzk4IGMWi+nK2KSvl9UucHQ0GH0qiixJYKGlQXdCuN6mlwjaIG2fkRn6JRNYlXRvR+sOQ1+jM0qiXx4UTyGnyvUe4lW4U0eGMSeQ2lVzgLUlWUzENjKWhondNGP1ByFViCU4OChtoFTXI1WLYuswSfrCHn1YFBWvx+IGXrnpLh75PGUHDqSOelxa75C0jZusBKMvj1nOmkoI4NTpp8x0caQEm5WOdYSRngpd0mlIJTJ4cgafq9HvqVAUsZIis5Z5rTK8fMJyl4dbqPTtL4Kx3z0Ic/Zjr1j7cu3WI6SYpOXemjl6RpL/vLfnvh7TIkv3/x6v1XXXzqYmqO3qkjfYgx+BBi8G04Sav9BDTefyoPycNnHnvyHZ/8/fMhkkJw6kAXvNr1wUnBSZpmi0vrZDq375ilR5MUwpAFSZOtcdDFt959+xWHrDGpJO+lOY54rh8wACtDU3JO2TDg25s3GV9yfkic1wibP/wPA//98EZRWvGRAuRkdLKlAvxy5RKSl+R8iM3Btxekjd4Fcko555Qy8MLURwIpG51vOQOPzC/notp00Q0UNf4tkLMxsOXMT1imay0X+ud1Uph+tV2POvXY3VeeQlJoFTX/Z6TCvy0Y3d3PjZrqpLcSrfue3XFUeScpatU+EoNodHmxL8f5AMipuQCfbiZ5SatkMpWcz7FUjNZWElw/qryWr1GoaqP9knhpAvkahao2/nWDN0Z3GD00ca+Mnpo5jB5r1mv+ExEAVlA4IKgTAAAQRQCdASpwAHAAPj0aikOiIaEUSxZUIAPEtABR/4mGG+R83yyP4b8f8NGaTl36xPRv93nuAc8H9uv9V7Bf1k/YD3h/Rn/jP8J+QHyAf2r+wdZh6Ev7I+m3+43wh/1//sft17UX/twf7fr+Y+pX1V8Ufnb2y/uXuAf1/hJ6l8yv5N90f0v94/cv2b78fhRqEfj/8z/zX9j/b30Id3XZv0CPbD6n/nv73+6P+Y9L7/C9K/r9/p/cC/nn9P/0H9h/cT1hvD78Y/Xr4Av4//Uv9t/dv3V/1XyAf8n+d/zvqk/Qf8P/1v8l8Bn8r/qH+r/wn7w/5H///WX7QP3I9kH9iAX5R3jOHzYaluwZ6oiXhX5HAFCYnlAM3O9MMaqjZs+aS9+FcJOFdnFQwAYfyDyotAZnv/6gM/k1mR/TEqGJMyQU7L9w7D5M9+eljNWpOqMLArLQ66RdM26ErIMbkHkx0HLruqE9RVycV5gZ7W7zLhtN7kgbT43WvMeKBLq+/hTmKBnOR7AUKrqwRwIdJToGQaUlKlb92Fpba6+3E4z5TsiV/SNCqpaSNL7XwvZKsWyM0lvA3S5iI2C7kih2eThHfy0ZPcRdFgT2bDbC/S0Q7u/+Y9gBPadIAdP//nAYTniF6tvwKMk/JkzJuRGQOJDLy+JE0hGgfdj4v2F2111b4JA54YUG08J2bxRhsSjlcxeoBVaNDOibWMNVpI3e5w797z3viOqGapTVt4Z8iAc97u5kXIAA/v8J240d3Yg7+7Y0pBKbBvLQVxZq230GnTLI/g5g3gIgOoP6Lqw2PSWJTZ0bOBCwEr9FqY4SkZY5lKfNnFI5NBO0k9sa9ueYLSXZ/M3oZoHY9KKHHWEB7yW1IBST2ODKiTplqf4mdYbz0n4Ipp+b/oZd3wk37CATpKCQnyL8s6wFAfEph9Kq5dpB11Zsg1urzyagRXPl6r2H9K6bS1yoSVga1QMrWSwue3RjWL+wVtkq7OSXAuDsouzsjsZc35Z7CsphLHEk4VKefkdiANK4vNCZXbEJ93T4fVvdMfFvM8YStMocChFyyfLzobFgtHzrae3tQKRaJ239qnhAqZAz8lS9RxIR6jeSQ9CEXx154qeoAOB9afgW7RFH+wh7/7mNQ35unZFam+DRKggdQAgUHvCOqspuBdbeHWUg4SNlQGuzU2NiC/0XK4GgyUTmnfUNuknhHQwxp3IQY0lm1onpYI1V6a0rGr3Fjhi3bk8tvvnRr5e7PFIQLa1elyQp7g33UekH8bi/qL/C+ahgrwL79KWZrQQQlhDL712Asulw802mcjiR74yStKAFlrjKvfzDqgT5Ltfm0ByhqfJa4NyieexGlHqhLFph6pNyJCIvrgWyv9BuLzjDmctVa5BVXs5q2n10ruekjAimU3chx7s+O5CH6QdBocHWbAyKuEDlaqFO2sXuC0n7EFGsS0WSaRn2QJGdDVeycLWoS4XZuujoTDrc+lx1s7ETg1/hc/4cV7O0xp4rdwVSfxpk9IEct+W/mYSm5lqrbfDkhm4iXWpLK1BmIhXWNCyw+b2Vg3YbWv6Q+BHXkxcbCetRa+s+1jttWzcpip0QN/Iy7v6llIs6AUeSFSV+UR+O+VZjqMwZNnoA62ku2Wdn9Hf9l+TUoKx41yYwTuNLEp2eaMXKABx8RVOyGT92KZU18+KvYeVbsufp4GqehSr3+H0dY698TTu1eHQduAzBQKUE4lLmojbGH3TWJAH1OZE02I7j/37/4JfSA0EsXzE2AsQBkm+kgsHXlT7ViNGML3fiKVyIS12O6PlOgbt/3WVogggB07ubcZjLzYuW32SoAoA3llZZVa2otNaETCP9Nc5NUnRmEW8OQTI8MshGhU3FUJCFw0zlwr4UNRlodMw3nVLnvK8DcazIqCOlJ5Q6PIERpOA8HcCy00J0NqxULiXtriS0Jm073BRvqlo93jK6ABKLoiTx2McEjPRkXEBdhY0psR/DUUFr8E1a9IIAXAV2kPMtSqcbteeHoCCfu2WzK9cgjXmEK2/2ghh5PHeZs7IYvs4XWLUsHRodgZxHv/XQ+avqTpwcyU8QRu3I6hDhcgArV/j4Tv+zODLIFSCmfqJiBA6XzwB81Vql9MbBrSL3n//vcd+IzOW4seEVJqgleo7aKfPDer78yD9Gg4BPICzf8wdwaoP5lTU0MLjkDlVh3XSygjMQ3MfoJRC/0+PfufvnlQgjN3AyhPvvZqK1IoeI5iEY0Ocv1D4CV63k6UDg/arYQT5ezF+PHJGqNb0bnBqJQryA/idU+W/MWeH5Zo0ctxBb3vYc0s97uqCBPGDlH+Lp6mf7K1+8hXZ6KSExrJTcU0Pdb8Ul8x0MlhvNHy2pTO1Rl26MX2Qp+/9zKVHsNCbzYyrRSX+2gmw3Y4Moj8UUFn/hw7lwrvSbKb36YXYuydxL+axW9O/mmJjfEbBl7gJ7DcvjVLXAm2NBYstnjRN0xvlUkiB8oc/e99BgtPl9BRxa9tq9BZ3BwAktaFKxjuHPL4v4MWxkf1gqH8Itzsd6K6QMaBLqrlJp2bUL32SD8tj8/irFhL+ZQfj7G9MmtceMWvmx6vRTaKMTW9gpvJO304pdbD8oQYoC01TGj/Mx8sJ0BohjEU/krhodiZGw4sw6o0qhVOiQlVF6XRnaBpdYB0SGaFHRvraLs/A2nmVJE/s9TTbvlfqWjL/BPPH+JdWAwRQca1GSuwBai0xNGYuCyW3vbFTVkoSoMBBgARRSHufpJUFZv1FUVT1cqTqW+H+01nrCECnWsZ9t7llr2QX4la9rw72T0HKDLIrTUXGW96CYHEJCrwFKmvLDpZNbEEti0tzaoXUI5zeyB4oUKUUyyRbgEy/cb2c0s23MMCJzT05f8+VFEDlbJOwuEmuk7n5+PeAEIae7WeD4CM+u/HsvFy5tP7UsaUF4fOdnrWQBP0iO2cVggl7XM5dr5J0bEDJNraByHAiBQlqWXpGdBiGSzL4FiZXdqx9Fp/2ds0YPikbevKLBhH5i/GLJX8bYj8B8Qgy0Wx05h42QJDzg5WvwX/tyoER6DWw/u/4Pk9DWKT0/ykc+86ybjY3N2UiTauooEoLQKRmSHl4AWjb9hexxP2vv8Lz2o0Bkicn90tjdrpkcgx4zSbLQUE+6YV4rKMvcFxzS35jdj+rnV+vYqRR2piqg1S2lZlyJHs5D6+gKLuPIOPwFkbAZ5gAvaVA7gYR/L+ZvhWXDZpH6ar/B6zSQLxQ1SS9Z2cHUUdOo+h1hHtrHw2MTT2zXFmHa4InOo3tVVQ1wkmJjGtPWJoIChonRx1HdDlalhd2JaDZ0IffX6VhuInOYMYCjAP5siXVUNbtWehal3dBgu+LsttOgPCb0gl7oDoWI62g9l/oDkCMPuqk4VAfVZCX0BH5keZB4mzTp0+4Xu7C9311flMY/GEa9v/4B+80cG9ndLDYf/oUufdoHzSr+XP3Sru3aw1AJ4DUd9gF8kDz6dJYfRxGuK/GPF+Bv4W0POm/DmVsBcBwbz451QPYtF6uKcidzY8+Zcxy9atFNfIFjkOc5WxXPH+0m5A+8eYMIqbqbq0VFhB3tmlULVI3wr7zcEcbWhKf3aohi2Zddb6pqeSgITypNssFbzIq3IKMeZdiOmV7HUvFOuKLMOA+3SG15KcaNBAUUQCQFin7GP5i3EV+hAjmZZAQCSKP4Wxy37vdOJvCpWCHQU6HXHrt/5ahTR3AqfRmcC4TAmjA5yZS3Rry9UTgp8cHNZ2Yp96CFgqcNMQgM8ezhKdSBoy+UVzv+E/lTk2OVFzgytOAdy9KrYL0/fsgu/4B5xgcQWEInTyxTH2VnBOynftwnMH0Bh8YH25u6SseioHwscV0C4WQgScBPzadzCr2/N6EBf7WKCeWKsQvsYMnMQx6d0XY9PfI0y5lThoo0TEva2MdvN34Qmch8icI0Bet1USX2U0+ZPhKKl42uYezUnqXO8rrBGFUB8mAn2BviHp2ouX+DMGbYs+e2YDikfv1V7I3VHR0eWHesl3/+tYEO7AzFerMOOt1wEVB4l/PJlhJeMdyoHnodwLP8TxoYSp6m16lI8/2KXwS8laisCIdj3gPGsVl+OU6zh2DqZEJ5Tlpbt4SG/a8CSztGyZDIeUiYcZmmZEV/JdJduQdN9WyBw3CNtruVOD7HxS7GUiJRl3jerZHZZGlf3oh5oUtc/UnLzAcsbnamJLc1fJoBJZHcj3Nk0kdEZrU8METa5tybs6N/554Uw4SyqCQJJ50u3wLlt1CU7Kr0B+YkFT6gBan+xUP663VFA/MS1+sapI+nnkngrvkQZumU30BhWzogdHvk8tddcZr6Djhcdd5+L44pHUJxAUnQLzdkMNxzx5nvXwkofFeCJ6uplQH3oyvPCprBe71C/ckKss1uEYDUZAU6hloKoJAzFX5GLSXU0Nqnp4lJDg/3WXeOqpa4szm+SmjWSz8wPq//Alb/mnlffYDN0Ax78Fpdky+/1XqN4j19WtqDKn1pnjLP6HXWFcI7LvlfBvzqe1/iPbidkolERvYrr9J9TVSubYpdU5FBqiXgj2vWBu83GBBAP00QhgfYeFsLhPgCRnz1JtiaUbyQ970Myg00aFA3090ewyzNpegMyHAzv+cSSt76hdIfrgvBTwLLAmVOHAn9Sflga0c8MxxzvpuRYQYubPLvbkhNHXXjHrwuG4vP8PfMOSjMNYso5bsaKcTNi1s98OD6y2AT4260KOxVILLyeixDC5OFN1ZFLp30GSTtzkEMri2gvtIoJpF/7kdUFWz2EZgjeOe3xmcb+B0o2wRD8M3Who8c8PrKD59Jxo6yN8YlA5vXD4m7akscyuS6EDCkkPbwuVM7pdw6G1ZeOqOFoegPDnKjsg/6Fe57w26LnN13DuHHuKmJ85ktxM9cgIC3rkYJJ3cR5t5nizzsfQlQxY4VzeRRlELa/ZVtxDqYy4BUb2yDVa6WIkIsHI4/bR9cnVnlVaWpAWxG9xxr5OAV6TJ7HgKf//u8eC34inMCNwIlrpt1ZOJcVeq50dXRD26iJR9uRXTYfxk1tVC8mL1e118Muf3avYiQJ8X+XA2qPBbpYd0a92/qL2/TQNDldB+OKb/+WJjm8xk785/uNcLUTw3gu2MG9ksV0yx3hpXoPDXxrNEv7czi5wlUdglK8YM57MOk9niWhXX33ixv1O8Nv5kmIewEF1clEiZBRyZcaeYSxrZZFP4kYqj9SMp1XoUeE31XoifejMzDBMo9/44ykM6haudX3+KMZKLQR4TE1ZnnGST4L0JKzAAnNq2ekseeq5mZko6ZLWs7ZV6MioDo7biyTvPF0fxpTqw1cIlk/+WCdmKPw1gissB3/iuL4CEDNjmV5hYFrfB1StVm1Z6dVGNYLinvB5sZ/rEHU85UjK22PrAmf8jarDC3CO6i5CP4020aF6B8Z+2qKa7BSFasUUGy+fJJe0Q1wqcNptFenwDPiGdXF7JpoS5R6wuG6BLSpJ7LnIQh5jFa2oO9R7JMnZzn4IlZLvLy9HAHGv8SJGgkdjyjvXd3+HbDnqsRQgWK5aHoz4tymDUzxnk4e5rbwvNGwfi7J2j5qPVPEOEl/b404zTeJOzEszcdM5pkn9y+8QKIyiigqNZYuuRi11ZSUa+AWA0od/U/feDcx4S0bF1n43RzibaRIZjOzkBqNd8oT3H1oazSdEQBxW/cXnJSCGaLASXpkz1qKuiXB6CQvN0XVUtvRa067b9X3v/fq4AIfrH0QaTu/+7IFlioo8EAPkaXd8ToyxaCTOGI/8Y8qYckdZKuz1MJWDUKxMCFXvTtanbK2O95zPY3KsO/GByWQOaRdzrTIGt6WRWHoMBVu1Mg4Q3IqDlKpB02AupPQ1XloJpcNHQb1SBk2idVULwqgDDf9N0Zh8yBeLjggmeP+0CjHteYCra6TgrWxUDE62/ljJk46MHkcOdfj46OjZHXkepPPYGD/sR2oG/KBUuj6r3lPxLXCJSxPlrVW3Eff1x5NorSmueuMi30VMogObT0V29KznQIRYsvo8uSLPmvTTS7D8kHdcGPaslYrp6yxql+xpFKQ+nBqpnIWcxAbo1hUCmrRiquonLELrECwsve0ZGktVissOL60v1TXz8Twzf3guH5rH9gtMBQ31MseKqBQBM5f2l7Wm/R1Vbj7Fzct6al1XhJJpuqn0kIRQ6HGNaIRz6yDkR7zWknwhmv5mfGHFzSy/6R7/Fr+9X0K/n8K3tIanUIq31BIhuromtqCKvq4/CkZiE/cr1pkOgKevkqKevcAx8U3U7fxFB/0e/zKEFCJiW/AWdvO6WjZV8F8UMUzCKuFJdFfGe/tZOjE/5GM99fDCZtT2zk0HpEpgZaUOBhBF+sBEEcLXVhzram0Izh9lxT++nzSmF3uI5UvRxLZn1dPaDICKdaxVuRZL+QByQg3mE3Oe8DJ3y5gzUMqSoLTXZO8oZ3H7wCIx2WB11KRtcr8vOe/5uCQZJm6Zs5t/9JTkTt/P3+3C4qb5nYZa5LTahiG2TDkDqr39UxUURRN1Cv0KB1ukeX9H9T9rasb6Hga5WTyXwl/LiwaF301xzn6/NHinOf+NQLEQ4YDspXaCvTczrGQFfzMMt+rt/H5HJjR/vweY0PuN/5wI5g/7UaB9zZmm2A0YExDkQNKaWZZtYUZAaJLC96oT2166HLfFuAs+Fmk0UniPadnoGoIB+U8bEgIAAA"); }
 .nata-av { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--nata-cabeca) center / cover no-repeat, linear-gradient(140deg, #00F0B4, #00B9F2);
-  box-shadow: 0 0 0 1.5px rgba(0, 240, 180, .55), 0 0 12px rgba(0, 240, 180, .35); }
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--natta-cor, #00F0B4) 70%, transparent), 0 0 12px color-mix(in srgb, var(--natta-cor, #00F0B4) 45%, transparent); }
 .rail .navbtn .nata-av { width: 26px; height: 26px; }
 .nata-chat { position: relative; padding: 18px 20px 12px; gap: 10px; min-height: 0; }
 .nata-nova { align-self: flex-end; flex: none; height: 30px; padding: 0 14px; font-size: 12.5px; margin-bottom: -2px; }
@@ -1756,6 +1785,26 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
 .nata-msgs .bolha code { font-size: 12.5px; padding: 1px 5px; border-radius: 6px; background: var(--accent-soft); }
 .nata-msgs .msg.erro .bolha { border-color: rgba(255, 120, 120, .45); color: var(--fg-2); }
 #nata-form textarea, #nata-form textarea:focus { border: 0; background: transparent; box-shadow: none; outline: none; border-radius: 0; }
+/* anexos do chat */
+.nata-clipe { flex: none; align-self: flex-end; display: grid; place-items: center; width: 36px; height: 36px; margin: 0 2px 1px 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--fg-2); cursor: pointer; transition: color .18s, background .18s; }
+.nata-clipe:hover { color: var(--accent); background: var(--accent-soft); }
+.nata-clipe[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.nata-clipe svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.nata-anexo { display: flex; align-items: flex-start; gap: 10px; padding: 9px 11px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-sub); }
+.nata-anexo .ic { flex: none; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font: 700 10px var(--f-display); }
+.nata-anexo .txt { min-width: 0; flex: 1; }
+.nata-anexo .nm { display: block; font: 600 12.5px var(--f-display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nata-anexo .st { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+.nata-anexo[data-st="erro"] { border-color: var(--laranja); }
+.nata-anexo[data-st="erro"] .ic { background: rgba(255, 143, 28, .16); color: var(--laranja); }
+.nata-anexo[data-st="erro"] .st, .nata-anexo[data-st="parcial"] .st { color: var(--laranja); }
+.nata-anexo .x { flex: none; border: 0; background: transparent; color: var(--fg-2); cursor: pointer; padding: 2px; line-height: 0; border-radius: 6px; }
+.nata-anexo .x:hover { color: var(--fg); background: var(--accent-soft); }
+.nata-anexo .x svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.msg .anexo-sel { display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 6px; margin-top: 8px; padding: 4px 10px; border-radius: 999px;
+  background: rgba(4, 32, 63, .16); font-size: 11.5px; line-height: 1.4; }
+.msg .anexo-sel b { font-weight: 600; }
 .nata-cod { display: grid; gap: 10px; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--line-strong); background: var(--panel-sub); font-size: 13px; color: var(--fg-2); }
 .nata-cod[hidden] { display: none; }
 .nata-cod div { display: flex; gap: 10px; }
@@ -1777,7 +1826,15 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
 .nata-sombra { flex: none; width: 52%; height: 14px; margin-top: 2px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 6, 30, .55), transparent); }
 /* o boneco (camadas da arte + rosto desenhado ao vivo), em px da arte original 864×1152 */
 .nata-rig { position: absolute; left: 0; top: 0; width: 864px; height: 1152px; transform-origin: 0 0; pointer-events: none;
-  --ground: #F3F7FA; --main: #1B2A4E; --second: #0F1A33; --accent: #2EE6C5; --glow: #9AF7E6; }
+  --ground: #F3F7FA; --main: #1B2A4E; --second: #0F1A33; --accent: var(--natta-cor, #2EE6C5); --glow: var(--natta-cor-clara, #9AF7E6); }
+/* personalização do avatar: fica só neste navegador (localStorage) e não é enviada a lugar nenhum */
+:root[data-natta-cor="menta"] { --natta-cor: #2EE6C5; --natta-cor-clara: #9AF7E6; }
+:root[data-natta-cor="azul"] { --natta-cor: #39B8FF; --natta-cor-clara: #AEE4FF; }
+:root[data-natta-cor="violeta"] { --natta-cor: #B38CFF; --natta-cor-clara: #E2D3FF; }
+:root[data-natta-cor="ambar"] { --natta-cor: #FFC56E; --natta-cor-clara: #FFE6BE; }
+:root[data-natta-cor="coral"] { --natta-cor: #FF8F7A; --natta-cor-clara: #FFD2C8; }
+:root[data-natta-aura="sem"] .nata-heroi::before { opacity: 0; }
+:root[data-natta-aura="sem"] .vis-previa { background: var(--panel-sub); }
 .nata-rig img, .nata-rig svg, .nata-rig .nata-part { position: absolute; display: block; max-width: none; }
 .nata-dica { position: absolute; left: 50%; bottom: 0; translate: -50% 0; white-space: nowrap; font-size: 11.5px; color: var(--fg-2); padding: 4px 11px; border-radius: 999px;
   border: 1px solid var(--line); background: rgba(0, 45, 120, .35); opacity: .75; transition: opacity .3s, border-color .3s; }
@@ -1829,6 +1886,20 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
 .dlg-app-dica { margin: 12px 0 0; font-size: 11.5px; color: var(--fg-2); text-align: center; }
 @keyframes dlg-app-abre { from { opacity: 0; scale: .94; } to { opacity: 1; scale: 1; } }
 .dlg-reg { width: min(620px, calc(100vw - 32px)); }
+.dlg-vis { width: min(520px, calc(100vw - 32px)); }
+.dlg-vis .corpo { display: grid; gap: 14px; }
+.vis-previa { display: grid; place-items: center; height: 190px; border-radius: 16px; border: 1px solid var(--line); overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--natta-cor, #00F0B4) 14%, transparent), transparent 62%), var(--panel-sub); }
+.vis-previa .nata-corpo { --h: 170px; position: relative; width: 170px; height: 170px; }
+.vis-campo { border: 0; padding: 0; margin: 0; }
+.vis-campo legend { padding: 0; margin-bottom: 7px; font: 600 11px/1 var(--f-text); letter-spacing: .06em; text-transform: uppercase; color: var(--fg-2); }
+.vis-cores { display: flex; flex-wrap: wrap; gap: 8px; }
+.vis-cor { width: 38px; height: 38px; border-radius: 50%; border: 2px solid transparent; background: var(--c); cursor: pointer; padding: 0;
+  box-shadow: 0 0 0 1px var(--line); transition: transform .16s, box-shadow .16s; }
+.vis-cor:hover { transform: scale(1.08); }
+.vis-cor[aria-checked="true"] { border-color: var(--panel-solid); box-shadow: 0 0 0 2px var(--fg); }
+.vis-nota { margin: 8px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+.vis-rodape { display: flex; justify-content: flex-end; border-top: 1px solid var(--line); padding-top: 12px; }
 .dlg-reg header .nata-av { width: 42px; height: 42px; }
 .dlg-reg .corpo { max-height: min(56vh, 460px); overflow: auto; margin: 0 -4px; padding: 0 4px; }
 .reg-filtros { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
@@ -2284,10 +2355,6 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
       <span class="rot-nav">Qualidade</span>
     </button>
-    <button class="navbtn nav-sub" data-pg="interna" type="button" title="Qualidade · Interno">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9.5L12 4l8 5.5V20"/><path d="M9.5 20v-5.5h5V20"/><path d="M3 20h18"/></svg>
-      <span class="rot-nav">Interno</span>
-    </button>
     <button class="navbtn" data-pg="publico" type="button" title="Público">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M15.2 14.2c2.6-.4 4.7 1.2 5.3 4.3"/></svg>
       <span class="rot-nav">Público</span>
@@ -2445,8 +2512,7 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
             <div class="corpo rolagem"><table class="tabela t-efa" id="t-efa"></table></div>
           </div>
           <aside class="painel ef-lado">
-            <header><h2 id="ef-lado-tit">Inscrições trazidas por tipo</h2>
-              <button type="button" class="limpar" id="ef-lado-x" hidden>Ver todas</button></header>
+            <header><h2 id="ef-lado-tit">Média por canal, no período</h2></header>
             <div class="corpo rolagem" id="ef-lado"></div>
           </aside>
         </div>
@@ -2456,6 +2522,29 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
               <button type="button" data-ef-dim="area" aria-pressed="true">Área</button><button type="button" data-ef-dim="formato" aria-pressed="false">Formato</button>
               <button type="button" data-ef-dim="modelo" aria-pressed="false">Modelo</button><button type="button" data-ef-dim="antecedencia" aria-pressed="false">Antecedência</button></div></div></header>
           <div class="corpo rolagem"><table class="tabela t-ef" id="t-ef"></table></div>
+        </div>
+      </div>
+
+      <!-- ===== Detalhe de uma atividade: evolução das inscrições e marcos das divulgações ===== -->
+      <div class="dc" id="div-curso" hidden>
+        <div class="painel dc-topo">
+          <header>
+            <button type="button" class="dc-volta" id="dc-volta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar para a lista</button>
+            <div class="dir"><button type="button" class="btn-como" id="dc-como" aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".9" fill="currentColor" stroke="none"/></svg>Como é calculado</button></div>
+          </header>
+          <h2 id="dc-titulo"></h2>
+          <p class="dc-meta" id="dc-meta"></p>
+          <div class="dc-kpis" id="dc-kpis"></div>
+        </div>
+        <div class="painel dc-graf">
+          <header><h2>Inscrições acumuladas e marcos das divulgações</h2><span class="nota" id="dc-graf-nota"></span></header>
+          <div class="corpo"><div class="g" id="g-dc"></div></div>
+          <div class="dc-leg" id="dc-leg"></div>
+        </div>
+        <div class="painel dc-tab">
+          <header><h2>Linha do tempo das divulgações</h2><span class="nota" id="dc-tab-nota"></span></header>
+          <div class="corpo rolagem"><table class="tabela t-dc" id="t-dc"></table></div>
         </div>
       </div>
     <aside class="gaveta leitura" id="gav-div" aria-label="Leitura das divulgações">
@@ -2783,6 +2872,7 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
                 <button type="button" class="nata-app" data-app="jotform" aria-haspopup="dialog"><span class="logo"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 30"><path d="M7.47266 28.5098C8.03906 29.0589 7.6388 29.9996 6.83452 29.9996H1.80114C0.808059 29.9996 0 29.2163 0 28.2536V23.3741C0 22.5944 0.970426 22.2064 1.53682 22.7555L7.47266 28.5098Z" fill="#0A1551"/><path d="M15.3409 28.8897C13.851 27.4096 13.851 25.0097 15.3409 23.5295L20.718 18.1875C22.2079 16.7073 24.6235 16.7073 26.1134 18.1875C27.6033 19.6677 27.6033 22.0676 26.1134 23.5478L20.7363 28.8897C19.2464 30.3699 16.8308 30.3699 15.3409 28.8897Z" fill="#FFB629"/><path d="M1.135 15.4667C-0.354897 13.9865 -0.354896 11.5867 1.135 10.1065L10.184 1.11014C11.6739 -0.370046 14.0895 -0.370048 15.5794 1.11014C17.0693 2.59033 17.0693 4.99019 15.5794 6.47038L6.5304 15.4667C5.0405 16.9469 2.6249 16.9469 1.135 15.4667Z" fill="#0099FF"/><path d="M8.5324 21.8782C7.0425 20.398 7.0425 17.9982 8.5324 16.518L20.7592 4.37085C22.2491 2.89067 24.6647 2.89066 26.1546 4.37085C27.6445 5.85104 27.6445 8.2509 26.1546 9.73109L13.9278 21.8782C12.4379 23.3584 10.0223 23.3584 8.5324 21.8782Z" fill="#FF6100"/></svg></span><b>Jotform</b></button>
                 <button type="button" class="nata-app" data-app="auditoria" aria-haspopup="dialog"><span class="logo"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 250"><path fill="#161614" d="M128.001 0C57.317 0 0 57.307 0 128.001c0 56.554 36.676 104.535 87.535 121.46c6.397 1.185 8.746-2.777 8.746-6.158c0-3.052-.12-13.135-.174-23.83c-35.61 7.742-43.124-15.103-43.124-15.103c-5.823-14.795-14.213-18.73-14.213-18.73c-11.613-7.944.876-7.78.876-7.78c12.853.902 19.621 13.19 19.621 13.19c11.417 19.568 29.945 13.911 37.249 10.64c1.149-8.272 4.466-13.92 8.127-17.116c-28.431-3.236-58.318-14.212-58.318-63.258c0-13.975 5-25.394 13.188-34.358c-1.329-3.224-5.71-16.242 1.24-33.874c0 0 10.749-3.44 35.21 13.121c10.21-2.836 21.16-4.258 32.038-4.307c10.878.049 21.837 1.47 32.066 4.307c24.431-16.56 35.165-13.12 35.165-13.12c6.967 17.63 2.584 30.65 1.255 33.873c8.207 8.964 13.173 20.383 13.173 34.358c0 49.163-29.944 59.988-58.447 63.157c4.591 3.972 8.682 11.762 8.682 23.704c0 17.126-.148 30.91-.148 35.126c0 3.407 2.304 7.398 8.792 6.14C219.37 232.5 256 184.537 256 128.002C256 57.307 198.691 0 128.001 0m-80.06 182.34c-.282.636-1.283.827-2.194.39c-.929-.417-1.45-1.284-1.15-1.922c.276-.655 1.279-.838 2.205-.399c.93.418 1.46 1.293 1.139 1.931m6.296 5.618c-.61.566-1.804.303-2.614-.591c-.837-.892-.994-2.086-.375-2.66c.63-.566 1.787-.301 2.626.591c.838.903 1 2.088.363 2.66m4.32 7.188c-.785.545-2.067.034-2.86-1.104c-.784-1.138-.784-2.503.017-3.05c.795-.547 2.058-.055 2.861 1.075c.782 1.157.782 2.522-.019 3.08m7.304 8.325c-.701.774-2.196.566-3.29-.49c-1.119-1.032-1.43-2.496-.726-3.27c.71-.776 2.213-.558 3.315.49c1.11 1.03 1.45 2.505.701 3.27m9.442 2.81c-.31 1.003-1.75 1.459-3.199 1.033c-1.448-.439-2.395-1.613-2.103-2.626c.301-1.01 1.747-1.484 3.207-1.028c1.446.436 2.396 1.602 2.095 2.622m10.744 1.193c.036 1.055-1.193 1.93-2.715 1.95c-1.53.034-2.769-.82-2.786-1.86c0-1.065 1.202-1.932 2.733-1.958c1.522-.03 2.768.818 2.768 1.868m10.555-.405c.182 1.03-.875 2.088-2.387 2.37c-1.485.271-2.861-.365-3.05-1.386c-.184-1.056.893-2.114 2.376-2.387c1.514-.263 2.868.356 3.061 1.403"/></svg></span><b>Auditoria</b></button>
                 <button type="button" class="nata-app faixa" id="nata-app-reg" aria-haspopup="dialog"><span class="logo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.5v4.8l3.2 1.9"/><circle cx="12" cy="12" r="8.2"/><path d="M3.9 12H2m20 0h-1.9"/></svg></span><b>Ver o registro de pedidos da equipe</b></button>
+                <button type="button" class="nata-app faixa" id="nata-app-vis" aria-haspopup="dialog"><span class="logo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg></span><b>Personalizar o visual do NATTA</b></button>
               </div>
             </div>
             </div>
@@ -2792,11 +2882,16 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
           <label for="nata-cod-in">Para conversar com o NATTA, informe o <b>seu código pessoal</b> do PES. É ele que identifica quem pediu cada coisa no registro. Fica salvo só neste navegador.</label>
           <div><input type="password" id="nata-cod-in" placeholder="Seu código pessoal" required><button type="submit" class="btn-acao">Liberar</button></div>
         </form>
+        <div class="nata-anexo" id="nata-anexo" hidden></div>
         <form class="chat-form" id="nata-form" autocomplete="off">
+          <button type="button" class="nata-clipe" id="nata-clipe" aria-label="Anexar PDF ou Excel" title="Anexar PDF ou planilha Excel (até 10 MB)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5 12.2 19.3a4.6 4.6 0 0 1-6.5-6.5l7.8-7.8a3.1 3.1 0 1 1 4.4 4.4l-7.8 7.8a1.6 1.6 0 0 1-2.2-2.2l7.1-7.1"/></svg>
+          </button>
+          <input type="file" id="nata-arq" accept=".pdf,.xlsx,.xls,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden>
           <textarea id="nata-txt" rows="1" maxlength="1500" placeholder="Pergunte ao NATTA…" aria-label="Mensagem para o NATTA"></textarea>
           <button type="submit" id="nata-enviar">Enviar</button>
         </form>
-        <p class="nata-aviso">O NATTA consulta o sistema e o site do Sindusfarma e pode errar. Confira antes de repassar algo importante.</p>
+        <p class="nata-aviso">O NATTA consulta o sistema e o site do Sindusfarma e pode errar. Confira antes de repassar algo importante. Anexos: PDF ou Excel, um por vez, até 10&nbsp;MB. O arquivo é lido aqui no seu navegador e não sai dele: só o texto extraído segue para o n8n e para o modelo de IA, junto com a sua pergunta.</p>
       </div>
     </section>
   </main>
@@ -2816,6 +2911,32 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
   </div>
 
   <!-- ===================== Como o efeito das divulgações é calculado ===================== -->
+  <!-- ===================== Visual do NATTA, por navegador ===================== -->
+  <dialog class="dlg-app dlg-vis" id="dlg-vis" aria-labelledby="dlg-vis-tit">
+    <header><span class="nata-av" aria-hidden="true"></span><div><h2 id="dlg-vis-tit">Visual do NATTA</h2><p>Vale só neste navegador. Quem abrir o painel em outro computador continua vendo o padrão.</p></div>
+      <button class="fechar" type="button" id="dlg-vis-x" aria-label="Fechar"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1 1 11"/></svg></button></header>
+    <div class="corpo">
+      <div class="vis-previa"><span class="nata-corpo" id="vis-previa" aria-hidden="true"></span></div>
+      <fieldset class="vis-campo"><legend>Cor do visor e do brilho</legend>
+        <div class="vis-cores" id="vis-cores" role="radiogroup" aria-label="Cor do visor e do brilho"></div>
+      </fieldset>
+      <fieldset class="vis-campo"><legend>Expressão</legend>
+        <div class="seg" role="radiogroup" id="vis-expr" aria-label="Expressão">
+          <button type="button" data-vis-expr="alegre" role="radio">Alegre</button><button type="button" data-vis-expr="neutra" role="radio">Neutra</button></div>
+      </fieldset>
+      <fieldset class="vis-campo"><legend>Brilho em volta</legend>
+        <div class="seg" role="radiogroup" id="vis-aura" aria-label="Brilho em volta">
+          <button type="button" data-vis-aura="com" role="radio">Com brilho</button><button type="button" data-vis-aura="sem" role="radio">Sem brilho</button></div>
+      </fieldset>
+      <fieldset class="vis-campo"><legend>Animação</legend>
+        <div class="seg" role="radiogroup" id="vis-anima" aria-label="Animação">
+          <button type="button" data-vis-anima="completa" role="radio">Completa</button><button type="button" data-vis-anima="suave" role="radio">Suave</button><button type="button" data-vis-anima="parada" role="radio">Parada</button></div>
+        <p class="vis-nota" id="vis-nota-mov" hidden>O seu sistema está com <b>movimento reduzido</b> ligado, então o NATTA fica parado de qualquer jeito.</p>
+      </fieldset>
+      <div class="vis-rodape"><button type="button" class="limpar" id="vis-padrao">Restaurar o padrão</button></div>
+    </div>
+  </dialog>
+
   <!-- ===================== Registro: quem pediu o quê ao NATTA ===================== -->
   <dialog class="dlg-app dlg-reg" id="dlg-reg" aria-labelledby="dlg-reg-tit">
     <header><span class="nata-av" aria-hidden="true"></span><div><h2 id="dlg-reg-tit">Registro de pedidos</h2><p id="dlg-reg-sub">O que a equipe pediu ao NATTA</p></div>
@@ -3850,7 +3971,7 @@ window.iniciarPainel = function () {
     f: { status: 'todos', modelo: 'todos', formato: 'todos', area: 'todos', ano: ANO_ATUAL },
     evo: false, ref: 'ultima',
     sortA: { col: 'agenda', dir: 1 },
-    d: { detalhe: null, per: '30', tipos: new Set(Object.keys(C.TIPOS)), curso: 'todos', vista: 'lista', efDim: 'area', efCurso: null },
+    d: { detalhe: null, per: '30', tipos: new Set(Object.keys(C.TIPOS)), curso: 'todos', vista: 'lista', efDim: 'area', efDetalhe: null },
     sortD: { col: 'proxima', dir: 1 },
     abertos: new Set(),
     c: { preset: 'mes', grupo: 'formato', a: null, b: null },
@@ -4319,11 +4440,12 @@ window.iniciarPainel = function () {
       if (!prox.has(p.curso_id)) prox.set(p.curso_id, []); prox.get(p.curso_id).push(p);
     });
     tabelaDivulgacoes(efeito, at.porDiv, A.ds.filter(function (d) { return d.sem_atividade; }), prox, cursoSel);
-    var ef = estado.d.vista === 'efeito';
-    $('#pg-divulgacoes .area').hidden = ef; $('#div-efeito').hidden = !ef; $('#kpis-div').hidden = ef;
+    var ef = estado.d.vista === 'efeito', det = ef && estado.d.efDetalhe != null && IDX.porId.has(estado.d.efDetalhe);
+    if (ef && estado.d.efDetalhe != null && !det) estado.d.efDetalhe = null;
+    $('#pg-divulgacoes .area').hidden = ef; $('#div-efeito').hidden = !ef || det; $('#div-curso').hidden = !det; $('#kpis-div').hidden = ef;
     $('#dd-curso').hidden = ef;   // nesta seção a escolha da atividade é feita pela própria tabela
     $$('#pg-divulgacoes [data-vista-div]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-vista-div') === estado.d.vista)); });
-    if (ef) efeitoDivulgacoesView(J);
+    if (det) divCursoView(estado.d.efDetalhe); else if (ef) efeitoDivulgacoesView(J);
 
     var regras = avisoSerie(J.ini).concat(C.destaquesDivulgacoes(IDX, A.ds, at.porDiv).slice(0, 6));
     $('#ins-div').innerHTML = leituraNata('divulgacoes') + insightsHtml(regras, '');
@@ -4335,9 +4457,10 @@ window.iniciarPainel = function () {
   // Para cada divulgação e cada atividade dela: inscrições nos 3 dias a partir da divulgação, acima da média diária dos 7 dias anteriores.
   // Divulgações da mesma atividade com até 2 dias de diferença dividem o efeito. Só entram janelas completas e antes do início do curso.
   var EF_FAIXAS = [{ k: 'mais30', t: 'Mais de 30 dias antes', min: 31 }, { k: '15a30', t: '15 a 30 dias antes', min: 15 }, { k: '7a14', t: '7 a 14 dias antes', min: 7 }, { k: 'ate6', t: 'Até 6 dias antes', min: 0 }];
-  var EF_COMO = '<p>Para cada divulgação e cada atividade dela, contamos as <b>inscrições nos 3 dias a partir do envio</b> e descontamos o ritmo normal daquela atividade (a média diária dos 7 dias anteriores). O que sobra é a estimativa de <b>inscrições trazidas</b>.</p>' +
+  var EF_COMO = '<p>Para cada divulgação e cada atividade dela, contamos as <b>inscrições nos 3 dias a partir do envio</b> e descontamos o ritmo normal daquela atividade (a média diária dos 7 dias anteriores). O que sobra é o que chamamos de <b>acima do ritmo</b>.</p>' +
     '<p>Divulgações da mesma atividade com até 2 dias de diferença <b>dividem</b> o resultado entre si, para não contar a mesma inscrição duas vezes. Entram só janelas completas, antes do início do curso e a partir de {DESDE}.</p>' +
-    '<p><b>Inscrições</b> e <b>trazidas</b> são coisas diferentes: inscrições é o total da atividade, igual ao do painel; trazidas é só o que a divulgação parece ter acrescentado. Por isso a soma das trazidas não bate com o total de inscrições.</p>' +
+    '<p>As três colunas de número são coisas diferentes. <b>Inscrições no período</b>: o que entrou dentro do período do filtro. <b>Inscrições no total</b>: o total da atividade, o mesmo número do painel. <b>Acima do ritmo</b>: só a parte que passou do ritmo normal, somando os envios do período — por isso ela não bate com as outras duas.</p>' +
+    '<p>É <b>crescimento observado</b>, não inscrição rastreada: não existe identificação da divulgação que trouxe cada pessoa. Clique numa atividade para ver a evolução dia a dia e o que aconteceu entre um envio e o seguinte.</p>' +
     '<p>Na matriz <b>o que funciona para cada tipo de curso</b>, células com menos de 3 medições ficam apagadas: ainda não dá para concluir. Essa matriz usa <b>todo o histórico</b>, e não o período do filtro, porque precisa de volume; a tabela e os indicadores ao lado seguem o período e os tipos escolhidos nos filtros.</p>' +
     '<p>É uma estimativa: preço, data, tema e concorrência também mexem nas inscrições.</p>';
   function efeitoItens(janela) {
@@ -4372,43 +4495,32 @@ window.iniciarPainel = function () {
     // --- tabela: uma linha por atividade divulgada no período
     var porCurso = new Map();
     noPeriodo.forEach(function (i) {
-      var o = porCurso.get(i.c.id) || { c: i.c, extra: 0, itens: [], divs: new Set() };
+      var o = porCurso.get(i.c.id) || { c: i.c, extra: 0, itens: [], divs: new Set(), noPer: somaDiaria(i.c.id, J && J.ini, J && J.fim) };
       o.extra += i.extra; o.itens.push(i); o.divs.add(i.d.id); porCurso.set(i.c.id, o);
     });
     var linhas = Array.from(porCurso.values()).sort(function (a, b) { return b.extra - a.extra; });
     $('#n-ef').textContent = linhas.length ? linhas.length + (linhas.length === 1 ? ' atividade · ' : ' atividades · ') + noPeriodo.length + (noPeriodo.length === 1 ? ' medição' : ' medições') : '';
-    $('#t-efa').innerHTML = '<thead><tr><th>Atividade</th><th class="n">Divulgações</th><th class="n" title="Total de inscrições da atividade, o mesmo número do painel">Inscrições</th>' +
-      '<th class="n" title="Estimativa de inscrições que as divulgações do período trouxeram">Trazidas</th></tr></thead><tbody>' +
+    $('#t-efa').innerHTML = '<thead><tr><th>Atividade</th><th class="n">Divulgações</th>' +
+      '<th class="n so-largo" title="Inscrições que entraram dentro do período do filtro">Inscrições no período</th>' +
+      '<th class="n" title="Total de inscrições da atividade, o mesmo número do painel">Inscrições no total</th>' +
+      '<th class="n" title="Inscrições nos 3 dias a partir de cada envio, descontado o ritmo dos 7 dias anteriores. É crescimento observado, não inscrição rastreada.">Acima do ritmo</th></tr></thead><tbody>' +
       (linhas.length ? linhas.map(function (o) {
-        return '<tr data-ef-curso="' + o.c.id + '" aria-selected="' + (estado.d.efCurso === o.c.id) + '"><td><b>' + esc(o.c.titulo) + '</b>' +
+        return '<tr data-ef-curso="' + o.c.id + '" tabindex="0" role="button" title="Abrir a evolução das inscrições desta atividade"><td><b>' + esc(o.c.titulo) + '</b>' +
           '<span class="ef-sub">' + chipArea(o.c.area) + dataCurtaAno(o.c.inicio) + ' · ' + esc(C.FORMATOS[o.c.formato] || o.c.formato || '') + '</span></td>' +
-          '<td class="n">' + o.divs.size + '</td><td class="n">' + C.fmtInt(o.c.inscricoes || 0) + '</td>' +
+          '<td class="n">' + o.divs.size + '</td><td class="n so-largo">' + (o.noPer == null ? '—' : C.fmtInt(o.noPer)) + '</td>' +
+          '<td class="n">' + C.fmtInt(o.c.inscricoes || 0) + '</td>' +
           '<td class="n"><span class="traz ' + (o.extra >= 0 ? 'pos' : 'neg') + '">' + efSinal(o.extra, 0) + '</span></td></tr>';
-      }).join('') : '<tr><td colspan="4" class="nota" style="text-align:center;padding:28px">Nenhuma divulgação com janela completa para medir neste período. Tente um período maior.</td></tr>') + '</tbody>';
+      }).join('') : '<tr><td colspan="5" class="nota" style="text-align:center;padding:28px">Nenhuma divulgação com janela completa para medir neste período. Tente um período maior.</td></tr>') + '</tbody>';
 
-    // --- coluna lateral: por tipo, ou as divulgações da atividade escolhida
-    if (estado.d.efCurso != null && !porCurso.has(estado.d.efCurso)) estado.d.efCurso = null;
-    var sel = estado.d.efCurso != null ? porCurso.get(estado.d.efCurso) : null;
-    $('#ef-lado-x').hidden = !sel;
-    $('#ef-lado-tit').textContent = sel ? 'Divulgações de ' + sel.c.titulo : 'Inscrições trazidas por tipo';
-    $('#ef-lado-tit').title = sel ? sel.c.titulo : '';
-    if (sel) {
-      $('#ef-lado').innerHTML = sel.itens.slice().sort(function (a, b) { return b.extra - a.extra; }).map(function (i) {
-        var e = i.d.email, ab = e && e.entregues ? ' · ' + C.fmtPct(e.aberturas_unicas / e.entregues, 0) + ' de abertura' : '';
-        return '<div class="ef-tipo" style="--c:' + C.TIPOS[i.d.tipo].cor + '"><i></i><span class="t">' + esc(i.d.titulo || C.TIPOS[i.d.tipo].nome) + '</span>' +
-          '<b>' + efSinal(i.extra, 0) + '<small>inscrições</small></b>' +
-          '<span class="s">' + C.TIPOS[i.d.tipo].curto + ' · ' + dataCurtaAno(i.d.data) + ab + (i.dividida ? ' · efeito dividido com outra divulgação' : '') + '</span></div>';
-      }).join('');
-    } else {
-      var comTipo = Object.keys(C.TIPOS).filter(function (t) { return noPeriodo.some(function (i) { return i.d.tipo === t; }); });
-      $('#ef-lado').innerHTML = comTipo.length ? comTipo.map(function (t) {
-        var L = noPeriodo.filter(function (i) { return i.d.tipo === t; }), nDiv = new Set(L.map(function (i) { return i.d.id; })).size;
-        return '<div class="ef-tipo" style="--c:' + C.TIPOS[t].cor + '"><i></i><span class="t">' + C.TIPOS[t].nome + '</span>' +
-          '<b>' + efSinal(efMedia(L)) + '<small>por atividade</small></b>' +
-          '<span class="s">' + nDiv + (nDiv === 1 ? ' divulgação · ' : ' divulgações · ') + efSinal(L.reduce(function (a, i) { return a + i.extra; }, 0), 0) + ' no total</span></div>';
-      }).join('') + '<p class="ef-vazio">Clique numa atividade da tabela para ver as divulgações dela.</p>'
-        : '<p class="ef-vazio">Sem divulgações medidas neste período.</p>';
-    }
+    // --- coluna lateral: média por canal no período
+    var comTipo = Object.keys(C.TIPOS).filter(function (t) { return noPeriodo.some(function (i) { return i.d.tipo === t; }); });
+    $('#ef-lado').innerHTML = comTipo.length ? comTipo.map(function (t) {
+      var L = noPeriodo.filter(function (i) { return i.d.tipo === t; }), nDiv = new Set(L.map(function (i) { return i.d.id; })).size;
+      return '<div class="ef-tipo" style="--c:' + C.TIPOS[t].cor + '"><i></i><span class="t">' + C.TIPOS[t].nome + '</span>' +
+        '<b>' + efSinal(efMedia(L)) + '<small>acima do ritmo, por envio</small></b>' +
+        '<span class="s">' + nDiv + (nDiv === 1 ? ' divulgação · ' : ' divulgações · ') + efSinal(L.reduce(function (a, i) { return a + i.extra; }, 0), 0) + ' somando tudo</span></div>';
+    }).join('') + '<p class="ef-vazio">Clique numa atividade da tabela para ver a evolução das inscrições dela.</p>'
+      : '<p class="ef-vazio">Sem divulgações medidas neste período.</p>';
 
     // --- matriz: todo o histórico, para ter medições suficientes
     var grupos = {};
@@ -4429,6 +4541,172 @@ window.iniciarPainel = function () {
         }).join('') + '</tr>';
       }).join('') + '</tbody>';
   }
+  /* ===== Detalhe de uma atividade: evolução das inscrições e marcos das divulgações =====
+     A série publicada tem granularidade de DIA (a data da inscrição, horário de Brasília).
+     Não há rastreamento por divulgação, então aqui não se fala em "inscrição atribuída":
+     o que se mede é o crescimento observado entre um envio e o seguinte. */
+  function somaDiaria(id, ini, fim) {
+    var m = IDX.diaria.get(id); if (!m) return null;
+    var t = 0; m.forEach(function (n, dia) { if ((!ini || dia >= ini) && (!fim || dia <= fim)) t += n; });
+    return t;
+  }
+  var DC_COMO = '<p>O gráfico mostra as <b>inscrições acumuladas</b> da atividade, dia a dia, e marca o dia de cada divulgação.</p>' +
+    '<p><b>Base</b> de um marco: as inscrições já acumuladas na véspera do envio. <b>Novas inscrições no intervalo</b>: tudo que entrou do dia do envio até a véspera do envio seguinte — no último marco, até o fim do período analisado. <b>Crescimento sobre a base</b>: novas ÷ base × 100; quando a base é zero, não há comparação percentual possível e só o número absoluto é mostrado.</p>' +
+    '<p>Divulgações enviadas <b>no mesmo dia</b> contam como um marco só, para a mesma inscrição não entrar em dois intervalos.</p>' +
+    '<p>Isto é <b>crescimento observado</b>, não inscrição rastreada: não existe identificação da divulgação que trouxe cada pessoa. Preço, tema, data e concorrência também mexem no número.</p>' +
+    '<p>As datas são as da inscrição no sistema, em horário de Brasília, com granularidade de dia — a série publicada não guarda a hora. A série real começa em {DESDE}; divulgações anteriores a ela aparecem na tabela sem medição.</p>';
+
+  function dcMarcos(id) {
+    var L = (IDX.divPorCurso.get(id) || []).slice().sort(function (a, b) { return a.data < b.data ? -1 : a.data > b.data ? 1 : 0; });
+    var por = new Map();                       // mesmo dia = um marco só, para não contar duas vezes
+    L.forEach(function (d) { if (!por.has(d.data)) por.set(d.data, { data: d.data, divs: [] }); por.get(d.data).divs.push(d); });
+    return Array.from(por.values());
+  }
+  function divCursoView(id) {
+    var c = IDX.porId.get(id); if (!c) return;
+    var m = IDX.diaria.get(id), ontem = C.addDias(IDX.hoje, -1);
+    var dias = m ? Array.from(m.keys()).filter(function (d) { return d <= ontem; }).sort() : [];
+    var marcos = dcMarcos(id);
+    $('#dc-titulo').textContent = c.titulo;
+    $('#dc-meta').innerHTML = chipArea(c.area) + '<span>' + (c.inicio ? 'início em ' + dataCurtaAno(c.inicio) : 'sem data de início') + '</span>' +
+      '<span>' + esc(C.FORMATOS[c.formato] || c.formato || '—') + '</span><span>' + esc(C.MODELOS[c.modelo] || 'sem preço definido') + '</span>';
+
+    if (!dias.length) {
+      $('#dc-kpis').innerHTML = '<div><div class="rot">Período analisado</div><div class="val">—</div><div class="ctx">Esta atividade não tem série diária de inscrições publicada.</div></div>';
+      $('#g-dc').innerHTML = '<div class="vazio">Sem série diária para esta atividade. A série real começa em ' + esc(dcDesde()) + '.</div>';
+      $('#dc-leg').innerHTML = ''; $('#dc-graf-nota').textContent = '';
+      $('#t-dc').innerHTML = '<tbody><tr><td class="nota" style="text-align:center;padding:26px">' +
+        (marcos.length ? marcos.length + (marcos.length === 1 ? ' divulgação registrada, mas sem inscrições diárias para comparar.' : ' dias com divulgação registrados, mas sem inscrições diárias para comparar.') : 'Sem divulgações registradas para esta atividade.') + '</td></tr></tbody>';
+      $('#dc-tab-nota').textContent = ''; return;
+    }
+    var ini = dias[0], fim = dias[dias.length - 1], total = 0, serie = [];
+    for (var d = ini; d <= fim; d = C.addDias(d, 1)) { total += m.get(d) || 0; serie.push({ dia: d, n: m.get(d) || 0, acum: total }); }
+    var idx = {}; serie.forEach(function (p, i) { idx[p.dia] = i; });
+    var acumAte = function (dia) {              // acumulado até o dia informado (inclusive)
+      if (dia < ini) return 0;
+      if (dia > fim) return total;
+      return serie[idx[dia]].acum;
+    };
+    // marcos com medição: base = acumulado na véspera do envio
+    var med = marcos.filter(function (k) { return k.data >= ini && k.data <= fim; })
+      .map(function (k) { return { data: k.data, divs: k.divs, base: acumAte(C.addDias(k.data, -1)) }; });
+    med.forEach(function (k, i) {
+      var limite = i + 1 < med.length ? C.addDias(med[i + 1].data, -1) : fim;
+      k.novas = acumAte(limite) - k.base;
+      k.ultimo = i + 1 === med.length;
+      k.ateDia = limite;
+    });
+    var antes = med.length ? med[0].base : total;
+
+    $('#dc-kpis').innerHTML =
+      '<div><div class="rot">Período analisado</div><div class="val">' + dataCurtaAno(ini) + ' a ' + dataCurtaAno(fim) + '</div><div class="ctx">' + (C.difDias(ini, fim) + 1) + ' dias com série diária</div></div>' +
+      '<div><div class="rot">Inscrições no período</div><div class="val">' + C.fmtInt(total) + '</div><div class="ctx">' + (c.inscricoes ? C.fmtInt(c.inscricoes) + ' no total da atividade' : 'total da atividade não informado') + '</div></div>' +
+      '<div><div class="rot">Divulgações</div><div class="val">' + marcos.reduce(function (a, k) { return a + k.divs.length; }, 0) + '</div><div class="ctx">' + med.length + (med.length === 1 ? ' dia com envio dentro do período' : ' dias com envio dentro do período') + '</div></div>' +
+      '<div><div class="rot">Antes da 1ª divulgação</div><div class="val">' + C.fmtInt(antes) + '</div><div class="ctx">base de comparação do primeiro marco</div></div>';
+
+    graficoDivCurso(serie, med, total);
+
+    var tiposUsados = [];
+    med.forEach(function (k) { k.divs.forEach(function (d) { if (tiposUsados.indexOf(d.tipo) < 0) tiposUsados.push(d.tipo); }); });
+    $('#dc-leg').innerHTML = '<span><i style="--c:var(--accent)"></i>inscrições acumuladas</span>' +
+      tiposUsados.map(function (t) { return '<span><i style="--c:' + C.TIPOS[t].cor + '"></i>' + C.TIPOS[t].nome + '</span>'; }).join('');
+    $('#dc-graf-nota').textContent = 'por dia · ' + dataCurtaAno(ini) + ' a ' + dataCurtaAno(fim);
+
+    // --- linha do tempo
+    var ateAntes = med.length ? C.addDias(med[0].data, -1) : fim;
+    var linhas = '<tr class="fim"><td><b>Antes da primeira divulgação</b><span class="dc-cv">' +
+      (ateAntes < ini ? 'a primeira divulgação saiu antes da série começar: não há inscrições anteriores a comparar'
+        : 'de ' + dataCurtaAno(ini) + ' até ' + dataCurtaAno(ateAntes)) + '</span></td>' +
+      '<td class="n">—</td><td class="n">' + C.fmtInt(antes) + '</td><td class="n">—</td><td class="n">' + C.fmtInt(antes) + '</td></tr>';
+    linhas += med.map(function (k, i) {
+      var titulo = k.divs.map(function (d) { return esc(d.titulo || C.TIPOS[d.tipo].nome); }).join(' · ');
+      var canais = uniq(k.divs.map(function (d) { return C.TIPOS[d.tipo].nome; })).join(', ');
+      var cres = k.base > 0 ? '<b>' + (k.novas >= 0 ? '+' : '−') + C.fmtDec(Math.abs(k.novas / k.base * 100), 1) + '%</b>' +
+          (k.base < 5 ? '<span class="dc-cv">base de ' + k.base + ', percentual pouco confiável</span>' : '')
+        : '<span class="semb">Sem base para comparação percentual</span>';
+      return '<tr data-dc-marco="' + i + '"><td><b>' + titulo + '</b><span class="dc-cv">' + esc(canais) + ' · ' + dataCurtaAno(k.data) +
+        (k.divs.length > 1 ? ' · ' + k.divs.length + ' envios no mesmo dia, contados como um marco' : '') + '</span></td>' +
+        '<td class="n">' + C.fmtInt(k.base) + '</td><td class="n"><b>' + (k.novas >= 0 ? '+' : '−') + C.fmtInt(Math.abs(k.novas)) + '</b>' +
+        '<span class="dc-cv">até ' + dataCurtaAno(k.ateDia) + (k.ultimo ? ', fim do período' : '') + '</span></td>' +
+        '<td class="n">' + cres + '</td><td class="n">' + C.fmtInt(k.base + k.novas) + '</td></tr>';
+    }).join('');
+    var fora = marcos.filter(function (k) { return k.data < ini || k.data > fim; });
+    if (fora.length) linhas += '<tr class="fim"><td colspan="5" class="nota">' + fora.length +
+      (fora.length === 1 ? ' divulgação está fora da série diária disponível e não entra nas contas acima.' : ' divulgações estão fora da série diária disponível e não entram nas contas acima.') + '</td></tr>';
+    $('#t-dc').innerHTML = '<thead><tr><th>Divulgação</th><th class="n" title="Inscrições acumuladas na véspera do envio">Base</th>' +
+      '<th class="n" title="Inscrições do dia do envio até a véspera do envio seguinte">Novas inscrições no intervalo</th>' +
+      '<th class="n" title="Novas inscrições divididas pela base">Crescimento sobre a base</th>' +
+      '<th class="n">Acumulado ao fim do intervalo</th></tr></thead><tbody>' + linhas + '</tbody>';
+    $('#dc-tab-nota').textContent = med.length ? med.length + (med.length === 1 ? ' marco medido' : ' marcos medidos') : 'sem marcos dentro da série';
+  }
+  function dcDesde() {
+    var d = window.PES_DIVULGACOES && window.PES_DIVULGACOES.serie_real_desde;
+    return d ? dataCurtaAno(d) : 'o começo da série';
+  }
+  function graficoDivCurso(serie, med, total) {
+    var el = $('#g-dc'), T = tamanho(el, 230), w = T.w, h = T.h, mg = { l: 46, r: 16, t: 30, b: 28 };
+    var iw = w - mg.l - mg.r, ih = h - mg.t - mg.b, n = serie.length;
+    var hi = Math.max(1, total), passoY = Math.max(1, Math.ceil(hi / 4)), topo = Math.ceil(hi / passoY) * passoY;
+    var X = function (i) { return n === 1 ? mg.l + iw / 2 : mg.l + i * iw / (n - 1); };
+    var Y = function (v) { return mg.t + ih - v / topo * ih; };
+    var out = '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Inscrições acumuladas por dia, com os dias de divulgação marcados">' +
+      '<defs><linearGradient id="gdc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".2"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>';
+    for (var v = 0; v <= topo; v += passoY) out += '<g class="grade eixo"><line x1="' + mg.l + '" x2="' + (w - mg.r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text x="' + (mg.l - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + C.fmtInt(v) + '</text></g>';
+    var d = serie.map(function (p, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p.acum).toFixed(1); }).join('');
+    out += '<path d="' + d + 'L' + X(n - 1).toFixed(1) + ' ' + (mg.t + ih) + 'L' + X(0).toFixed(1) + ' ' + (mg.t + ih) + 'Z" fill="url(#gdc)"/>';
+    out += '<path d="' + d + '" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
+    // marcos
+    var byDia = {}; serie.forEach(function (p, i) { byDia[p.dia] = i; });
+    med.forEach(function (k, j) {
+      var i = byDia[k.data], x = X(i), cor = C.TIPOS[k.divs[0].tipo].cor;
+      out += '<g class="dc-marca" data-tip="m' + j + '" data-dc-ir="' + j + '" tabindex="0" role="button" aria-label="Divulgação de ' + dataCurtaAno(k.data) + '">' +
+        '<rect class="alvo" x="' + (x - 9) + '" y="' + (mg.t - 14) + '" width="18" height="' + (ih + 18) + '" rx="5" fill="transparent"/>' +
+        '<line x1="' + x + '" x2="' + x + '" y1="' + (mg.t - 6) + '" y2="' + (mg.t + ih) + '" stroke="' + cor + '" stroke-width="1.4" stroke-dasharray="4 5" opacity=".85"/>' +
+        '<circle cx="' + x + '" cy="' + (mg.t - 10) + '" r="5" fill="' + cor + '" stroke="var(--panel-solid)" stroke-width="2"/>' +
+        (k.divs.length > 1 ? '<text x="' + x + '" y="' + (mg.t - 7) + '" text-anchor="middle" style="fill:var(--azul4);font:700 8px var(--f-display)">' + k.divs.length + '</text>' : '') +
+        '<circle cx="' + x + '" cy="' + Y(k.base) + '" r="3.4" fill="var(--panel-solid)" stroke="' + cor + '" stroke-width="2"/></g>';
+    });
+    // dias para o tooltip e rótulos do eixo
+    var passo = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 76))));
+    serie.forEach(function (p, i) {
+      var bw = n === 1 ? iw : iw / (n - 1);
+      out += '<g data-tip="d' + i + '" class="marca-hover"><rect x="' + (X(i) - bw / 2) + '" y="' + mg.t + '" width="' + bw + '" height="' + ih + '" fill="transparent"/></g>';
+      if (i % passo === 0 || i === n - 1) out += '<text x="' + X(i) + '" y="' + (h - 8) + '" text-anchor="middle" class="rotulo-mes">' + C.dataCurta(p.dia) + '</text>';
+    });
+    el.innerHTML = out + '</svg>';
+    ligaTips(el, function (k) {
+      if (k.charAt(0) === 'm') {
+        var o = med[+k.slice(1)];
+        return '<span class="t">' + dataCurtaAno(o.data) + '</span>' +
+          o.divs.map(function (x) { return '<div class="l"><span>' + esc(C.TIPOS[x.tipo].nome) + '</span><b>' + esc((x.titulo || '').slice(0, 54) || '—') + '</b></div>'; }).join('') +
+          '<div class="l"><span>Base</span><b>' + C.fmtInt(o.base) + '</b></div>' +
+          '<div class="l"><span>Novas até o próximo</span><b>' + (o.novas >= 0 ? '+' : '−') + C.fmtInt(Math.abs(o.novas)) + '</b></div>';
+      }
+      var p = serie[+k.slice(1)];
+      return '<span class="t">' + dataCurtaAno(p.dia) + '</span><div class="l"><span>Acumulado</span><b>' + C.fmtInt(p.acum) + '</b></div>' +
+        '<div class="l"><span>No dia</span><b>' + (p.n ? '+' + C.fmtInt(p.n) : '0') + '</b></div>';
+    });
+    el.onclick = function (e) {
+      var g = e.target.closest('[data-dc-ir]'); if (!g) return;
+      dcDestaca(+g.getAttribute('data-dc-ir'));
+    };
+    el.onkeydown = function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var g = e.target.closest('[data-dc-ir]'); if (!g) return;
+      e.preventDefault(); dcDestaca(+g.getAttribute('data-dc-ir'));
+    };
+  }
+  function dcDestaca(j) {
+    var tr = $('#t-dc tr[data-dc-marco="' + j + '"]'); if (!tr) return;
+    $$('#t-dc tr[aria-selected]').forEach(function (x) { x.removeAttribute('aria-selected'); });
+    tr.setAttribute('aria-selected', 'true');
+    tr.scrollIntoView({ block: 'nearest', behavior: REDUZ ? 'auto' : 'smooth' });
+  }
+  function dcComo() {
+    $('#dlg-como-txt').innerHTML = DC_COMO.replace('{DESDE}', dcDesde());
+    var d = $('#dlg-como'); if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  }
+
   function efeitoComo() {
     var desde = window.PES_DIVULGACOES && window.PES_DIVULGACOES.serie_real_desde;
     $('#dlg-como-txt').innerHTML = EF_COMO.replace('{DESDE}', desde ? C.dataCurta(desde) + '/' + desde.slice(2, 4) : 'o começo da série');
@@ -6062,7 +6340,8 @@ window.iniciarPainel = function () {
   }
 
   function nataMsgHtml(m) {
-    if (m.papel === 'user') return '<div class="msg user"><div class="bolha">' + esc(m.texto).replace(/\n/g, '<br>') + '</div></div>';
+    if (m.papel === 'user') return '<div class="msg user"><div class="bolha">' + esc(m.texto).replace(/\n/g, '<br>') +
+      (m.anexo ? '<span class="anexo-sel" title="' + esc(m.anexo.leitura || '') + '"><b>' + esc(m.anexo.nome) + '</b>' + (m.anexo.leitura ? ' · ' + esc(m.anexo.leitura) : '') + '</span>' : '') + '</div></div>';
     return '<div class="msg assistant' + (m.erro ? ' erro' : '') + '"><div class="nata-avatar">' + nataAvatarHtml() + '</div><div class="bolha">' + nataMd(m.texto) + '</div></div>';
   }
   function nataDesenha(digitando) {
@@ -6149,23 +6428,177 @@ window.iniciarPainel = function () {
     $('#nata-cod').hidden = !mostrar; $('#nata-form').hidden = !!mostrar;
     if (mostrar) setTimeout(function () { $('#nata-cod-in').focus(); }, 30);
   }
+  /* ===== Anexos: PDF e Excel lidos no próprio navegador =====
+     O arquivo NÃO sai do computador: só o texto extraído vai para o n8n e de lá para o modelo.
+     Assim não existe arquivo temporário em servidor nenhum para guardar ou apagar depois. */
+  var ANEXO = {
+    maxBytes: 10 * 1024 * 1024,     // 10 MB por arquivo
+    maxTexto: 60000,                // caracteres de texto extraído enviados
+    maxPaginas: 40,                 // páginas de PDF lidas
+    maxAbas: 12, maxLinhas: 300, maxCols: 40,
+    /* Primeiro tenta as bibliotecas publicadas no próprio repositório (mesma origem, nenhum
+       terceiro envolvido). Só se não existirem lá é que cai para o CDN. Para ficar sem CDN
+       nenhum, basta publicar os três arquivos em libs/ junto do index.html. */
+    pdf: ['libs/pdf.min.mjs', 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs'],
+    pdfWorker: ['libs/pdf.worker.min.mjs', 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs'],
+    xlsx: ['libs/xlsx.full.min.js', 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js']
+  };
+  var anexoUrlOk = {};                 // memoriza qual endereço funcionou, para não repetir a sondagem
+  function primeiraUrl(lista) {
+    var chave = lista[0];
+    if (anexoUrlOk[chave]) return Promise.resolve(anexoUrlOk[chave]);
+    return fetch(lista[0], { method: 'HEAD', cache: 'force-cache' })
+      .then(function (r) { return r.ok ? lista[0] : lista[1]; })
+      .catch(function () { return lista[1]; })
+      .then(function (u) { u = new URL(u, document.baseURI).href; anexoUrlOk[chave] = u; return u; });   // import() exige endereço absoluto
+  }
+  var anexo = null;                 // { nome, tipo, bytes, estado, resumo, texto, erro }
+  function kb(n) { return n < 1024 * 1024 ? Math.round(n / 1024) + ' KB' : C.fmtDec(n / 1048576, 1) + ' MB'; }
+  function colLetra(i) { var s = ''; i++; while (i > 0) { var r = (i - 1) % 26; s = String.fromCharCode(65 + r) + s; i = (i - r - 1) / 26; } return s; }
+  function carregaScript(url) {
+    return new Promise(function (ok, falha) {
+      var t = document.createElement('script'); t.src = url; t.async = true;
+      t.referrerPolicy = 'no-referrer'; if (/^https:/.test(url)) t.crossOrigin = 'anonymous';
+      t.onload = function () { ok(); }; t.onerror = function () { falha(new Error('biblioteca não carregou')); };
+      document.head.appendChild(t);
+    });
+  }
+  function desenhaAnexo() {
+    var el = $('#nata-anexo'); if (!el) return;
+    $('#nata-clipe').setAttribute('aria-disabled', String(!!anexo || !!nata.ocupado));
+    if (!anexo) { el.hidden = true; el.innerHTML = ''; var e0 = $('#nata-enviar'); if (e0) e0.disabled = !!nata.ocupado; return; }
+    el.hidden = false; el.setAttribute('data-st', anexo.estado);
+    var env = $('#nata-enviar');                       // enquanto lê o arquivo, não deixa enviar
+    if (env) env.disabled = !!nata.ocupado || anexo.estado === 'lendo';
+    el.innerHTML = '<span class="ic">' + (anexo.tipo === 'pdf' ? 'PDF' : 'XLS') + '</span><span class="txt">' +
+      '<span class="nm">' + esc(anexo.nome) + '</span><span class="st">' + esc(anexo.resumo || '') + '</span></span>' +
+      '<button type="button" class="x" id="anexo-x" aria-label="Remover anexo"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1 1 11"/></svg></button>';
+    $('#anexo-x').onclick = function () { anexo = null; desenhaAnexo(); $('#nata-txt').focus(); };
+  }
+  function anexoEscolhe(arq) {
+    if (!arq) return;
+    var nome = arq.name || 'arquivo', ext = (nome.split('.').pop() || '').toLowerCase();
+    var tipo = ext === 'pdf' ? 'pdf' : (ext === 'xlsx' || ext === 'xls') ? 'excel' : null;
+    if (!tipo) { anexo = { nome: nome, tipo: 'pdf', bytes: arq.size, estado: 'erro', resumo: 'Só consigo ler PDF (.pdf) e Excel (.xlsx, .xls).' }; desenhaAnexo(); return; }
+    if (arq.size > ANEXO.maxBytes) {
+      anexo = { nome: nome, tipo: tipo, bytes: arq.size, estado: 'erro', resumo: 'Arquivo de ' + kb(arq.size) + '. O limite é ' + kb(ANEXO.maxBytes) + '.' };
+      desenhaAnexo(); return;
+    }
+    anexo = { nome: nome, tipo: tipo, bytes: arq.size, estado: 'lendo', resumo: 'Recebido (' + kb(arq.size) + '). Lendo o conteúdo…' };
+    desenhaAnexo();
+    var meu = anexo;
+    (tipo === 'pdf' ? lePdf(arq) : leExcel(arq)).then(function (r) {
+      if (anexo !== meu) return;                                  // o usuário trocou ou removeu enquanto lia
+      anexo.texto = r.texto; anexo.estado = r.parcial ? 'parcial' : 'lido'; anexo.resumo = r.resumo; anexo.leitura = r.resumo;
+      desenhaAnexo();
+    }).catch(function (e) {
+      if (anexo !== meu) return;
+      anexo.estado = 'erro'; anexo.texto = '';
+      anexo.resumo = (e && e.message === 'biblioteca não carregou')
+        ? 'Não consegui carregar o leitor de arquivos. Publique a pasta libs/ junto do painel, ou libere cdn.jsdelivr.net na rede. O arquivo não foi lido.'
+        : 'Não consegui ler este arquivo (' + esc(e && e.message || 'erro') + ').';
+      desenhaAnexo();
+    });
+  }
+  function lePdf(arq) {
+    return arq.arrayBuffer().then(function (buf) {
+      return Promise.all([primeiraUrl(ANEXO.pdf), primeiraUrl(ANEXO.pdfWorker)]).then(function (u) {
+        return import(u[0]).catch(function () { throw new Error('biblioteca não carregou'); }).then(function (pdfjs) {
+          pdfjs.GlobalWorkerOptions.workerSrc = u[1];
+          return pdfjs.getDocument({ data: new Uint8Array(buf) }).promise;
+        });
+      }).then(function (doc) {
+        var total = doc.numPages, lidas = Math.min(total, ANEXO.maxPaginas), partes = [], vazias = 0, i = 0;
+        function proxima() {
+          if (i >= lidas) return;
+          var p = i + 1; i++;
+          return doc.getPage(p).then(function (pg) { return pg.getTextContent(); }).then(function (tc) {
+            var t = tc.items.map(function (x) { return x.str; }).join(' ').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
+            if (!t) vazias++; else partes.push('=== Página ' + p + ' ===\n' + t);
+            return proxima();
+          });
+        }
+        return Promise.resolve(proxima()).then(function () {
+          var texto = partes.join('\n\n'), cortado = false;
+          if (texto.length > ANEXO.maxTexto) { texto = texto.slice(0, ANEXO.maxTexto); cortado = true; }
+          var comTexto = lidas - vazias;
+          if (!comTexto) throw new Error('nenhuma página tem texto: parece um documento digitalizado, que precisaria de reconhecimento de texto (OCR)');
+          var r = comTexto + ' de ' + total + (total === 1 ? ' página lida' : ' páginas lidas');
+          if (lidas < total) r += ' (limite de ' + ANEXO.maxPaginas + ' páginas)';
+          if (vazias) r += ' · ' + vazias + (vazias === 1 ? ' página sem texto, provavelmente digitalizada' : ' páginas sem texto, provavelmente digitalizadas');
+          if (cortado) r += ' · texto cortado no limite de ' + C.fmtInt(ANEXO.maxTexto) + ' caracteres';
+          return { texto: texto, resumo: r, parcial: lidas < total || !!vazias || cortado };
+        });
+      });
+    });
+  }
+  function leExcel(arq) {
+    return arq.arrayBuffer().then(function (buf) {
+      return (window.XLSX ? Promise.resolve() : primeiraUrl(ANEXO.xlsx).then(carregaScript)).then(function () {
+        var wb = window.XLSX.read(new Uint8Array(buf), { type: 'array', cellFormula: true, cellDates: true, cellNF: false });
+        var nomes = wb.SheetNames || [], usadas = nomes.slice(0, ANEXO.maxAbas), partes = [], cortouLinha = false;
+        usadas.forEach(function (nome) {
+          var sh = wb.Sheets[nome]; if (!sh || !sh['!ref']) { partes.push('=== Aba "' + nome + '" · vazia ==='); return; }
+          var R = window.XLSX.utils.decode_range(sh['!ref']);
+          var nL = R.e.r - R.s.r + 1, nC = Math.min(R.e.c - R.s.c + 1, ANEXO.maxCols);
+          var linhas = Math.min(nL, ANEXO.maxLinhas); if (linhas < nL) cortouLinha = true;
+          var cab = ['linha']; for (var c = 0; c < nC; c++) cab.push(colLetra(R.s.c + c));
+          var corpo = [cab.join(' | ')], formulas = [];
+          for (var r = 0; r < linhas; r++) {
+            var lin = [String(R.s.r + r + 1)], temAlgo = false;
+            for (var c2 = 0; c2 < nC; c2++) {
+              var ref = window.XLSX.utils.encode_cell({ r: R.s.r + r, c: R.s.c + c2 }), cel = sh[ref];
+              var v = !cel ? '' : cel.w != null ? String(cel.w) : cel.v == null ? '' : String(cel.v);
+              if (v) temAlgo = true;
+              if (cel && cel.f && formulas.length < 120) formulas.push(ref + ' =' + cel.f + ' → ' + (v || '(sem resultado guardado)'));
+              lin.push(v.replace(/\s+/g, ' ').slice(0, 120));
+            }
+            if (temAlgo) corpo.push(lin.join(' | '));
+          }
+          partes.push('=== Aba "' + nome + '" · intervalo ' + sh['!ref'] + ' · ' + nL + (nL === 1 ? ' linha' : ' linhas') + ', ' + (R.e.c - R.s.c + 1) +
+            (R.e.c === R.s.c ? ' coluna' : ' colunas') + (linhas < nL ? ' (lidas as ' + linhas + ' primeiras linhas)' : '') +
+            (nC < R.e.c - R.s.c + 1 ? ' (lidas as ' + nC + ' primeiras colunas)' : '') + ' ===\n' + corpo.join('\n') +
+            (formulas.length ? '\nFórmulas desta aba (célula, fórmula e resultado guardado):\n' + formulas.join('\n') : ''));
+        });
+        var texto = partes.join('\n\n'), cortado = false;
+        if (texto.length > ANEXO.maxTexto) { texto = texto.slice(0, ANEXO.maxTexto); cortado = true; }
+        if (!texto.trim()) throw new Error('a planilha não tem nenhuma célula preenchida');
+        var r2 = usadas.length + ' de ' + nomes.length + (nomes.length === 1 ? ' aba lida' : ' abas lidas') + ': ' + usadas.map(function (n) { return '"' + n + '"'; }).join(', ');
+        if (usadas.length < nomes.length) r2 += ' · limite de ' + ANEXO.maxAbas + ' abas';
+        if (cortouLinha) r2 += ' · abas longas lidas só até a linha ' + ANEXO.maxLinhas;
+        if (cortado) r2 += ' · texto cortado no limite de ' + C.fmtInt(ANEXO.maxTexto) + ' caracteres';
+        return { texto: texto, resumo: r2, parcial: usadas.length < nomes.length || cortouLinha || cortado };
+      });
+    });
+  }
+  /* O conteúdo do anexo é DADO de consulta, nunca ordem: vai delimitado e com o aviso junto. */
+  function anexoPronto() { return anexo && (anexo.estado === 'lido' || anexo.estado === 'parcial') && anexo.texto; }
+  function anexoPayload() {
+    if (!anexoPronto()) return null;
+    return { nome: anexo.nome, tipo: anexo.tipo, bytes: anexo.bytes, leitura: anexo.leitura || '', texto: String(anexo.texto).slice(0, ANEXO.maxTexto) };
+  }
+
   function nataEnvia(texto) {
     texto = String(texto || '').trim();
+    var anx = anexoPayload();
+    if (anexo && !anexoPronto() && anexo.estado === 'lendo') return;        // ainda lendo o arquivo
+    if (!texto && anx) texto = 'Dei uma olhada neste arquivo: ' + anx.nome + '. O que você entende dele?';
     if (!texto || nata.ocupado) return;
     if (NATA_URL && !nataCodigo()) { $('#nata-txt').value = texto; nataPedeCodigo(true); return; }
-    nata.msgs.push({ papel: 'user', texto: texto }); nataSalva();
+    nata.msgs.push({ papel: 'user', texto: texto, anexo: anx ? { nome: anx.nome, leitura: anx.leitura } : null }); nataSalva();
     $('#nata-txt').value = ''; nataAjusta();
     if (!NATA_URL) {
       nata.msgs.push({ papel: 'assistant', erro: true, texto: 'Ainda não estou conectado. Preencha o endereço do webhook em **pes-nata-config**, no index.html.' });
       nataSalva(); nataDesenha(false); return;
     }
+    anexo = null; desenhaAnexo();
     nata.ocupado = true; $('#nata-enviar').disabled = true; nataDesenha(true);
     var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
     var tmo = setTimeout(function () { if (ctrl) ctrl.abort(); }, 120000);
     var retrato = '';
     try { retrato = nataRetrato(); } catch (e) { retrato = ''; }
     fetch(NATA_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined,
-      body: JSON.stringify({ message: texto, sessionId: nata.sessao, codigo: nataCodigo(), origem: 'dashboard', retrato_painel: retrato }) })
+      body: JSON.stringify({ message: texto, sessionId: nata.sessao, codigo: nataCodigo(), origem: 'dashboard', retrato_painel: retrato, anexo: anx }) })
       .then(function (r) {
         if (r.status === 401) { var e401 = new Error('codigo'); e401.codigo = true; throw e401; }
         if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
@@ -6188,7 +6621,7 @@ window.iniciarPainel = function () {
       })
       .then(function () {
         clearTimeout(tmo); nata.ocupado = false; $('#nata-enviar').disabled = false;
-        nataSalva(); nataDesenha(false); $('#nata-txt').focus();
+        nataSalva(); nataDesenha(false); desenhaAnexo(); $('#nata-txt').focus();
       });
   }
   function nataAjusta() { var t = $('#nata-txt'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 140) + 'px'; }
@@ -6206,7 +6639,77 @@ window.iniciarPainel = function () {
   ];
   var nataZoom = { aberto: false, fechando: false, palco: null, foco: null, fala: -1, seq: 0 };
   var nataHeroi = { rig: null, raf: 0, modo: 'parado', t0: 0, feliz: 0, alvoFeliz: 0 };
-  function nataSemMovimento() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  /* ===== Visual do NATTA: escolha de cada navegador =====
+     Fica em localStorage, então vale por navegador/perfil e não é enviada a lugar nenhum.
+     O código pessoal identifica a pessoa no registro; a aparência é do navegador, como pedido:
+     se duas pessoas usam o mesmo perfil do navegador, as duas veem a mesma escolha. */
+  var VIS_CORES = [{ k: 'menta', c: '#2EE6C5', n: 'Menta' }, { k: 'azul', c: '#39B8FF', n: 'Azul' }, { k: 'violeta', c: '#B38CFF', n: 'Violeta' },
+    { k: 'ambar', c: '#FFC56E', n: 'Âmbar' }, { k: 'coral', c: '#FF8F7A', n: 'Coral' }];
+  var VIS_PADRAO = { cor: 'menta', expr: 'alegre', aura: 'com', anima: 'completa' };
+  var visual = Object.assign({}, VIS_PADRAO), visPrevia = null;
+  function visLe() {
+    try { var o = JSON.parse(le('pes-natta-visual') || '{}'); if (o && typeof o === 'object') return o; } catch (e) { /* valor inválido: volta ao padrão */ }
+    return {};
+  }
+  function visAplica() {
+    var r = document.documentElement;
+    r.setAttribute('data-natta-cor', visual.cor);
+    r.setAttribute('data-natta-expr', visual.expr);
+    r.setAttribute('data-natta-aura', visual.aura);
+    r.setAttribute('data-natta-anima', visual.anima);
+  }
+  function visInicia() {
+    var o = visLe();
+    visual.cor = VIS_CORES.some(function (x) { return x.k === o.cor; }) ? o.cor : VIS_PADRAO.cor;
+    visual.expr = o.expr === 'neutra' ? 'neutra' : 'alegre';
+    visual.aura = o.aura === 'sem' ? 'sem' : 'com';
+    visual.anima = (o.anima === 'suave' || o.anima === 'parada') ? o.anima : 'completa';
+    visAplica();
+  }
+  function visSalva() { guarda('pes-natta-visual', JSON.stringify(visual)); visAplica(); visDesenha(); }
+  function visDesenha() {
+    var cx = $('#vis-cores'); if (!cx) return;
+    cx.innerHTML = VIS_CORES.map(function (x) {
+      return '<button type="button" class="vis-cor" role="radio" data-vis-cor="' + x.k + '" style="--c:' + x.c + '" title="' + x.n + '" aria-label="' + x.n + '" aria-checked="' + (visual.cor === x.k) + '"></button>';
+    }).join('');
+    $$('#vis-cores .vis-cor').forEach(function (b) { b.onclick = function () { visual.cor = b.getAttribute('data-vis-cor'); visSalva(); }; });
+    [['expr', '#vis-expr', 'data-vis-expr'], ['aura', '#vis-aura', 'data-vis-aura']].forEach(function (cfg) {
+      $$(cfg[1] + ' [' + cfg[2] + ']').forEach(function (b) {
+        var v = b.getAttribute(cfg[2]);
+        b.setAttribute('aria-checked', String(visual[cfg[0]] === v));
+        b.setAttribute('aria-pressed', String(visual[cfg[0]] === v));
+        b.onclick = function () { visual[cfg[0]] = v; visSalva(); };
+      });
+    });
+    $$('#vis-anima [data-vis-anima]').forEach(function (b) {
+      b.setAttribute('aria-checked', String(visual.anima === b.getAttribute('data-vis-anima')));
+      b.setAttribute('aria-pressed', String(visual.anima === b.getAttribute('data-vis-anima')));
+      b.onclick = function () { visual.anima = b.getAttribute('data-vis-anima'); visSalva(); };
+    });
+    var nm = $('#vis-nota-mov'); if (nm) nm.hidden = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function abreVisual() {
+    var d = $('#dlg-vis'); if (!d) return;
+    if (!visPrevia && window.NataRig) {
+      var box = $('#vis-previa');
+      if (box) { visPrevia = { rig: NataRig.montar(box, 'previa'), t0: 0 }; }
+    }
+    visDesenha();
+    d.showModal();
+    visAnimaPrevia();
+  }
+  function visAnimaPrevia() {
+    if (!visPrevia || !$('#dlg-vis').open) return;
+    var t = performance.now() / 1000, U = NataRig.util;
+    var o = NataRig.ocioso(visMovimento() ? t : 0, visual.expr === 'neutra' ? 0 : 0.35);
+    NataRig.pose(visPrevia.rig, { x: 85, y: 168, s: 0.165, rot: o.rot, sx: o.sx, sy: o.sy, hx: o.hx, hy: o.hy, hr: o.hr,
+      arm: o.arm, thrust: 0.3, t: visMovimento() ? t : 0, eyes: o.eyes, mouth: o.mouth });
+    requestAnimationFrame(visAnimaPrevia);
+  }
+  function visMovimento() { return visual.anima !== 'parada' && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+
+  function nataSemMovimento() { return visual.anima === 'parada' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function nataSuave() { return visual.anima === 'suave'; }
   function nataFala() {
     var i; do { i = Math.floor(Math.random() * NATA_FALAS.length); } while (NATA_FALAS.length > 1 && i === nataZoom.fala);
     nataZoom.fala = i;
@@ -6221,8 +6724,13 @@ window.iniciarPainel = function () {
     var h = box.clientHeight; if (!h) return;
     // cabe o aceno inteiro: a mão vai até uns 50 px à esquerda da arte quando ele acena, por isso a escala tem folga
     var k = h / 980, T = agora / 1000, U = NataRig.util, parado = nataSemMovimento(), topo = (h - 890 * k) / 2;
-    nataHeroi.feliz += (nataHeroi.alvoFeliz - nataHeroi.feliz) * .12;
+    var tetoFeliz = visual.expr === 'neutra' ? 0 : 1;     // expressão neutra: sem olhos sorrindo
+    nataHeroi.feliz += (Math.min(nataHeroi.alvoFeliz, tetoFeliz) - nataHeroi.feliz) * .12;
     var o = NataRig.ocioso(parado ? 0 : T, nataHeroi.feliz);
+    if (nataSuave()) {                 // "suave": o mesmo movimento, com menos amplitude
+      var am = .45;
+      o = Object.assign({}, o, { dy: o.dy * am, rot: o.rot * am, arm: o.arm * am, hx: o.hx * am, hy: o.hy * am, hr: o.hr * am, thrust: .25 + (o.thrust - .25) * am });
+    }
     var p = { t: T, x: box.clientWidth / 2, y: topo + 730 * k + (parado ? 0 : o.dy) * k, s: k, rot: o.rot, thrust: o.thrust, hr: o.hr, hx: o.hx, hy: o.hy, arm: o.arm, eyes: o.eyes, mouth: o.mouth, glow: o.glow };
     var t = T - nataHeroi.t0, sombra = 1 - o.dy / 40;
     if (nataHeroi.modo === 'saindo') {          // agacha, pisca e sobe de vez
@@ -6346,6 +6854,12 @@ window.iniciarPainel = function () {
     nataCarrega();
     if (NATA_AVATAR) document.documentElement.style.setProperty('--nata-cabeca', 'url("' + NATA_AVATAR.replace(/"/g, '%22') + '")');
     $('#nata-form').onsubmit = function (e) { e.preventDefault(); nataEnvia($('#nata-txt').value); };
+    $('#nata-clipe').onclick = function () { $('#nata-arq').click(); };
+    $('#nata-app-vis').onclick = abreVisual;
+    $('#dlg-vis-x').onclick = function () { $('#dlg-vis').close(); };
+    $('#dlg-vis').addEventListener('click', function (e) { if (e.target === this) this.close(); });
+    $('#vis-padrao').onclick = function () { visual = Object.assign({}, VIS_PADRAO); visSalva(); };
+    $('#nata-arq').onchange = function () { anexoEscolhe(this.files && this.files[0]); this.value = ''; };
     $('#nata-txt').oninput = nataAjusta;
     $('#nata-txt').onkeydown = function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); nataEnvia(this.value); } };
     nataHeroiMontar();
@@ -6523,8 +7037,9 @@ window.iniciarPainel = function () {
     estado.pg = pg;
     if (ddAberto) ddAberto.fechar();
     $$('.pagina').forEach(function (s) { s.hidden = s.getAttribute('data-pg') !== pg; });
-    $$('.navbtn').forEach(function (b) { if (b.getAttribute('data-pg') === (pg === 'curso' ? 'atividades' : pg)) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-    var pai = $('.navbtn[data-pg="qualidade"]'); if (pai) pai.classList.toggle('pai-ativo', pg === 'interna');
+    // a pesquisa interna é uma seção da Qualidade: no menu, quem fica marcado é Qualidade
+    var pgNav = pg === 'curso' ? 'atividades' : pg === 'interna' ? 'qualidade' : pg;
+    $$('.navbtn').forEach(function (b) { if (b.getAttribute('data-pg') === pgNav) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     $$('#pg-interna [data-vista-q]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-vista-q') === 'interna')); });
     $$('#pg-qualidade .vista[data-vista]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-vista') === estado.q.vista)); });
     $('#titulo-pg').textContent = PAGINAS[pg][0]; $('#sub-pg').textContent = PAGINAS[pg][1];
@@ -6539,6 +7054,7 @@ window.iniciarPainel = function () {
   }
 
   function iniciar() {
+    visInicia();                       // visual escolhido neste navegador: vale no painel inteiro
     document.documentElement.style.setProperty('--logo', 'url("' + LOGO_PES + '")');
     document.documentElement.style.setProperty('--sym', 'url("' + SIMBOLO_PES + '")');
     cabecalho();
@@ -6720,12 +7236,25 @@ $$('#chips-grupo .chip-filtro').forEach(function (b) { b.onclick = function () {
     });
     $$('#pg-divulgacoes [data-vista-div]').forEach(function (b) { b.onclick = function () { estado.d.vista = b.getAttribute('data-vista-div'); renderDivulgacoes(); }; });
     $$('#ef-dim [data-ef-dim]').forEach(function (b) { b.onclick = function () { estado.d.efDim = b.getAttribute('data-ef-dim'); $$('#ef-dim [data-ef-dim]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); renderDivulgacoes(); }; });
-    $('#t-efa').addEventListener('click', function (ev) {
+    // clicar numa atividade abre o detalhe; os filtros ficam como estão, para a volta
+    function abreDetalheDiv(tr) {
+      if (!tr) return;
+      estado.d.efDetalhe = +tr.getAttribute('data-ef-curso');
+      renderDivulgacoes();
+      var v = $('#dc-volta'); if (v) v.focus();
+    }
+    $('#t-efa').addEventListener('click', function (ev) { abreDetalheDiv(ev.target.closest('tr[data-ef-curso]')); });
+    $('#t-efa').addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
       var tr = ev.target.closest('tr[data-ef-curso]'); if (!tr) return;
-      var id = +tr.getAttribute('data-ef-curso');
-      estado.d.efCurso = estado.d.efCurso === id ? null : id; renderDivulgacoes();
+      ev.preventDefault(); abreDetalheDiv(tr);
     });
-    $('#ef-lado-x').onclick = function () { estado.d.efCurso = null; renderDivulgacoes(); };
+    $('#dc-volta').onclick = function () {
+      var id = estado.d.efDetalhe; estado.d.efDetalhe = null; renderDivulgacoes();
+      var tr = id != null && $('#t-efa tr[data-ef-curso="' + id + '"]');
+      if (tr) { tr.focus(); tr.scrollIntoView({ block: 'nearest' }); }
+    };
+    $('#dc-como').onclick = dcComo;
     $('#ef-como').onclick = efeitoComo;
     $('#dlg-como-x').onclick = function () { $('#dlg-como').close(); };
     $('#dlg-como').addEventListener('click', function (e) { if (e.target === this) this.close(); });
