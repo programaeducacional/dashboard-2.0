@@ -689,8 +689,16 @@ body.pes { background: var(--bg-grad); background-attachment: fixed; }
 .t-efa th.n, .t-efa td.n { white-space: nowrap; width: 1%; padding-left: 18px; font-variant-numeric: tabular-nums; }
 .t-efa tbody tr { cursor: pointer; }
 .t-efa tbody tr:hover > td { background: var(--accent-soft); }
-.t-efa tbody tr:focus-visible { outline: none; }
-.t-efa tbody tr:focus-visible > td { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+/* ícone de gráfico ao lado de cada atividade: abre a evolução das inscrições */
+.ef-at { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ef-at-tx { min-width: 0; }
+.ef-abrir { flex: none; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 10px; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent); background: var(--accent-soft); color: var(--accent);
+  transition: background .2s, color .2s, transform .2s, box-shadow .2s; }
+.ef-abrir svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.t-efa tbody tr:hover .ef-abrir, .ef-abrir:focus-visible { background: var(--accent); color: var(--bg); box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 40%, transparent); }
+.ef-abrir:hover { transform: scale(1.06); }
+.ef-abrir:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .t-dc th.n, .t-dc td.n { white-space: nowrap; width: 1%; padding-left: 18px; font-variant-numeric: tabular-nums; }
 .t-dc td:first-child { white-space: normal; min-width: 240px; }
 .t-dc tbody tr[aria-selected="true"] > td { background: var(--accent-soft); }
@@ -1394,14 +1402,25 @@ tr.grupo:hover td.abrir svg, tr.sel td.abrir svg { stroke: var(--accent); transf
    ===================================================================== */
 /* item filho no menu, ligado à Qualidade por um traço */
 
-/* O Interno rola como página única: as faixas crescem com o conteúdo e nenhum painel
-   tem rolagem própria, para não existirem duas barras disputando a mesma tela. */
-.pg-interna { grid-template-rows: auto auto auto; overflow-y: auto; overflow-x: hidden; padding-right: 4px; align-content: start; }
-.pg-interna .in-grid { grid-template-rows: none; }
-.pg-interna .in-tend { min-height: 330px; }
-.pg-interna .in-com { max-height: none; }
-.pg-interna .rolagem { overflow: visible; max-height: none; }
+/* O Interno rola como uma página comum: roda do mouse e teclado funcionam, mas sem barra à vista.
+   Cada painel tem a altura do seu conteúdo; o gráfico e a composição, que desenham ocupando 100%
+   do espaço, recebem uma altura fixa — sem isso, alguns navegadores calculavam essa altura como zero
+   e os dois painéis de baixo apareciam só com o título. */
+.pg-interna { grid-template-rows: auto auto auto; overflow-y: auto; overflow-x: hidden; align-content: start; scrollbar-width: none; }
+.pg-interna::-webkit-scrollbar { display: none; }
+.pg-interna .in-grid { grid-template-rows: auto; align-items: start; }
+.pg-interna .in-esq { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; grid-column: 1; grid-row: 1; }
+.pg-interna .in-tend, .pg-interna .in-duo, .pg-interna .in-com { grid-column: auto; grid-row: auto; }
+.pg-interna .in-com { grid-column: 2; grid-row: 1; max-height: none; min-height: 0; }
+.pg-interna .painel { flex: 0 0 auto; min-height: 0; }
+.pg-interna .painel > .corpo { flex: 0 0 auto; min-height: 0; overflow: visible; max-height: none; }
+.pg-interna .in-tend > .corpo { position: relative; height: clamp(260px, 36vh, 430px); }
+.pg-interna .in-notas > .corpo { height: 236px; overflow: hidden; }
 .pg-interna .rolagem.tem-mais::after, .pg-interna .corpo.tem-mais::after { display: none; }
+@media (max-width: 1180px) {
+  .pg-interna .in-grid { grid-template-columns: minmax(0, 1fr); }
+  .pg-interna .in-esq, .pg-interna .in-com { grid-column: auto; grid-row: auto; }
+}
 .in-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr); grid-template-rows: minmax(0, 1.12fr) minmax(0, 1fr);
   gap: var(--gap); min-height: 0; min-width: 0; animation: entra .45s var(--ease) both; }
 .in-tend { grid-column: 1; grid-row: 1; }
@@ -1786,11 +1805,12 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
 .nata-msgs .msg.erro .bolha { border-color: rgba(255, 120, 120, .45); color: var(--fg-2); }
 #nata-form textarea, #nata-form textarea:focus { border: 0; background: transparent; box-shadow: none; outline: none; border-radius: 0; }
 /* anexos do chat */
-.nata-clipe { flex: none; align-self: flex-end; display: grid; place-items: center; width: 36px; height: 36px; margin: 0 2px 1px 0; border: 0; border-radius: 50%;
-  background: transparent; color: var(--fg-2); cursor: pointer; transition: color .18s, background .18s; }
-.nata-clipe:hover { color: var(--accent); background: var(--accent-soft); }
-.nata-clipe[aria-disabled="true"] { opacity: .45; pointer-events: none; }
-.nata-clipe svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.chat-form .nata-clipe { flex: none; align-self: flex-end; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; margin: 0 -6px 0 2px;
+  border: 0; border-radius: 0; background: none; color: var(--fg-2); cursor: pointer; transition: color .18s, transform .18s; }
+.chat-form .nata-clipe:hover { color: var(--accent); background: none; transform: rotate(-12deg); }
+.chat-form .nata-clipe:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 10px; }
+.chat-form .nata-clipe[aria-disabled="true"] { opacity: .4; pointer-events: none; transform: none; }
+.chat-form .nata-clipe svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .nata-anexo { display: flex; align-items: flex-start; gap: 10px; padding: 9px 11px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-sub); }
 .nata-anexo .ic { flex: none; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font: 700 10px var(--f-display); }
 .nata-anexo .txt { min-width: 0; flex: 1; }
@@ -1836,9 +1856,20 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
 :root[data-natta-aura="sem"] .nata-heroi::before { opacity: 0; }
 :root[data-natta-aura="sem"] .vis-previa { background: var(--panel-sub); }
 .nata-rig img, .nata-rig svg, .nata-rig .nata-part { position: absolute; display: block; max-width: none; }
-.nata-dica { position: absolute; left: 50%; bottom: 0; translate: -50% 0; white-space: nowrap; font-size: 11.5px; color: var(--fg-2); padding: 4px 11px; border-radius: 999px;
-  border: 1px solid var(--line); background: rgba(0, 45, 120, .35); opacity: .75; transition: opacity .3s, border-color .3s; }
-.nata-heroi:hover .nata-dica, .nata-heroi:focus-visible .nata-dica { opacity: 1; border-color: rgba(0, 240, 180, .45); }
+/* coluna do robô: o botão de personalizar ocupa o lugar que era da dica, logo abaixo da sombra */
+.nata-heroi-col { position: relative; display: flex; flex-direction: column; align-items: center; }
+.nata-perso { position: absolute; left: 50%; bottom: 0; translate: -50% 0; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+  height: 32px; padding: 0 15px 0 12px; border-radius: 999px; cursor: pointer;
+  font: 600 12.5px var(--f-display); letter-spacing: .01em; color: var(--fg);
+  border: 1px solid color-mix(in srgb, var(--natta-cor, #00F0B4) 45%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--natta-cor, #00F0B4) 16%, transparent), rgba(0, 185, 242, .10)), rgba(0, 32, 90, .55);
+  box-shadow: 0 6px 18px rgba(0, 8, 40, .35), inset 0 1px 0 rgba(255, 255, 255, .08);
+  transition: border-color .25s, box-shadow .25s, transform .25s; }
+.nata-perso svg { width: 15px; height: 15px; fill: var(--natta-cor, #00F0B4); stroke: none; transition: transform .45s var(--ease); }
+.nata-perso:hover { border-color: var(--natta-cor, #00F0B4); transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(0, 8, 40, .4), 0 0 16px color-mix(in srgb, var(--natta-cor, #00F0B4) 30%, transparent), inset 0 1px 0 rgba(255, 255, 255, .1); }
+.nata-perso:hover svg { transform: rotate(18deg) scale(1.08); }
+.nata-perso:focus-visible { outline: 2px solid var(--natta-cor, #00F0B4); outline-offset: 3px; }
 @keyframes nata-sombra { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(.84); opacity: .7; } }
 .nata-vazio h2 { font: 600 25px/1.2 var(--f-display); margin: 0 0 6px; color: var(--fg); letter-spacing: -.01em; }
 .nata-apres > p { margin: 0 0 16px; max-width: 760px; font-size: 13.5px; line-height: 1.55; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
@@ -1923,7 +1954,8 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
   box-shadow: 0 0 0 1.5px rgba(0, 240, 180, .5), 0 0 16px rgba(0, 240, 180, .28); }
 @media (max-width: 1080px) {
   .nata-vazio { grid-template-columns: minmax(0, 1fr); row-gap: 18px; }
-  .nata-heroi { --h: 250px; justify-self: center; }
+  .nata-heroi { --h: 250px; }
+  .nata-heroi-col { justify-self: center; }
   .nata-apres { text-align: center; } .nata-apres > p { margin-left: auto; margin-right: auto; text-align-last: center; }
 }
 @media (max-width: 600px) { .nata-cards { grid-template-columns: minmax(0, 1fr); } .nata-heroi { --h: 210px; } }
@@ -2643,6 +2675,7 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
       <div class="painel cluster so-analytics" id="kpis-in" aria-live="polite"></div>
 
       <div class="in-grid so-analytics" id="in-analytics">
+        <div class="in-esq">
         <div class="painel in-tend">
           <header><h2 id="tit-in-tend">Acompanhamento mensal</h2>
             <div class="dir"><div class="seg" role="group" aria-label="Métrica do gráfico" id="in-metrica">
@@ -2659,6 +2692,7 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
             <header><h2>Composição das notas</h2></header>
             <div class="corpo"><div id="in-dist"></div></div>
           </div>
+        </div>
         </div>
         <div class="painel in-com">
           <header><h2>Comentários</h2><span class="cont" id="n-in-com">0</span>
@@ -2841,11 +2875,16 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
         <span class="nata-status" id="nata-status" role="status"></span>
         <div class="nata-msgs rolagem" id="nata-msgs" aria-live="polite">
           <div class="nata-vazio" id="nata-vazio">
-            <button type="button" class="nata-heroi" id="nata-heroi" aria-label="Ver o NATTA de perto: ele chega voando">
-              <span class="nata-corpo" id="nata-heroi-rig" aria-hidden="true"></span>
-              <span class="nata-sombra" aria-hidden="true"></span>
-              <span class="nata-dica">Clique e eu voo até você 🚀</span>
-            </button>
+            <div class="nata-heroi-col">
+              <button type="button" class="nata-heroi" id="nata-heroi" aria-label="Ver o NATTA de perto: ele chega voando" title="Clique e eu voo até você">
+                <span class="nata-corpo" id="nata-heroi-rig" aria-hidden="true"></span>
+                <span class="nata-sombra" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="nata-perso" id="nata-app-vis" aria-haspopup="dialog">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.6 4.1 4.1 1.6-4.1 1.6L12 14.9l-1.6-4.1-4.1-1.6 4.1-1.6z"/><path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/><path d="M5.5 15.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg>
+                Personalizar o visual
+              </button>
+            </div>
             <div class="nata-apres">
             <h2>Oi, eu sou o NATTA</h2>
             <p>Sou o assistente de IA da equipe do Programa Educacional. Pergunte do seu jeito: eu busco no painel, no sistema e nos processos da área, e também resolvo tarefas no Trello, no Zoom e no Outlook.</p>
@@ -2872,7 +2911,6 @@ a.btn-leitura { text-decoration: none; color: var(--fg); }
                 <button type="button" class="nata-app" data-app="jotform" aria-haspopup="dialog"><span class="logo"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 30"><path d="M7.47266 28.5098C8.03906 29.0589 7.6388 29.9996 6.83452 29.9996H1.80114C0.808059 29.9996 0 29.2163 0 28.2536V23.3741C0 22.5944 0.970426 22.2064 1.53682 22.7555L7.47266 28.5098Z" fill="#0A1551"/><path d="M15.3409 28.8897C13.851 27.4096 13.851 25.0097 15.3409 23.5295L20.718 18.1875C22.2079 16.7073 24.6235 16.7073 26.1134 18.1875C27.6033 19.6677 27.6033 22.0676 26.1134 23.5478L20.7363 28.8897C19.2464 30.3699 16.8308 30.3699 15.3409 28.8897Z" fill="#FFB629"/><path d="M1.135 15.4667C-0.354897 13.9865 -0.354896 11.5867 1.135 10.1065L10.184 1.11014C11.6739 -0.370046 14.0895 -0.370048 15.5794 1.11014C17.0693 2.59033 17.0693 4.99019 15.5794 6.47038L6.5304 15.4667C5.0405 16.9469 2.6249 16.9469 1.135 15.4667Z" fill="#0099FF"/><path d="M8.5324 21.8782C7.0425 20.398 7.0425 17.9982 8.5324 16.518L20.7592 4.37085C22.2491 2.89067 24.6647 2.89066 26.1546 4.37085C27.6445 5.85104 27.6445 8.2509 26.1546 9.73109L13.9278 21.8782C12.4379 23.3584 10.0223 23.3584 8.5324 21.8782Z" fill="#FF6100"/></svg></span><b>Jotform</b></button>
                 <button type="button" class="nata-app" data-app="auditoria" aria-haspopup="dialog"><span class="logo"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 250"><path fill="#161614" d="M128.001 0C57.317 0 0 57.307 0 128.001c0 56.554 36.676 104.535 87.535 121.46c6.397 1.185 8.746-2.777 8.746-6.158c0-3.052-.12-13.135-.174-23.83c-35.61 7.742-43.124-15.103-43.124-15.103c-5.823-14.795-14.213-18.73-14.213-18.73c-11.613-7.944.876-7.78.876-7.78c12.853.902 19.621 13.19 19.621 13.19c11.417 19.568 29.945 13.911 37.249 10.64c1.149-8.272 4.466-13.92 8.127-17.116c-28.431-3.236-58.318-14.212-58.318-63.258c0-13.975 5-25.394 13.188-34.358c-1.329-3.224-5.71-16.242 1.24-33.874c0 0 10.749-3.44 35.21 13.121c10.21-2.836 21.16-4.258 32.038-4.307c10.878.049 21.837 1.47 32.066 4.307c24.431-16.56 35.165-13.12 35.165-13.12c6.967 17.63 2.584 30.65 1.255 33.873c8.207 8.964 13.173 20.383 13.173 34.358c0 49.163-29.944 59.988-58.447 63.157c4.591 3.972 8.682 11.762 8.682 23.704c0 17.126-.148 30.91-.148 35.126c0 3.407 2.304 7.398 8.792 6.14C219.37 232.5 256 184.537 256 128.002C256 57.307 198.691 0 128.001 0m-80.06 182.34c-.282.636-1.283.827-2.194.39c-.929-.417-1.45-1.284-1.15-1.922c.276-.655 1.279-.838 2.205-.399c.93.418 1.46 1.293 1.139 1.931m6.296 5.618c-.61.566-1.804.303-2.614-.591c-.837-.892-.994-2.086-.375-2.66c.63-.566 1.787-.301 2.626.591c.838.903 1 2.088.363 2.66m4.32 7.188c-.785.545-2.067.034-2.86-1.104c-.784-1.138-.784-2.503.017-3.05c.795-.547 2.058-.055 2.861 1.075c.782 1.157.782 2.522-.019 3.08m7.304 8.325c-.701.774-2.196.566-3.29-.49c-1.119-1.032-1.43-2.496-.726-3.27c.71-.776 2.213-.558 3.315.49c1.11 1.03 1.45 2.505.701 3.27m9.442 2.81c-.31 1.003-1.75 1.459-3.199 1.033c-1.448-.439-2.395-1.613-2.103-2.626c.301-1.01 1.747-1.484 3.207-1.028c1.446.436 2.396 1.602 2.095 2.622m10.744 1.193c.036 1.055-1.193 1.93-2.715 1.95c-1.53.034-2.769-.82-2.786-1.86c0-1.065 1.202-1.932 2.733-1.958c1.522-.03 2.768.818 2.768 1.868m10.555-.405c.182 1.03-.875 2.088-2.387 2.37c-1.485.271-2.861-.365-3.05-1.386c-.184-1.056.893-2.114 2.376-2.387c1.514-.263 2.868.356 3.061 1.403"/></svg></span><b>Auditoria</b></button>
                 <button type="button" class="nata-app faixa" id="nata-app-reg" aria-haspopup="dialog"><span class="logo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.5v4.8l3.2 1.9"/><circle cx="12" cy="12" r="8.2"/><path d="M3.9 12H2m20 0h-1.9"/></svg></span><b>Ver o registro de pedidos da equipe</b></button>
-                <button type="button" class="nata-app faixa" id="nata-app-vis" aria-haspopup="dialog"><span class="logo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg></span><b>Personalizar o visual do NATTA</b></button>
               </div>
             </div>
             </div>
@@ -4505,8 +4543,11 @@ window.iniciarPainel = function () {
       '<th class="n" title="Total de inscrições da atividade, o mesmo número do painel">Inscrições no total</th>' +
       '<th class="n" title="Inscrições nos 3 dias a partir de cada envio, descontado o ritmo dos 7 dias anteriores. É crescimento observado, não inscrição rastreada.">Acima do ritmo</th></tr></thead><tbody>' +
       (linhas.length ? linhas.map(function (o) {
-        return '<tr data-ef-curso="' + o.c.id + '" tabindex="0" role="button" title="Abrir a evolução das inscrições desta atividade"><td><b>' + esc(o.c.titulo) + '</b>' +
-          '<span class="ef-sub">' + chipArea(o.c.area) + dataCurtaAno(o.c.inicio) + ' · ' + esc(C.FORMATOS[o.c.formato] || o.c.formato || '') + '</span></td>' +
+        return '<tr data-ef-curso="' + o.c.id + '"><td><div class="ef-at">' +
+          '<button type="button" class="ef-abrir" aria-label="Ver a evolução das inscrições de ' + esc(o.c.titulo) + '" title="Ver a evolução das inscrições">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16"/><path d="M5.5 15.5l4.2-4.6 3.4 2.8 5.4-6.4"/><path d="M15.2 7.3h3.3v3.3"/></svg></button>' +
+          '<div class="ef-at-tx"><b>' + esc(o.c.titulo) + '</b>' +
+          '<span class="ef-sub">' + chipArea(o.c.area) + dataCurtaAno(o.c.inicio) + ' · ' + esc(C.FORMATOS[o.c.formato] || o.c.formato || '') + '</span></div></div></td>' +
           '<td class="n">' + o.divs.size + '</td><td class="n so-largo">' + (o.noPer == null ? '—' : C.fmtInt(o.noPer)) + '</td>' +
           '<td class="n">' + C.fmtInt(o.c.inscricoes || 0) + '</td>' +
           '<td class="n"><span class="traz ' + (o.extra >= 0 ? 'pos' : 'neg') + '">' + efSinal(o.extra, 0) + '</span></td></tr>';
@@ -4519,7 +4560,7 @@ window.iniciarPainel = function () {
       return '<div class="ef-tipo" style="--c:' + C.TIPOS[t].cor + '"><i></i><span class="t">' + C.TIPOS[t].nome + '</span>' +
         '<b>' + efSinal(efMedia(L)) + '<small>acima do ritmo, por envio</small></b>' +
         '<span class="s">' + nDiv + (nDiv === 1 ? ' divulgação · ' : ' divulgações · ') + efSinal(L.reduce(function (a, i) { return a + i.extra; }, 0), 0) + ' somando tudo</span></div>';
-    }).join('') + '<p class="ef-vazio">Clique numa atividade da tabela para ver a evolução das inscrições dela.</p>'
+    }).join('') + '<p class="ef-vazio">Clique no ícone de gráfico ao lado de uma atividade para ver a evolução das inscrições dela.</p>'
       : '<p class="ef-vazio">Sem divulgações medidas neste período.</p>';
 
     // --- matriz: todo o histórico, para ter medições suficientes
@@ -7244,15 +7285,10 @@ $$('#chips-grupo .chip-filtro').forEach(function (b) { b.onclick = function () {
       var v = $('#dc-volta'); if (v) v.focus();
     }
     $('#t-efa').addEventListener('click', function (ev) { abreDetalheDiv(ev.target.closest('tr[data-ef-curso]')); });
-    $('#t-efa').addEventListener('keydown', function (ev) {
-      if (ev.key !== 'Enter' && ev.key !== ' ') return;
-      var tr = ev.target.closest('tr[data-ef-curso]'); if (!tr) return;
-      ev.preventDefault(); abreDetalheDiv(tr);
-    });
     $('#dc-volta').onclick = function () {
       var id = estado.d.efDetalhe; estado.d.efDetalhe = null; renderDivulgacoes();
       var tr = id != null && $('#t-efa tr[data-ef-curso="' + id + '"]');
-      if (tr) { tr.focus(); tr.scrollIntoView({ block: 'nearest' }); }
+      if (tr) { var bt = tr.querySelector('.ef-abrir'); if (bt) bt.focus(); tr.scrollIntoView({ block: 'nearest' }); }
     };
     $('#dc-como').onclick = dcComo;
     $('#ef-como').onclick = efeitoComo;
